@@ -1,0 +1,26 @@
+# Tuyệt đối loại trừ ảnh chụp trang sách và tài liệu gốc (.png, .jpg, .jpeg, .pdf)
+*.png
+*.PNG
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.pdf
+*.PDF
+
+# Một số định dạng ảnh / tài liệu quét khác (phòng ngừa)
+*.webp
+*.WEBP
+*.bmp
+*.BMP
+*.tif
+*.tiff
+*.heic
+*.HEIC
+
+# Tệp hệ thống & trình soạn thảo
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
