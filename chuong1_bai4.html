@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 1 - Bài 4: Phân loại mạch điện | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 108px;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .back-link:hover { background: #dbeafe; }
+
+    .lesson-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .chapter-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--text);
+      color: #ffffff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .lesson-title-bar h1 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .slide-tabs {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 0.65rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .slide-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Stage Container */
+    .stage {
+      max-width: var(--max-w);
+      margin: 1.35rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeSlide 0.32s ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      margin-bottom: 1rem;
+    }
+
+    .slide-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .slide-header h2 {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .concept-item {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 0.78rem 0.95rem;
+      font-size: 0.91rem;
+    }
+
+    .concept-item.teal { border-left-color: var(--teal); }
+    .concept-item.amber { border-left-color: var(--amber); }
+    .concept-item.violet { border-left-color: var(--violet); }
+    .concept-item.red { border-left-color: var(--red); }
+
+    .formula-box {
+      margin-top: 0.75rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.4rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-chip {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .note-banner {
+      margin-top: 0.85rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.86rem;
+    }
+
+    .note-banner.blue {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    .note-banner.teal {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+      color: #115e59;
+    }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .lab-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #99f6e4;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .svg-stage svg, .svg-stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .controls-row {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.48rem 0.88rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+
+    .btn-action:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .btn-action.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-action.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-action.active-pill {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+
+    .slider-group {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      padding: 0.85rem;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .readout-bar {
+      margin-top: 0.8rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 0.86rem;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Math Pillars / Analogy Cards */
+    .analogy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .analogy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .analogy-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+    }
+
+    /* Tables & Quiz */
+    .summary-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.summary-table th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      font-weight: 600;
+    }
+
+    table.summary-table td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.summary-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .quiz-box {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .quiz-card p {
+      font-size: 0.89rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 0.48rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 600; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Creative Practice Exercises */
+    .section-divider {
+      margin: 1.75rem 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-divider h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exercise-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .exercise-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .exercise-diff {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .exercise-prompt {
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .exercise-svg {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .exercise-svg svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .solution-toggle {
+      align-self: flex-start;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .solution-toggle:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .solution-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .solution-box.open {
+      display: block;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .solution-box p + p {
+      margin-top: 0.45rem;
+    }
+
+    /* Bottom Video-Style Player Bar */
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(14px);
+      color: #f8fafc;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+      transition: width 0.25s ease;
+    }
+
+    .player-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .p-btn {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.46rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .p-btn:hover:not(:disabled) {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: #38bdf8;
+    }
+
+    .p-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .p-btn.play-active {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .p-btn.voice-on {
+      background: #0d9488;
+      border-color: #14b8a6;
+    }
+
+    .player-caption {
+      flex: 1;
+      min-width: 200px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .slide-grid { grid-template-columns: 1fr; }
+      .exercise-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding-bottom: 145px; }
+      .player-caption { display: none; }
+      .player-inner { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Mục lục Mạch điện 1
+      </a>
+      <div class="lesson-title-bar">
+        <span class="chapter-pill">Chương 1 &bull; Bài 4</span>
+        <h1>Phân loại Mạch điện (1.5)</h1>
+      </div>
+    </div>
+
+    <div class="slide-tabs" id="slideTabs" role="tablist" aria-label="Các phân cảnh bài giảng">
+      <button class="tab-btn active" data-slide="0">1. Tập trung vs. Rải</button>
+      <button class="tab-btn" data-slide="1">2. Tuyến tính &amp; Xếp chồng</button>
+      <button class="tab-btn" data-slide="2">3. Dừng vs. Không dừng</button>
+      <button class="tab-btn" data-slide="3">4. Mở rộng Toán – Lý</button>
+      <button class="tab-btn" data-slide="4">5. Ôn tập &amp; Bài tập</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- ==================== SLIDE 1: LUMPED VS DISTRIBUTED ==================== -->
+    <section class="slide active" data-title="1.5.1 Mạch thông số tập trung & Thông số rải">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 1 / 5 &bull; Tiêu chí Không gian &amp; Bước sóng</div>
+        <h2>Mạch Thông số Tập trung vs. Mạch Thông số Rải (Đường dây dài)</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">Khi nào được coi dây dẫn là một điểm? Khi nào là đường dây dài?</div>
+          <ul class="concept-list">
+            <li class="concept-item">
+              <strong>1. Mạch thông số tập trung:</strong> Các phần tử lý tưởng <em>R, L, C, M</em> được xem như gom gọn vào từng vùng riêng biệt. Dòng và áp <strong>chỉ phụ thuộc thời gian <em>t</em></strong>, sóng điện từ truyền đi gần như tức thời trong mạch.
+              <br /><strong>Điều kiện áp dụng thực tế:</strong> <span class="mono">l<sub>max</sub> &le; 0.01 &lambda;</span>, trong đó <span class="mono">&lambda; = v / f</span> (<span class="mono">v &approx; c = 3&times;10<sup>8</sup> m/s</span>).
+            </li>
+            <li class="concept-item violet">
+              <strong>2. Mạch thông số rải (Đường dây dài):</strong> Khi chiều dài dây so được với bước sóng (như đường dây tải điện 50 Hz dài hàng trăm km với <span class="mono">&lambda; = 6000 km</span>, hoặc dây dẫn tín hiệu cao tần dài vài chục mét), dòng và áp biến thiên theo <strong>cả không gian <em>x</em> lẫn thời gian <em>t</em></strong>: <span class="mono">i(x, t), u(x, t)</span>.
+            </li>
+            <li class="concept-item teal">
+              <strong>Phương trình đường dây dài (Đạo hàm riêng):</strong>
+              <br /><span class="mono">&minus;&part;u/&part;x = L(&part;i/&part;t) + R&middot;i</span> &nbsp;|&nbsp; <span class="mono">&minus;&part;i/&part;x = C(&part;u/&part;t) + G&middot;u</span>
+              <br />Đây là "mô hình mạch biến tướng" nằm giữa mô hình trường và mô hình mạch.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Mô phỏng Sóng lan truyền dọc dây: Tập trung vs. Đường dây dài</span>
+            <span class="lab-badge">Chạy thời gian thực</span>
+          </div>
+
+          <div class="svg-stage">
+            <canvas id="s1Canvas" width="560" height="250" aria-label="Mô phỏng sóng truyền trên đường dây"></canvas>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s1LenSlider"><span>Chiều dài mạch l<sub>max</sub></span><span class="mono" id="s1LenVal">0.5 m</span></label>
+              <input type="range" id="s1LenSlider" min="1" max="100" value="15" />
+            </div>
+            <div class="slider-item">
+              <label for="s1FreqSlider"><span>Tần số làm việc f</span><span class="mono" id="s1FreqVal">10 MHz</span></label>
+              <input type="range" id="s1FreqSlider" min="1" max="100" value="30" />
+            </div>
+          </div>
+
+          <div class="readout-bar" id="s1Readout">
+            <span>Tỉ số <strong>l<sub>max</sub> / &lambda;</strong> quyết định toàn bộ mô hình toán học của mạch!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: LINEAR & SUPERPOSITION ==================== -->
+    <section class="slide" data-title="1.5.2 Mạch tuyến tính, Nguyên lý Xếp chồng & Tỉ lệ">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 2 / 5 &bull; Chia để trị bằng Nguyên lý Xếp chồng</div>
+        <h2>Mạch Tuyến tính, Nguyên lý Tỉ lệ &amp; Nguyên lý Xếp chồng</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">2 Điều kiện vàng của Mạch Tuyến tính</div>
+          <ul class="concept-list">
+            <li class="concept-item">
+              <strong>Nguyên lý Xếp chồng (Superposition):</strong> Khi nhiều kích thích <span class="mono">f₁, f₂, ..., fₙ</span> tác động đồng thời, đáp ứng tổng bằng tổng các đáp ứng khi từng kích thích tác động riêng rẽ: <span class="mono">y = y₁ + y₂ + ... + yₙ</span>.
+            </li>
+            <li class="concept-item teal">
+              <strong>Nguyên lý Tỉ lệ (Homogeneity):</strong> Nếu kích thích <span class="mono">f(t) &rarr; y(t)</span> thì khi nhân kích thích lên A lần, đáp ứng cũng tăng đúng A lần: <span class="mono">A&middot;f(t) &rarr; A&middot;y(t)</span>.
+            </li>
+            <li class="concept-item amber">
+              <strong>Quy tắc "triệt tiêu nguồn" khi xếp chồng:</strong>
+              <br />&bull; Triệt tiêu <strong>nguồn áp (E = 0)</strong> &rArr; thay bằng <strong>Ngắn mạch</strong> (nối dây thẳng).
+              <br />&bull; Triệt tiêu <strong>nguồn dòng (J = 0)</strong> &rArr; thay bằng <strong>Hở mạch</strong> (cắt hở nhánh).
+            </li>
+          </ul>
+          <div class="note-banner">
+            <strong>Lưu ý quan trọng:</strong> Chỉ cần trong mạch có <strong>1 phần tử phi tuyến</strong> (như Diode) thì cả mạch trở thành <strong>mạch phi tuyến</strong> — không được dùng xếp chồng hay số phức!
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Thí nghiệm Chia để trị: Nguyên lý Xếp chồng &amp; Tỉ lệ</span>
+            <span class="lab-badge">Tách nguồn trực quan</span>
+          </div>
+
+          <div class="controls-row" style="margin-top:0; margin-bottom:0.75rem;" id="s2ViewBtns">
+            <button class="btn-action active-pill" data-s2view="both">Cả 2 nguồn (E₁ &amp; J₂)</button>
+            <button class="btn-action" data-s2view="onlyE">Chỉ giữ E₁ (Hở mạch J₂)</button>
+            <button class="btn-action" data-s2view="onlyJ">Chỉ giữ J₂ (Ngắn mạch E₁)</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 250" aria-label="Mô phỏng nguyên lý xếp chồng mạch 2 nguồn">
+              <rect width="560" height="250" fill="#f8fafc" />
+              <g id="s2CircuitSvg"></g>
+            </svg>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s2ESlider"><span>Nguồn áp E₁</span><span class="mono" id="s2EVal">24 V</span></label>
+              <input type="range" id="s2ESlider" min="0" max="48" step="6" value="24" />
+            </div>
+            <div class="slider-item">
+              <label for="s2JSlider"><span>Nguồn dòng J₂</span><span class="mono" id="s2JVal">6 A</span></label>
+              <input type="range" id="s2JSlider" min="0" max="12" step="2" value="6" />
+            </div>
+          </div>
+
+          <div class="readout-bar" id="s2Readout">
+            <span>Dòng tổng trên điện trở giữa: <strong>i = i' + i''</strong>. Hãy bấm từng chế độ bên trên để kiểm chứng trực tiếp!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: TIME-INVARIANT VS TIME-VARYING ==================== -->
+    <section class="slide" data-title="1.5.3 Mạch điện dừng & Không dừng; Mô hình TTD">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 3 / 5 &bull; Tính bất biến theo thời gian</div>
+        <h2>Mạch Dừng vs. Mạch Không dừng &amp; Khái niệm Mạch TTD</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">Bật công tắc lúc 8h sáng hay 8h tối có cho kết quả giống nhau?</div>
+          <ul class="concept-list">
+            <li class="concept-item teal">
+              <strong>Mạch dừng (Time-Invariant):</strong> Đáp ứng không phụ thuộc vào thời điểm đưa kích thích vào mạch. Nếu kích thích <span class="mono">f(t) &rarr; x(t)</span> thì khi trễ đi khoảng <span class="mono">&tau;</span>, kích thích <span class="mono">f(t &minus; &tau;)</span> sẽ cho đáp ứng y hệt chỉ bị trễ theo: <span class="mono">x(t &minus; &tau;)</span>.
+              <br />&rArr; Xảy ra khi các thông số <em>R, L, C</em> là <strong>hằng số</strong> không đổi theo thời gian.
+            </li>
+            <li class="concept-item red">
+              <strong>Mạch không dừng (Time-Varying):</strong> Chứa ít nhất 1 phần tử có thông số biến thiên theo thời gian (ví dụ tụ điện trong micro rung theo sóng âm <span class="mono">C(t)</span>, hoặc điện trở biến thiên theo nhiệt độ theo thời gian <span class="mono">R(t)</span>). Khi đó trễ kích thích đi <span class="mono">&tau;</span> sẽ tạo ra đáp ứng <em>khác hình dạng</em>!
+            </li>
+            <li class="concept-item">
+              <strong>Mô hình trọng tâm — Mạch TTD:</strong> Là mạch hội tụ cả 3 tính chất: <strong>Tuyến tính &ndash; Dừng &ndash; Thông số tập trung</strong>. Đây là lớp mạch phổ biến nhất, giải được bằng phương trình đại số hoặc vi phân tuyến tính hệ số hằng.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Thí nghiệm Dịch thời gian &tau;: Mạch Dừng vs. Không dừng</span>
+            <span class="lab-badge">So sánh sóng đáp ứng</span>
+          </div>
+
+          <div class="controls-row" style="margin-top:0; margin-bottom:0.75rem;" id="s3TypeBtns">
+            <button class="btn-action active-pill" data-ti="true">Mạch Dừng (R = hằng số 4 &Omega;)</button>
+            <button class="btn-action" data-ti="false">Mạch Không dừng (R(t) biến thiên)</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 250" aria-label="So sánh đáp ứng dịch thời gian trên mạch dừng và không dừng">
+              <rect width="560" height="250" fill="#f8fafc" />
+              <!-- Top: Shifted Input f(t - tau) -->
+              <rect x="18" y="12" width="524" height="104" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+              <text x="30" y="30" font-size="11.5" font-weight="700" fill="#2563eb">Xung điện áp vào u(t &minus; &tau;): Tác động trễ đi &tau; giây</text>
+              <line x1="44" y1="92" x2="520" y2="92" stroke="#cbd5e1" stroke-width="1.5" />
+              <path id="s3InWave" d="" fill="none" stroke="#2563eb" stroke-width="2.8" />
+
+              <!-- Bottom: Output i(t) -->
+              <rect x="18" y="128" width="524" height="110" rx="10" fill="#ffffff" stroke="#e2e8f0" />
+              <text x="30" y="146" font-size="11.5" font-weight="700" fill="#0d9488" id="s3OutTitle">Đáp ứng dòng điện i(t): Chỉ dịch sang phải y hệt, không đổi hình dạng!</text>
+              <line x1="44" y1="214" x2="520" y2="214" stroke="#cbd5e1" stroke-width="1.5" />
+              <path id="s3RefGhost" d="" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 4" />
+              <path id="s3OutWave" d="" fill="none" stroke="#0d9488" stroke-width="2.8" />
+            </svg>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s3TauSlider"><span>Kéo thời điểm kích thích &tau;</span><span class="mono" id="s3TauVal">&tau; = 1.0 s</span></label>
+              <input type="range" id="s3TauSlider" min="0" max="4" step="0.2" value="1" />
+            </div>
+          </div>
+
+          <div class="readout-bar" id="s3Readout">
+            <span>Với <strong>Mạch Dừng</strong>, khi kéo thanh trượt &tau;, xung đáp ứng trượt ngang đều đặn giữ nguyên chiều cao và hình dạng!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: MATH & PHYSICS EXTENSIONS ==================== -->
+    <section class="slide" data-title="Góc mở rộng & Liên hệ Toán học – Vật lý">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 4 / 5 &bull; Góc mở rộng &amp; Liên hệ Toán học – Vật lý</div>
+        <h2>Vì sao 3 Trụ cột Toán học chỉ hoạt động trọn vẹn trên Mạch Tuyến tính?</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">Kết nối Sâu: Đại số tuyến tính &ndash; Lượng giác &ndash; Số phức <em>j</em></div>
+          <div class="analogy-grid">
+            <div class="analogy-card">
+              <span class="analogy-tag" style="background:var(--primary-soft);color:var(--primary-dark);">1. Đại số tuyến tính</span>
+              <p style="font-size:0.84rem;">
+                Hai nguyên lý <strong>Xếp chồng</strong> và <strong>Tỉ lệ</strong> chính là định nghĩa của <strong>Ánh xạ tuyến tính</strong> <span class="mono">T(a&middot;f₁ + b&middot;f₂) = a&middot;T(f₁) + b&middot;T(f₂)</span>! Nhờ vậy mạch nhiều vòng, nhiều nút mới viết được thành hệ phương trình tuyến tính <strong>Ma trận tổng trở [Z]&middot;[I] = [E]</strong> để giải bằng định thức!
+              </p>
+            </div>
+            <div class="analogy-card">
+              <span class="analogy-tag" style="background:var(--teal-soft);color:var(--teal);">2. Lượng giác &amp; Số phức (<em>j</em>)</span>
+              <p style="font-size:0.84rem;">
+                Khi đưa sóng hình sin <span class="mono">A&middot;cos(&omega;t + &varphi;)</span> vào mạch <strong>Tuyến tính Dừng (TTD)</strong>, ngõ ra chắc chắn vẫn là hình sin <strong>cùng tần số &omega;</strong> (chỉ đổi biên độ và pha). Nhờ vậy mới biến được phương trình vi phân thành <strong>Vector quay / Số phức (j)</strong>! Nếu mạch <em>phi tuyến</em> (loa vỡ tiếng), sóng sin bị bẻ méo thành nhiều tần số mới (hài bậc cao) &rarr; số phức cơ bản bị phá sản!
+              </p>
+            </div>
+            <div class="analogy-card">
+              <span class="analogy-tag" style="background:var(--violet-soft);color:var(--violet);">3. Vật lý &amp; Đời sống gần gũi</span>
+              <p style="font-size:0.84rem;">
+                &bull; <strong>Tập trung vs. Rải:</strong> Nhóm bạn trong 1 phòng nói chuyện nghe tức thời vs. Hàng người xếp hàng dài 1 km truyền tin (tin đến cuối hàng trễ hơn đầu hàng).<br />
+                &bull; <strong>Dừng vs. Không dừng:</strong> Đàn guitar lên dây cố định (gảy lúc nào tiếng cũng như nhau) vs. Vừa gảy vừa vặn khóa lên dây!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Phòng thí nghiệm Lượng giác &amp; Số phức: Tuyến tính vs. Phi tuyến</span>
+            <span class="lab-badge">Loa chuẩn vs. Loa méo</span>
+          </div>
+
+          <div class="controls-row" style="margin-top:0; margin-bottom:0.75rem;" id="s4ModeBtns">
+            <button class="btn-action active-pill" data-s4lin="true">Mạch Tuyến tính (Bảo toàn dạng Sin &amp; Vector)</button>
+            <button class="btn-action" data-s4lin="false">Mạch Phi tuyến (Bão hòa / Méo hài)</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 250" aria-label="So sánh đáp ứng sóng sin và vector phức giữa mạch tuyến tính và phi tuyến">
+              <rect width="560" height="250" fill="#f8fafc" />
+              <!-- Left: Complex Phasor Circle -->
+              <rect x="14" y="14" width="184" height="222" rx="12" fill="#ffffff" stroke="#e2e8f0" />
+              <text x="106" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Mặt phẳng phức (Phasor)</text>
+              <line x1="28" y1="128" x2="184" y2="128" stroke="#cbd5e1" stroke-width="1.4" />
+              <line x1="106" y1="48" x2="106" y2="210" stroke="#cbd5e1" stroke-width="1.4" />
+              <circle cx="106" cy="128" r="56" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="176" y="122" font-size="10.5" fill="#64748b">+1</text>
+              <text x="112" y="58" font-size="10.5" fill="#64748b">+j</text>
+              <g id="s4PhasorGroup"></g>
+
+              <!-- Right: Time Domain Output Waveform -->
+              <rect x="208" y="14" width="338" height="222" rx="12" fill="#ffffff" stroke="#e2e8f0" />
+              <text x="222" y="34" font-size="11.5" font-weight="800" fill="#0f172a">Sóng vào u(t) (xám) &rarr; Đáp ứng ra y(t) (màu)</text>
+              <line x1="224" y1="128" x2="530" y2="128" stroke="#94a3b8" stroke-width="1.5" />
+              <path id="s4InWave" d="" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+              <path id="s4OutWave" d="" fill="none" stroke="#2563eb" stroke-width="3" />
+              <text id="s4WaveNote" x="377" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d9488">Ngõ ra vẫn là hình sin thuần khiết cùng tần số &omega;!</text>
+            </svg>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s4AmpSlider"><span>Biên độ sóng vào A</span><span class="mono" id="s4AmpVal">1.0</span></label>
+              <input type="range" id="s4AmpSlider" min="0.4" max="2.2" step="0.2" value="1.0" />
+            </div>
+            <div class="slider-item">
+              <label for="s4PhiSlider"><span>Góc lệch pha &varphi;</span><span class="mono" id="s4PhiVal">30&deg;</span></label>
+              <input type="range" id="s4PhiSlider" min="-90" max="90" step="15" value="30" />
+            </div>
+          </div>
+
+          <div class="readout-bar" id="s4Readout">
+            <span>Ở <strong>mạch tuyến tính</strong>, tăng biên độ <em>A</em> hay đổi góc pha <em>&varphi;</em> chỉ làm quay và co giãn vector số phức — sóng ra vẫn đẹp tròn!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: SUMMARY, QUIZ & CREATIVE EXERCISES ==================== -->
+    <section class="slide" data-title="Tổng kết, Trắc nghiệm & Bài tập tự luyện">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 5 / 5 &bull; Hệ thống hóa &amp; Thực hành</div>
+        <h2>Bảng tổng hợp Phân loại Mạch &amp; Bài tập tự luyện – Vận dụng</h2>
+      </div>
+
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Tiêu chí phân loại</th>
+              <th>Loại 1 (Đơn giản / Chuẩn)</th>
+              <th>Loại 2 (Tổng quát / Phức tạp)</th>
+              <th>Điều kiện nhận biết cốt lõi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Phân bố không gian</strong></td>
+              <td><strong>Thông số tập trung</strong><br /><span class="mono">i(t), u(t)</span> &mdash; PT thường</td>
+              <td><strong>Thông số rải (Đường dây dài)</strong><br /><span class="mono">i(x,t), u(x,t)</span> &mdash; PT đạo hàm riêng</td>
+              <td>Tập trung khi <span class="mono">l<sub>max</sub> &le; 0.01&lambda;</span> (<span class="mono">&lambda; = v/f</span>).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Tính chất phần tử</strong></td>
+              <td><strong>Mạch tuyến tính</strong><br />Dùng được số phức, Laplace, ma trận</td>
+              <td><strong>Mạch phi tuyến</strong><br />Chứa ít nhất 1 phần tử phi tuyến</td>
+              <td>Tuyến tính &hArr; thỏa <strong>Xếp chồng</strong> &amp; <strong>Tỉ lệ</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Theo thời gian</strong></td>
+              <td><strong>Mạch dừng</strong><br />R, L, C là hằng số</td>
+              <td><strong>Mạch không dừng</strong><br />Chứa R(t), L(t), C(t) biến thiên</td>
+              <td>Dừng &hArr; <span class="mono">f(t &minus; &tau;) &rarr; x(t &minus; &tau;)</span>.</td>
+            </tr>
+            <tr>
+              <td><strong>Mạch chuẩn (TTD)</strong></td>
+              <td colspan="2"><strong>Tuyến tính &ndash; Dừng &ndash; Thông số tập trung</strong></td>
+              <td>Mô hình trung tâm giải bằng PT đại số / vi phân tuyến tính hệ số hằng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-card">
+          <p>Câu 1: Để triệt tiêu một nguồn dòng độc lập J khi áp dụng Nguyên lý Xếp chồng, ta phải xử lý nhánh nguồn dòng đó thế nào?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A. Nối tắt (ngắn mạch) hai đầu nguồn dòng</button>
+            <button class="quiz-opt" data-correct="true">B. Cắt bỏ (hở mạch) nhánh nguồn dòng để J = 0</button>
+            <button class="quiz-opt" data-correct="false">C. Thay bằng điện trở 1 &Omega;</button>
+          </div>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 2: Một mạch điện chỉ gồm điện trở tuyến tính R = 10 &Omega;, tụ điện có C(t) thay đổi theo thời gian và một cuộn cảm L = 2 H. Mạch này thuộc loại nào?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A. Tuyến tính và dừng (TTD)</button>
+            <button class="quiz-opt" data-correct="true">B. Tuyến tính nhưng KHÔNG DỪNG</button>
+            <button class="quiz-opt" data-correct="false">C. Phi tuyến và dừng</button>
+          </div>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 3: Một mạch kích thước l_max = 0.3 m làm việc ở tần số f = 1 MHz (c = 3&times;10^8 m/s). Ta có thể dùng mô hình thông số tập trung không?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="true">A. Có, vì &lambda; = 300 m nên 0.01&lambda; = 3 m &ge; 0.3 m</button>
+            <button class="quiz-opt" data-correct="false">B. Không, bắt buộc dùng đường dây dài</button>
+            <button class="quiz-opt" data-correct="false">C. Chưa đủ dữ kiện vì thiếu điện áp</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creative Practice Exercises -->
+      <div class="section-divider">
+        <h3>Bài tập tự luyện &amp; Vận dụng (Tình huống thực tế &amp; Mở rộng)</h3>
+        <span class="lab-badge" style="background:var(--primary-soft);color:var(--primary-dark);border-color:#bfdbfe;">4 Bài tập sáng tạo &bull; Kèm lời giải chi tiết</span>
+      </div>
+
+      <div class="exercise-grid">
+        <!-- Exercise 1 -->
+        <article class="exercise-card">
+          <div class="exercise-head">
+            <span class="exercise-badge">Bài 1 &bull; Tập trung vs. Rải</span>
+            <span class="exercise-diff">Bo mạch CPU vs. Đường dây cao thế</span>
+          </div>
+          <p class="exercise-prompt">
+            Xét hai hệ thống điện truyền trong không khí (<span class="mono">v &approx; 3&times;10<sup>8</sup> m/s</span>):
+            <br />&bull; <strong>Hệ thống A:</strong> Đường mạch đồng dài <span class="mono">l<sub>A</sub> = 15 cm</span> trên bo mạch máy tính truyền tín hiệu tần số <span class="mono">f<sub>A</sub> = 2.5 GHz</span>.
+            <br />&bull; <strong>Hệ thống B:</strong> Đường dây tải điện tần số công nghiệp <span class="mono">f<sub>B</sub> = 50 Hz</span> có chiều dài <span class="mono">l<sub>B</sub> = 120 km</span>.
+            <br />Tính bước sóng <span class="mono">&lambda;</span> của mỗi hệ thống và kiểm tra điều kiện <span class="mono">l<sub>max</sub> &le; 0.01&lambda;</span> để kết luận hệ nào xem là thông số tập trung, hệ nào phải tính như đường dây dài!
+          </p>
+          <div class="exercise-svg">
+            <svg viewBox="0 0 440 108" aria-label="So sánh kích thước bo mạch và đường dây tải điện">
+              <rect width="440" height="108" fill="#f8fafc" />
+              <rect x="20" y="18" width="185" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="112" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Hệ A: Bo mạch 2.5 GHz</text>
+              <text x="112" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">l_A = 0.15 m | λ_A = ?</text>
+              <rect x="235" y="18" width="185" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+              <text x="327" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">Hệ B: Lưới điện 50 Hz</text>
+              <text x="327" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">l_B = 120 km | λ_B = ?</text>
+            </svg>
+          </div>
+          <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
+          <div class="solution-box">
+            <p><strong>&bull; Hệ thống A (Bo mạch 2.5 GHz):</strong></p>
+            <p><span class="mono">&lambda;<sub>A</sub> = c / f<sub>A</sub> = (3&times;10<sup>8</sup>) / (2.5&times;10<sup>9</sup>) = 0.12 m = 12 cm</span>.</p>
+            <p>Ngưỡng tập trung: <span class="mono">0.01&lambda;<sub>A</sub> = 0.12 cm</span>. Vì <span class="mono">l<sub>A</sub> = 15 cm &gt; &lambda;<sub>A</sub></span> (thậm chí lớn hơn cả bước sóng!) &rArr; <strong>Hệ thống A bắt buộc phải xét theo mô hình THÔNG SỐ RẢI (đường dây dài)!</strong></p>
+            <p><strong>&bull; Hệ thống B (Đường dây 50 Hz dài 120 km):</strong></p>
+            <p><span class="mono">&lambda;<sub>B</sub> = (3&times;10<sup>8</sup>) / 50 = 6.000.000 m = 6000 km</span>.</p>
+            <p>Ngưỡng tập trung: <span class="mono">0.01&lambda;<sub>B</sub> = 60 km</span>. Vì <span class="mono">l<sub>B</sub> = 120 km &gt; 60 km</span> &rArr; <strong>Hệ thống B cũng cần mô hình đường dây dài</strong> (dù tần số rất thấp nhưng chiều dài quá lớn)!</p>
+          </div>
+        </article>
+
+        <!-- Exercise 2 -->
+        <article class="exercise-card">
+          <div class="exercise-head">
+            <span class="exercise-badge">Bài 2 &bull; Xếp chồng &amp; Tỉ lệ</span>
+            <span class="exercise-diff">Hệ thống 2 nguồn độc lập</span>
+          </div>
+          <p class="exercise-prompt">
+            Một mạch điện tuyến tính hộp đen có hai nguồn kích thích độc lập là nguồn áp <span class="mono">E₁</span> và nguồn dòng <span class="mono">J₂</span>. Người ta thực hiện 2 phép đo dòng điện <span class="mono">I<sub>tải</sub></span> qua một nhánh cố định:
+            <br />&bull; Khi <span class="mono">E₁ = 24 V</span> và <span class="mono">J₂ = 0</span> (hở mạch nguồn dòng): đo được <span class="mono">I<sub>tải</sub> = +6 A</span>.
+            <br />&bull; Khi <span class="mono">E₁ = 0</span> (ngắn mạch nguồn áp) và <span class="mono">J₂ = 4 A</span>: đo được <span class="mono">I<sub>tải</sub> = &minus;2 A</span>.
+            <br />a) Tính <span class="mono">I<sub>tải</sub></span> khi cấp đồng thời <span class="mono">E₁ = 36 V</span> và <span class="mono">J₂ = 10 A</span>.
+            <br />b) Giữ nguyên <span class="mono">J₂ = 10 A</span>, muốn triệt tiêu hoàn toàn dòng qua tải (<span class="mono">I<sub>tải</sub> = 0 A</span>) thì phải chỉnh <span class="mono">E₁</span> bằng bao nhiêu Vôn?
+          </p>
+          <div class="exercise-svg">
+            <svg viewBox="0 0 440 108" aria-label="Sơ đồ hộp đen tuyến tính 2 nguồn bài tập 2">
+              <rect width="440" height="108" fill="#f8fafc" />
+              <circle cx="52" cy="54" r="17" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <text x="52" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">E₁</text>
+              <line x1="69" y1="38" x2="120" y2="38" stroke="#334155" stroke-width="2" />
+              <line x1="69" y1="70" x2="120" y2="70" stroke="#334155" stroke-width="2" />
+              <rect x="120" y="20" width="200" height="68" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+              <text x="220" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Mạch Tuyến tính</text>
+              <text x="220" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0d9488" class="mono">I_tải = k₁·E₁ + k₂·J₂</text>
+              <line x1="320" y1="38" x2="371" y2="38" stroke="#334155" stroke-width="2" />
+              <line x1="320" y1="70" x2="371" y2="70" stroke="#334155" stroke-width="2" />
+              <circle cx="388" cy="54" r="17" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+              <text x="388" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">J₂</text>
+            </svg>
+          </div>
+          <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
+          <div class="solution-box">
+            <p><strong>a) Áp dụng Nguyên lý Tỉ lệ &amp; Xếp chồng:</strong></p>
+            <p>&bull; Thành phần do <span class="mono">E₁ = 36 V</span> gây ra: <span class="mono">I' = 6 &times; (36 / 24) = <strong>+9 A</strong></span>.</p>
+            <p>&bull; Thành phần do <span class="mono">J₂ = 10 A</span> gây ra: <span class="mono">I'' = &minus;2 &times; (10 / 4) = <strong>&minus;5 A</strong></span>.</p>
+            <p>&bull; Theo nguyên lý xếp chồng: <span class="mono">I<sub>tải</sub> = I' + I'' = 9 + (&minus;5) = <strong>+4 A</strong></span>.</p>
+            <p><strong>b) Tìm E₁ để I<sub>tải</sub> = 0 khi J₂ = 10 A:</strong></p>
+            <p>&bull; Để tổng bằng 0 thì <span class="mono">I' = &minus;I'' = +5 A</span> (mà hệ số tỉ lệ của E₁ là <span class="mono">6/24 = 0.25 A/V</span>).</p>
+            <p>&bull; Suy ra <span class="mono">0.25 &times; E₁ = 5</span> &rArr; <strong>E₁ = 20 V</strong>.</p>
+          </div>
+        </article>
+
+        <!-- Exercise 3 -->
+        <article class="exercise-card">
+          <div class="exercise-head">
+            <span class="exercise-badge">Bài 3 &bull; Kiểm định hộp đen</span>
+            <span class="exercise-diff">Tuyến tính &amp; Tính dừng</span>
+          </div>
+          <p class="exercise-prompt">
+            Khi thử nghiệm một thiết bị điện (hộp đen), kỹ sư ghi nhận 3 kết quả kích thích &rarr; đáp ứng như sau:
+            <br />1) Đầu vào <span class="mono">f₁(t) = 2 V</span> (tại t &ge; 0) &rarr; đầu ra <span class="mono">y₁(t) = 6 A</span>.
+            <br />2) Đầu vào <span class="mono">f₂(t) = 4 V</span> (tại t &ge; 0) &rarr; đầu ra <span class="mono">y₂(t) = 16 A</span>.
+            <br />3) Khi trễ kích thích <span class="mono">f₁</span> đi 3 giây tức là <span class="mono">f₁(t &minus; 3)</span> &rarr; đầu ra đo được đúng bằng <span class="mono">y₁(t &minus; 3)</span>.
+            <br />Hỏi hộp đen này có phải là mạch <strong>Tuyến tính</strong> không? Có phải mạch <strong>Dừng</strong> không? Giải thích!
+          </p>
+          <div class="exercise-svg">
+            <svg viewBox="0 0 440 96" aria-label="Kiểm định hộp đen bài tập 3">
+              <rect width="440" height="96" fill="#f8fafc" />
+              <rect x="28" y="26" width="94" height="44" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="75" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Vào f(t)</text>
+              <line x1="122" y1="48" x2="162" y2="48" stroke="#334155" stroke-width="2" />
+              <polygon points="168,48 160,44 160,52" fill="#334155" />
+              <rect x="170" y="18" width="100" height="60" rx="10" fill="#0f172a" />
+              <text x="220" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#38bdf8">HỘP ĐEN</text>
+              <line x1="270" y1="48" x2="310" y2="48" stroke="#334155" stroke-width="2" />
+              <polygon points="316,48 308,44 308,52" fill="#334155" />
+              <rect x="318" y="26" width="94" height="44" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" />
+              <text x="365" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">Ra y(t)</text>
+            </svg>
+          </div>
+          <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
+          <div class="solution-box">
+            <p><strong>1. Kiểm tra tính Tuyến tính (Nguyên lý tỉ lệ):</strong></p>
+            <p>&bull; Nhận thấy <span class="mono">f₂(t) = 2 &times; f₁(t)</span> (tăng đầu vào gấp 2 lần, từ 2 V lên 4 V).</p>
+            <p>&bull; Nếu mạch tuyến tính, theo nguyên lý tỉ lệ đầu ra phải tăng đúng 2 lần: <span class="mono">2 &times; 6 = 12 A</span>. Nhưng thực tế đo được <span class="mono">y₂ = 16 A &ne; 12 A</span>!</p>
+            <p>&rArr; Kết luận: <strong>Đây là mạch PHI TUYẾN (không tuyến tính).</strong></p>
+            <p><strong>2. Kiểm tra tính Dừng:</strong></p>
+            <p>&bull; Khi dịch kích thích sang phải 3 giây (<span class="mono">f₁(t &minus; 3)</span>), đáp ứng cũng chỉ dịch theo đúng 3 giây (<span class="mono">y₁(t &minus; 3)</span>) mà không đổi giá trị hay hình dạng.</p>
+            <p>&rArr; Kết luận: <strong>Đây là mạch DỪNG (bất biến theo thời gian), tức thuộc loại "Phi tuyến &ndash; Dừng".</strong></p>
+          </div>
+        </article>
+
+        <!-- Exercise 4 -->
+        <article class="exercise-card">
+          <div class="exercise-head">
+            <span class="exercise-badge">Bài 4 &bull; Sóng trên đường dây dài</span>
+            <span class="exercise-diff">Cáp đồng trục truyền hình</span>
+          </div>
+          <p class="exercise-prompt">
+            Một sợi cáp đồng trục truyền hình dài <span class="mono">l = 30 m</span> truyền tín hiệu cao tần <span class="mono">f = 100 MHz</span>. Do vật liệu cách điện bên trong cáp, tốc độ truyền sóng điện từ dọc theo cáp là <span class="mono">v = 2 &times; 10<sup>8</sup> m/s</span>.
+            <br />a) Tính bước sóng <span class="mono">&lambda;</span> của tín hiệu trong sợi cáp này và cho biết dọc theo sợi cáp chứa bao nhiêu chu kỳ bước sóng.
+            <br />b) Tính thời gian trễ <span class="mono">&Delta;t</span> để tín hiệu đi từ đầu cáp tới cuối cáp, từ đó giải thích vì sao ta phải dùng mô hình thông số rải (hệ phương trình đường dây dài).
+          </p>
+          <div class="exercise-svg">
+            <svg viewBox="0 0 440 96" aria-label="Cáp đồng trục truyền sóng bài tập 4">
+              <rect width="440" height="96" fill="#f8fafc" />
+              <line x1="40" y1="30" x2="400" y2="30" stroke="#334155" stroke-width="2.5" />
+              <line x1="40" y1="68" x2="400" y2="68" stroke="#334155" stroke-width="2.5" />
+              <path d="M 40 49 Q 55 32 70 49 Q 85 66 100 49 Q 115 32 130 49 Q 145 66 160 49 Q 175 32 190 49 Q 205 66 220 49 Q 235 32 250 49 Q 265 66 280 49 Q 295 32 310 49 Q 325 66 340 49 Q 355 32 370 49 Q 385 66 400 49" fill="none" stroke="#7c3aed" stroke-width="2.4" />
+              <text x="220" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">Cáp dài l = 30 m, f = 100 MHz, v = 2·10⁸ m/s</text>
+            </svg>
+          </div>
+          <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
+          <div class="solution-box">
+            <p><strong>a) Bước sóng trong cáp &amp; số chu kỳ:</strong></p>
+            <p>&bull; <span class="mono">&lambda; = v / f = (2 &times; 10<sup>8</sup>) / (100 &times; 10<sup>6</sup>) = <strong>2 m</strong></span>.</p>
+            <p>&bull; Số chu kỳ bước sóng dọc theo cáp dài 30 m: <span class="mono">N = l / &lambda; = 30 / 2 = <strong>15 bước sóng</strong></span>!</p>
+            <p><strong>b) Thời gian trễ &amp; Kết luận mô hình:</strong></p>
+            <p>&bull; Thời gian truyền từ đầu tới cuối cáp: <span class="mono">&Delta;t = l / v = 30 / (2&times;10<sup>8</sup>) = <strong>150 ns</strong></span> (trong khi 1 chu kỳ sóng chỉ dài <span class="mono">T = 1/f = 10 ns</span>, tức trễ tới 15 chu kỳ!).</p>
+            <p>&bull; Tại cùng một thời điểm <em>t</em>, điện áp ở các vị trí <em>x</em> khác nhau dọc theo dây có độ lớn và dấu khác nhau hoàn toàn. Vì vậy không thể coi cả sợi dây là 1 điểm, mà bắt buộc phải dùng <strong>mô hình thông số rải (đường dây dài)</strong> với <span class="mono">u(x, t)</span> và <span class="mono">i(x, t)</span>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIDEO-LIKE BOTTOM PLAYER BAR ==================== -->
+  <footer class="player-bar" aria-label="Thanh điều khiển bài giảng tương tác">
+    <div class="progress-track" id="progressTrack" title="Tiến độ bài giảng">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="player-inner">
+      <div class="player-controls">
+        <button class="p-btn" id="prevBtn" title="Cảnh trước">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+          Lùi cảnh
+        </button>
+        <button class="p-btn" id="autoPlayBtn" title="Phát tự động chuyển cảnh như video">
+          <svg id="playIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="autoPlayText">Phát tự động</span>
+        </button>
+        <button class="p-btn" id="nextBtn" title="Cảnh tiếp theo">
+          Tiến cảnh
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button class="p-btn" id="voiceBtn" title="Bật/Tắt giọng đọc thuyết minh tiếng Việt">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span id="voiceBtnText">Thuyết minh: Tắt</span>
+        </button>
+      </div>
+      <div class="player-caption" id="playerCaption">Phân cảnh 1: Phân biệt mạch thông số tập trung và mạch thông số rải đường dây dài...</div>
+      <div class="slide-counter" id="slideCounter">1 / 5</div>
+    </div>
+  </footer>
+
+  <script>
+    // ================== SLIDE NAVIGATION & VIDEO-LIKE PLAYER ==================
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const autoPlayBtn = document.getElementById("autoPlayBtn");
+    const autoPlayText = document.getElementById("autoPlayText");
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceBtnText = document.getElementById("voiceBtnText");
+    const slideCounter = document.getElementById("slideCounter");
+    const progressFill = document.getElementById("progressFill");
+    const playerCaption = document.getElementById("playerCaption");
+
+    const narrations = [
+      "Phân cảnh 1: Phân loại theo không gian gồm mạch thông số tập trung và mạch thông số rải. Khi kích thước mạch nhỏ hơn hoặc bằng một phần trăm bước sóng, ta dùng thông số tập trung. Khi kích thước so được với bước sóng, dòng và áp biến thiên dọc theo dây và tuân theo phương trình đạo hàm riêng của đường dây dài.",
+      "Phân cảnh 2: Mạch điện được gọi là tuyến tính khi thỏa mãn đồng thời nguyên lý xếp chồng và nguyên lý tỉ lệ. Khi áp dụng xếp chồng, ta triệt tiêu nguồn áp bằng cách ngắn mạch và triệt tiêu nguồn dòng bằng cách hở mạch.",
+      "Phân cảnh 3: Mạch dừng là mạch có thông số R, L, C không đổi theo thời gian, nên khi dịch kích thích đi một khoảng tô thì đáp ứng cũng chỉ dịch theo y hệt. Mạch hội tụ cả ba tính chất tuyến tính, dừng và thông số tập trung được gọi là mạch T T D.",
+      "Phân cảnh 4: Góc mở rộng kết nối ba trụ cột toán học: Đại số tuyến tính lý giải phép xếp chồng và ma trận, Lượng giác và Số phức j chỉ áp dụng được khi mạch tuyến tính bảo toàn dạng sóng hình sin mà không gây méo hài.",
+      "Phân cảnh 5: Bảng tổng hợp ba tiêu chí phân loại mạch, câu hỏi trắc nghiệm nhanh và bốn bài tập thực hành có lời giải chi tiết."
+    ];
+
+    let currentSlide = 0;
+    let isAutoPlaying = false;
+    let isVoiceOn = false;
+    let autoTimer = null;
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speakCurrentSlide(onComplete) {
+      stopSpeech();
+      if (!isVoiceOn || !("speechSynthesis" in window)) {
+        if (onComplete) onComplete(false);
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(narrations[currentSlide]);
+      utter.lang = "vi-VN";
+      utter.rate = 1.02;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("vi"));
+      if (viVoice) utter.voice = viVoice;
+      utter.onend = () => { if (onComplete) onComplete(true); };
+      utter.onerror = () => { if (onComplete) onComplete(false); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function scheduleNextAuto() {
+      clearTimeout(autoTimer);
+      if (!isAutoPlaying) return;
+      if (isVoiceOn && "speechSynthesis" in window) {
+        speakCurrentSlide((spoke) => {
+          if (!isAutoPlaying) return;
+          autoTimer = setTimeout(advanceAutoSlide, spoke ? 1200 : 9500);
+        });
+      } else {
+        autoTimer = setTimeout(advanceAutoSlide, 9500);
+      }
+    }
+
+    function advanceAutoSlide() {
+      if (!isAutoPlaying) return;
+      if (currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+      else toggleAutoPlay(false);
+    }
+
+    function goToSlide(idx) {
+      currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+      tabBtns.forEach((b, i) => b.classList.toggle("active", i === currentSlide));
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+      playerCaption.textContent = narrations[currentSlide];
+
+      if (isAutoPlaying) scheduleNextAuto();
+      else if (isVoiceOn) speakCurrentSlide();
+      else stopSpeech();
+    }
+
+    function toggleAutoPlay(forceState) {
+      isAutoPlaying = typeof forceState === "boolean" ? forceState : !isAutoPlaying;
+      autoPlayBtn.classList.toggle("play-active", isAutoPlaying);
+      autoPlayText.textContent = isAutoPlaying ? "Đang phát..." : "Phát tự động";
+      if (isAutoPlaying) scheduleNextAuto();
+      else { clearTimeout(autoTimer); stopSpeech(); }
+    }
+
+    tabBtns.forEach((b) => b.addEventListener("click", () => goToSlide(Number(b.dataset.slide))));
+    prevBtn.addEventListener("click", () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentSlide + 1));
+    autoPlayBtn.addEventListener("click", () => toggleAutoPlay());
+    voiceBtn.addEventListener("click", () => {
+      isVoiceOn = !isVoiceOn;
+      voiceBtn.classList.toggle("voice-on", isVoiceOn);
+      voiceBtnText.textContent = isVoiceOn ? "Thuyết minh: Bật" : "Thuyết minh: Tắt";
+      if (isVoiceOn) {
+        if (isAutoPlaying) scheduleNextAuto();
+        else speakCurrentSlide();
+      } else stopSpeech();
+    });
+
+    // ================== SLIDE 1: LUMPED VS DISTRIBUTED CANVAS ==================
+    const s1Canvas = document.getElementById("s1Canvas");
+    const s1Ctx = s1Canvas.getContext("2d");
+    const s1LenSlider = document.getElementById("s1LenSlider");
+    const s1FreqSlider = document.getElementById("s1FreqSlider");
+    const s1LenVal = document.getElementById("s1LenVal");
+    const s1FreqVal = document.getElementById("s1FreqVal");
+    const s1Readout = document.getElementById("s1Readout");
+
+    function getS1Params() {
+      const lenM = (Number(s1LenSlider.value) * 0.25); // 0.25m .. 25m
+      const fMHz = Number(s1FreqSlider.value) * 2; // 2 MHz .. 200 MHz
+      const lambda = 300 / fMHz; // c = 3e8 m/s -> 300 / MHz
+      const ratio = lenM / lambda;
+      return { lenM, fMHz, lambda, ratio };
+    }
+
+    function drawSlide1(ts) {
+      const { lenM, fMHz, lambda, ratio } = getS1Params();
+      s1LenVal.textContent = `${lenM.toFixed(2)} m`;
+      s1FreqVal.textContent = `${fMHz} MHz (λ = ${lambda.toFixed(2)} m)`;
+
+      const isLumped = ratio <= 0.01;
+      const isTransition = ratio > 0.01 && ratio < 0.1;
+
+      const ctx = s1Ctx;
+      const W = s1Canvas.width, H = s1Canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, W, H);
+
+      // Status banner
+      ctx.fillStyle = isLumped ? "#dcfce7" : isTransition ? "#fef3c7" : "#fee2e2";
+      ctx.beginPath();
+      ctx.roundRect(18, 12, W - 36, 36, 8);
+      ctx.fill();
+      ctx.fillStyle = isLumped ? "#166534" : isTransition ? "#92400e" : "#991b1b";
+      ctx.font = "700 13px 'Be Vietnam Pro', sans-serif";
+      ctx.textAlign = "center";
+      const statusMsg = isLumped
+        ? `l_max / λ = ${ratio.toFixed(4)} ≤ 0.01 → MẠCH THÔNG SỐ TẬP TRUNG (u đầu ≈ u cuối)`
+        : isTransition
+          ? `l_max / λ = ${ratio.toFixed(3)} (vùng chuyển tiếp) → Bắt đầu có trễ pha dọc dây`
+          : `l_max / λ = ${ratio.toFixed(2)} > 0.01 → ĐƯỜNG DÂY DÀI (Thông số rải u(x, t))`;
+      ctx.fillText(statusMsg, W / 2, 35);
+
+      // Transmission line rails
+      const x0 = 56, x1 = W - 56, yTop = 105, yBot = 185;
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(x0, yTop); ctx.lineTo(x1, yTop);
+      ctx.moveTo(x0, yBot); ctx.lineTo(x1, yBot);
+      ctx.stroke();
+
+      // Wave u(x, t) traveling from x0 to x1
+      const t = ts / 1000;
+      const omega = 3.2;
+      const yMid = 145;
+      ctx.strokeStyle = isLumped ? "#0d9488" : "#7c3aed";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let px = x0; px <= x1; px += 3) {
+        const frac = (px - x0) / (x1 - x0);
+        const phase = omega * t - 2 * Math.PI * ratio * frac;
+        const y = yMid - Math.sin(phase) * 28;
+        if (px === x0) ctx.moveTo(px, y);
+        else ctx.lineTo(px, y);
+      }
+      ctx.stroke();
+
+      // Start & End voltage dots
+      const uStart = Math.sin(omega * t);
+      const uEnd = Math.sin(omega * t - 2 * Math.PI * ratio);
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath(); ctx.arc(x0, yMid - uStart * 28, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#2563eb";
+      ctx.beginPath(); ctx.arc(x1, yMid - uEnd * 28, 6, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "700 11.5px 'JetBrains Mono', monospace";
+      ctx.textAlign = "left";
+      ctx.fillText(`x=0: u=${(uStart * 10).toFixed(1)}V`, x0, 224);
+      ctx.textAlign = "right";
+      ctx.fillText(`x=${lenM.toFixed(1)}m: u=${(uEnd * 10).toFixed(1)}V`, x1, 224);
+
+      s1Readout.innerHTML = isLumped
+        ? `<span><strong>Thông số tập trung:</strong> Chấm đỏ (đầu dây) và chấm xanh (cuối dây) lên xuống <strong>gần như đồng thời</strong> — có thể bỏ qua tọa độ <em>x</em>!</span>`
+        : `<span><strong>Thông số rải (Đường dây dài):</strong> Dọc theo dây dài ${lenM.toFixed(1)} m chứa ${ratio.toFixed(2)} bước sóng — điện áp tại đầu và cuối dây <strong>khác hẳn nhau tại cùng thời điểm <em>t</em></strong>!</span>`;
+    }
+
+    function s1AnimLoop(ts) {
+      if (currentSlide === 0) drawSlide1(ts);
+      requestAnimationFrame(s1AnimLoop);
+    }
+    requestAnimationFrame(s1AnimLoop);
+
+    // ================== SLIDE 2: SUPERPOSITION LAB ==================
+    let s2View = "both";
+    const s2ViewBtns = Array.from(document.querySelectorAll("#s2ViewBtns .btn-action"));
+    const s2ESlider = document.getElementById("s2ESlider");
+    const s2JSlider = document.getElementById("s2JSlider");
+    const s2EVal = document.getElementById("s2EVal");
+    const s2JVal = document.getElementById("s2JVal");
+    const s2CircuitSvg = document.getElementById("s2CircuitSvg");
+    const s2Readout = document.getElementById("s2Readout");
+
+    function updateSlide2() {
+      const E1 = Number(s2ESlider.value);
+      const J2 = Number(s2JSlider.value);
+      s2EVal.textContent = `${E1} V`;
+      s2JVal.textContent = `${J2} A`;
+
+      // Circuit: Left loop E1 -> R1(6Ω) -> Center node A; Center R3(6Ω) to ground; Right branch J2 into node A (with R2=6Ω in parallel or simple node)
+      // Node A equation with R1=6Ω (to E1), R3=6Ω (center load down), J2 injected into node A:
+      // (VA - E1)/6 + VA/6 = J2  => VA/3 = E1/6 + J2 => VA = 0.5*E1 + 3*J2
+      // Current down through center resistor R3=6Ω: i = VA / 6 = E1/12 + 0.5*J2
+      const iPrime = E1 / 12;
+      const iDoublePrime = 0.5 * J2;
+      const iTotal = iPrime + iDoublePrime;
+
+      const showE = s2View === "both" || s2View === "onlyE";
+      const showJ = s2View === "both" || s2View === "onlyJ";
+      const activeI = s2View === "both" ? iTotal : s2View === "onlyE" ? iPrime : iDoublePrime;
+
+      s2CircuitSvg.innerHTML = `
+        <!-- Top rails -->
+        <line x1="80" y1="54" x2="265" y2="54" stroke="#334155" stroke-width="2.8"/>
+        <line x1="265" y1="54" x2="450" y2="54" stroke="${showJ ? '#334155' : '#cbd5e1'}" stroke-width="2.8" stroke-dasharray="${showJ ? 'none' : '5 4'}"/>
+        <!-- Bottom rail -->
+        <line x1="80" y1="196" x2="450" y2="196" stroke="#334155" stroke-width="2.8"/>
+
+        <!-- Left Branch: E1 + R1=6Ω -->
+        <line x1="80" y1="54" x2="80" y2="94" stroke="#334155" stroke-width="2.8"/>
+        <line x1="80" y1="156" x2="80" y2="196" stroke="#334155" stroke-width="2.8"/>
+        ${showE
+          ? `<circle cx="80" cy="125" r="24" fill="#fffbeb" stroke="#d97706" stroke-width="2.8"/>
+             <text x="80" y="119" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">+</text>
+             <text x="80" y="139" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">−</text>
+             <text x="42" y="129" text-anchor="end" font-size="13" font-weight="800" fill="#b45309">E₁=${E1}V</text>`
+          : `<line x1="80" y1="94" x2="80" y2="156" stroke="#dc2626" stroke-width="4.5"/>
+             <text x="46" y="129" text-anchor="end" font-size="11.5" font-weight="800" fill="#dc2626">Ngắn mạch</text>`}
+        <!-- R1 -->
+        <path d="M 135 54 L 142 44 L 152 64 L 162 44 L 172 64 L 182 44 L 189 54" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+        <rect x="135" y="42" width="54" height="24" fill="none"/>
+        <text x="162" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">R₁ = 6 Ω</text>
+
+        <!-- Center Branch: R3 = 6Ω (Measured current i) -->
+        <circle cx="265" cy="54" r="5" fill="#0f172a"/>
+        <circle cx="265" cy="196" r="5" fill="#0f172a"/>
+        <line x1="265" y1="54" x2="265" y2="96" stroke="#334155" stroke-width="2.8"/>
+        <path d="M 265 96 L 275 102 L 255 112 L 275 122 L 255 132 L 275 142 L 255 152 L 265 158" fill="none" stroke="#0d9488" stroke-width="3"/>
+        <line x1="265" y1="158" x2="265" y2="196" stroke="#334155" stroke-width="2.8"/>
+        <text x="284" y="130" font-size="12" font-weight="800" fill="#0f766e">R₃ = 6 Ω</text>
+        <!-- Current arrow down -->
+        <line x1="244" y1="68" x2="244" y2="104" stroke="#dc2626" stroke-width="3"/>
+        <polygon points="244,112 238,101 250,101" fill="#dc2626"/>
+        <text x="234" y="88" text-anchor="end" font-size="14" font-weight="800" fill="#dc2626" class="mono">
+          ${s2View === 'both' ? 'i' : s2View === 'onlyE' ? "i'" : "i''"} = ${activeI.toFixed(1)} A
+        </text>
+
+        <!-- Right Branch: J2 -->
+        ${showJ
+          ? `<line x1="450" y1="54" x2="450" y2="98" stroke="#334155" stroke-width="2.8"/>
+             <line x1="450" y1="152" x2="450" y2="196" stroke="#334155" stroke-width="2.8"/>
+             <circle cx="450" cy="125" r="24" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.8"/>
+             <line x1="450" y1="140" x2="450" y2="115" stroke="#7c3aed" stroke-width="2.8"/>
+             <polygon points="450,108 444,118 456,118" fill="#7c3aed"/>
+             <text x="484" y="129" font-size="13" font-weight="800" fill="#6d28d9">J₂=${J2}A</text>`
+          : `<line x1="450" y1="54" x2="450" y2="98" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+             <circle cx="450" cy="102" r="4.5" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+             <circle cx="450" cy="148" r="4.5" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+             <line x1="450" y1="152" x2="450" y2="196" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+             <text x="462" y="129" font-size="11.5" font-weight="800" fill="#dc2626">Hở mạch</text>`}
+
+        <!-- Bottom summary pill -->
+        <rect x="95" y="212" width="370" height="28" rx="8" fill="#0f172a"/>
+        <text x="280" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#38bdf8" class="mono">
+          i' (${iPrime.toFixed(1)}A) + i'' (${iDoublePrime.toFixed(1)}A) = i_tổng (${iTotal.toFixed(1)}A)
+        </text>
+      `;
+
+      s2Readout.innerHTML = s2View === "both"
+        ? `<span>Cả 2 nguồn cùng chạy &rArr; <strong>i = ${iTotal.toFixed(1)} A</strong> (= ${iPrime.toFixed(1)} A + ${iDoublePrime.toFixed(1)} A).</span>`
+        : s2View === "onlyE"
+          ? `<span>Chỉ giữ nguồn áp E₁ (hở mạch nguồn dòng J₂) &rArr; dòng thành phần <strong>i' = E₁ / 12 = ${iPrime.toFixed(1)} A</strong>.</span>`
+          : `<span>Chỉ giữ nguồn dòng J₂ (ngắn mạch nguồn áp E₁) &rArr; dòng chia đôi <strong>i'' = J₂ / 2 = ${iDoublePrime.toFixed(1)} A</strong>.</span>`;
+    }
+
+    s2ViewBtns.forEach((b) => b.addEventListener("click", () => {
+      s2View = b.dataset.s2view;
+      s2ViewBtns.forEach((x) => x.classList.toggle("active-pill", x === b));
+      updateSlide2();
+    }));
+    [s2ESlider, s2JSlider].forEach((s) => s.addEventListener("input", updateSlide2));
+    updateSlide2();
+
+    // ================== SLIDE 3: TIME-INVARIANT VS TIME-VARYING ==================
+    let s3TI = true;
+    const s3TypeBtns = Array.from(document.querySelectorAll("#s3TypeBtns .btn-action"));
+    const s3TauSlider = document.getElementById("s3TauSlider");
+    const s3TauVal = document.getElementById("s3TauVal");
+    const s3OutTitle = document.getElementById("s3OutTitle");
+    const s3InWave = document.getElementById("s3InWave");
+    const s3RefGhost = document.getElementById("s3RefGhost");
+    const s3OutWave = document.getElementById("s3OutWave");
+    const s3Readout = document.getElementById("s3Readout");
+
+    function updateSlide3() {
+      const tau = Number(s3TauSlider.value);
+      s3TauVal.textContent = `τ = ${tau.toFixed(1)} s`;
+
+      const x0 = 44, x1 = 516, Tmax = 6.0;
+      let dIn = "", dOut = "", dGhost = "";
+      for (let k = 0; k <= 160; k++) {
+        const t = (k / 160) * Tmax;
+        const x = x0 + (k / 160) * (x1 - x0);
+        // Pulse u(t - tau) active in [tau, tau + 1.5]
+        const u = (t >= tau && t <= tau + 1.5) ? 1.0 : 0.0;
+        const yIn = 92 - u * 44;
+
+        // Output in TI: i(t) = u(t) / 4 = 0.25 -> scaled 44px; in TV: R(t) = 2 + 1.2*t -> amplitude shrinks over time!
+        const rConst = 4.0;
+        const rVar = 2.0 + 1.35 * t;
+        const outTI = u * (4.0 / rConst);
+        const outTV = u * (4.0 / rVar);
+        const outVal = s3TI ? outTI : outTV;
+
+        const yGhost = 214 - outTI * 44;
+        const yOut = 214 - outVal * 44;
+
+        dIn += (k === 0 ? "M " : " L ") + `${x.toFixed(1)} ${yIn.toFixed(1)}`;
+        dGhost += (k === 0 ? "M " : " L ") + `${x.toFixed(1)} ${yGhost.toFixed(1)}`;
+        dOut += (k === 0 ? "M " : " L ") + `${x.toFixed(1)} ${yOut.toFixed(1)}`;
+      }
+      s3InWave.setAttribute("d", dIn);
+      s3RefGhost.setAttribute("d", dGhost);
+      s3OutWave.setAttribute("d", dOut);
+
+      s3OutTitle.textContent = s3TI
+        ? "Đáp ứng i(t) (Mạch Dừng): Dịch theo đúng τ, chiều cao giữ nguyên!"
+        : "Đáp ứng i(t) (Mạch Không dừng): R(t) tăng theo thời gian nên xung bị lùn dần!";
+      s3Readout.innerHTML = s3TI
+        ? `<span><strong>Mạch Dừng:</strong> Bật nguồn lúc &tau; = ${tau.toFixed(1)} s hay lúc 0 s đều cho xung dòng điện <strong>cao bằng nhau tuyệt đối</strong>.</span>`
+        : `<span><strong>Mạch Không dừng:</strong> Vì <em>R(t)</em> tăng dần theo thời gian, càng bật muộn (&tau; = ${tau.toFixed(1)} s) thì dòng điện càng nhỏ — <strong>vi phạm tính bất biến thời gian</strong>!</span>`;
+    }
+
+    s3TypeBtns.forEach((b) => b.addEventListener("click", () => {
+      s3TI = b.dataset.ti === "true";
+      s3TypeBtns.forEach((x) => x.classList.toggle("active-pill", x === b));
+      updateSlide3();
+    }));
+    s3TauSlider.addEventListener("input", updateSlide3);
+    updateSlide3();
+
+    // ================== SLIDE 4: TRIG / PHASOR LINEAR VS NONLINEAR ==================
+    let s4Lin = true;
+    const s4ModeBtns = Array.from(document.querySelectorAll("#s4ModeBtns .btn-action"));
+    const s4AmpSlider = document.getElementById("s4AmpSlider");
+    const s4PhiSlider = document.getElementById("s4PhiSlider");
+    const s4AmpVal = document.getElementById("s4AmpVal");
+    const s4PhiVal = document.getElementById("s4PhiVal");
+    const s4PhasorGroup = document.getElementById("s4PhasorGroup");
+    const s4InWave = document.getElementById("s4InWave");
+    const s4OutWave = document.getElementById("s4OutWave");
+    const s4WaveNote = document.getElementById("s4WaveNote");
+    const s4Readout = document.getElementById("s4Readout");
+
+    function updateSlide4() {
+      const A = Number(s4AmpSlider.value);
+      const phiDeg = Number(s4PhiSlider.value);
+      const phiRad = (phiDeg * Math.PI) / 180;
+      s4AmpVal.textContent = A.toFixed(1);
+      s4PhiVal.textContent = `${phiDeg}°`;
+
+      // Phasor on left (center 106, 128)
+      const rPx = Math.min(68, A * 32);
+      const vx = 106 + rPx * Math.cos(phiRad);
+      const vy = 128 - rPx * Math.sin(phiRad);
+
+      s4PhasorGroup.innerHTML = s4Lin
+        ? `<line x1="106" y1="128" x2="${vx.toFixed(1)}" y2="${vy.toFixed(1)}" stroke="#2563eb" stroke-width="3.2"/>
+           <circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="5" fill="#dc2626"/>
+           <text x="106" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb" class="mono">Vector: ${A.toFixed(1)}∠${phiDeg}°</text>`
+        : `<line x1="106" y1="128" x2="${vx.toFixed(1)}" y2="${vy.toFixed(1)}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+           <text x="106" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">MÉO HÀI!</text>
+           <text x="106" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Không biểu diễn được 1 Vector!</text>`;
+
+      let dIn = "", dOut = "";
+      for (let x = 224; x <= 530; x += 3) {
+        const theta = ((x - 224) / 306) * Math.PI * 4 + phiRad;
+        const uIn = A * Math.sin(theta);
+        const yOutRaw = s4Lin ? uIn : Math.tanh(uIn * 1.45) * 1.15; // soft clipping saturation!
+        const yInPx = 128 - Math.max(-1.8, Math.min(1.8, uIn)) * 34;
+        const yOutPx = 128 - yOutRaw * 34;
+
+        dIn += (x === 224 ? "M " : " L ") + `${x} ${yInPx.toFixed(1)}`;
+        dOut += (x === 224 ? "M " : " L ") + `${x} ${yOutPx.toFixed(1)}`;
+      }
+      s4InWave.setAttribute("d", dIn);
+      s4OutWave.setAttribute("d", dOut);
+      s4OutWave.setAttribute("stroke", s4Lin ? "#2563eb" : "#dc2626");
+
+      s4WaveNote.textContent = s4Lin
+        ? "Ngõ ra vẫn là hình sin thuần khiết cùng tần số ω!"
+        : "Đỉnh sóng bị cắt dẹt (méo hài bậc cao) khi biên độ lớn!";
+      s4WaveNote.setAttribute("fill", s4Lin ? "#0d9488" : "#dc2626");
+
+      s4Readout.innerHTML = s4Lin
+        ? `<span><strong>Mạch Tuyến tính:</strong> Đưa sóng sin vào luôn cho ra sóng sin cùng tần số — đó là nền tảng để dùng <strong>Lượng giác &amp; Số phức (j)</strong>!</span>`
+        : `<span><strong>Mạch Phi tuyến:</strong> Khi tăng biên độ <em>A</em>, ngõ ra bị méo dạng (như loa rè), xuất hiện tần số lạ nên không thể chỉ dùng một vector số phức!</span>`;
+    }
+
+    s4ModeBtns.forEach((b) => b.addEventListener("click", () => {
+      s4Lin = b.dataset.s4lin === "true";
+      s4ModeBtns.forEach((x) => x.classList.toggle("active-pill", x === b));
+      updateSlide4();
+    }));
+    [s4AmpSlider, s4PhiSlider].forEach((s) => s.addEventListener("input", updateSlide4));
+    updateSlide4();
+
+    // ================== SLIDE 5: QUIZ & SOLUTION TOGGLES ==================
+    document.querySelectorAll(".quiz-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const parent = btn.closest(".quiz-opts");
+        parent.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("correct", "wrong"));
+        btn.classList.add(btn.dataset.correct === "true" ? "correct" : "wrong");
+      });
+    });
+
+    function toggleSol(btn) {
+      const box = btn.nextElementSibling;
+      const open = box.classList.toggle("open");
+      btn.textContent = open ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết";
+    }
+
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+  </script>
+</body>
+</html>
