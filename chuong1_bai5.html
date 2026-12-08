@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 1 - Bài 5: Các định luật cơ bản của mạch điện (KCL &amp; KVL) | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 108px;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .back-link:hover { background: #dbeafe; }
+
+    .lesson-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .chapter-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--text);
+      color: #ffffff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .lesson-title-bar h1 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .slide-tabs {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 0.65rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .slide-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Stage Container */
+    .stage {
+      max-width: var(--max-w);
+      margin: 1.35rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeSlide 0.32s ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      margin-bottom: 1rem;
+    }
+
+    .slide-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .slide-header h2 {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .concept-item {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 0.78rem 0.95rem;
+      font-size: 0.91rem;
+    }
+
+    .concept-item.teal { border-left-color: var(--teal); }
+    .concept-item.amber { border-left-color: var(--amber); }
+    .concept-item.violet { border-left-color: var(--violet); }
+    .concept-item.red { border-left-color: var(--red); }
+
+    .formula-box {
+      margin-top: 0.75rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.91rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.4rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-chip {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .note-banner {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.85rem;
+    }
+
+    .note-banner.blue {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    .note-banner.teal {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+      color: #115e59;
+    }
+
+    .std-box {
+      margin-top: 0.85rem;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid var(--violet);
+      color: #4c1d95;
+      font-size: 0.84rem;
+    }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .lab-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #99f6e4;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .controls-row {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.46rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+
+    .btn-action:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .btn-action.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-action.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-action.active-pill {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+
+    .slider-group {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      padding: 0.85rem;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .readout-bar {
+      margin-top: 0.8rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 0.86rem;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Analogy Cards */
+    .analogy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .analogy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .analogy-svg {
+      margin-top: 0.65rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .analogy-svg svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .analogy-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+    }
+
+    /* Tables & Quiz */
+    .summary-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.summary-table th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      font-weight: 600;
+    }
+
+    table.summary-table td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.summary-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .quiz-box {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .quiz-card p {
+      font-size: 0.89rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 0.48rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 600; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Creative Practice Exercises */
+    .section-divider {
+      margin: 1.75rem 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-divider h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exercise-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .exercise-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .exercise-diff {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .exercise-prompt {
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .exercise-svg {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .exercise-svg svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .solution-toggle {
+      align-self: flex-start;
+      border: 1px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .solution-toggle:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .solution-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--teal);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .solution-box.open {
+      display: block;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .solution-box p + p {
+      margin-top: 0.45rem;
+    }
+
+    /* Bottom Video-Style Player Bar */
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(14px);
+      color: #f8fafc;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+      transition: width 0.25s ease;
+    }
+
+    .player-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .p-btn {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.46rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .p-btn:hover:not(:disabled) {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: #38bdf8;
+    }
+
+    .p-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .p-btn.play-active {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .p-btn.voice-on {
+      background: #0d9488;
+      border-color: #14b8a6;
+    }
+
+    .player-caption {
+      flex: 1;
+      min-width: 200px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .slide-grid { grid-template-columns: 1fr; }
+      .exercise-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding-bottom: 145px; }
+      .player-caption { display: none; }
+      .player-inner { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Mục lục Mạch điện 1
+      </a>
+      <div class="lesson-title-bar">
+        <span class="chapter-pill">Chương 1 &bull; Bài 5</span>
+        <h1>Các định luật cơ bản của mạch điện: KCL &amp; KVL (1.6)</h1>
+      </div>
+    </div>
+
+    <div class="slide-tabs" id="slideTabs" role="tablist" aria-label="Các phân cảnh bài giảng">
+      <button class="tab-btn active" data-slide="0">1. Nhánh, Nút, Vòng &amp; Mắt lưới</button>
+      <button class="tab-btn" data-slide="1">2. Định luật KCL &amp; KVL</button>
+      <button class="tab-btn" data-slide="2">3. Giải mạch &amp; Nguồn phụ thuộc</button>
+      <button class="tab-btn" data-slide="3">4. Mở rộng Toán – Lý</button>
+      <button class="tab-btn" data-slide="4">5. Ôn tập &amp; Bài tập</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- ==================== SLIDE 1: TOPOLOGY ==================== -->
+    <section class="slide active" data-title="1.6 Cấu trúc mạch: Nhánh, Nút, Vòng, Mắt lưới">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 1 / 5 &bull; Hình học mạch điện (Topology)</div>
+        <h2>Phân tích vs. Tổng hợp &amp; Phân biệt Nhánh, Nút, Vòng, Mắt lưới</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">4 Khái niệm nền tảng để không viết dư hay thiếu phương trình</div>
+          <ul class="concept-list">
+            <li class="concept-item">
+              <strong>Phân tích vs. Tổng hợp mạch:</strong> <em>Phân tích</em> là biết sẵn sơ đồ và thông số &rarr; tìm dòng, áp, công suất. <em>Tổng hợp</em> là bài toán thiết kế ngược: từ yêu cầu đáp ứng &rarr; chế tạo ra sơ đồ mạch phù hợp.
+            </li>
+            <li class="concept-item teal">
+              <strong>Nhánh (Branch) &amp; Nút (Node):</strong> <em>Nhánh</em> là một đoạn gồm một hoặc nhiều phần tử hai cực mắc nối tiếp có <strong>cùng một dòng điện</strong> chạy qua. <em>Nút</em> là điểm nối chung giữa các nhánh.
+            </li>
+            <li class="concept-item amber">
+              <strong>Vòng (Loop) &amp; Mắt lưới (Mesh):</strong> <em>Vòng</em> là đường khép kín bất kỳ (bỏ 1 nhánh là hở). Với <strong>mạch phẳng</strong> (vẽ không cắt dây nhau), <em>mắt lưới</em> là những ô vòng nhỏ nhất <strong>không chứa vòng nào bên trong nó</strong>.
+            </li>
+          </ul>
+
+          <div class="std-box">
+            <strong>Lưu ý chuẩn hóa kiến thức (Việt Nam &harr; IEEE / IEC):</strong>
+            <br />&bull; Tài liệu tiếng Việt thường ký hiệu <strong>d</strong> là số nút (đỉnh) và <strong>n</strong> là số nhánh &rArr; số mắt lưới độc lập là <span class="mono">(n &minus; d + 1)</span>. Trong chuẩn quốc tế IEEE, <strong>n</strong> lại là số nút (<em>nodes</em>) và <strong>b</strong> là số nhánh (<em>branches</em>) &rArr; số mắt lưới là <span class="mono">(b &minus; n + 1)</span>!
+            <br />&bull; Trong lý thuyết ma trận tổng quát, một nhánh chuẩn chỉ chứa đúng <strong>1 phần tử hai cực đơn lẻ</strong>; còn khi giải tay bằng KCL/KVL, ta gộp các phần tử nối tiếp thành 1 nhánh để giảm ẩn số.
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Khám phá Sơ đồ 6 Nhánh, 4 Nút &amp; Mạch Không phẳng</span>
+            <span class="lab-badge">Bấm tô sáng</span>
+          </div>
+
+          <div class="controls-row" style="margin-top:0; margin-bottom:0.75rem;" id="s1TopoBtns">
+            <button class="btn-action active-pill" data-topo="all">Toàn mạch (6 nhánh, 4 nút)</button>
+            <button class="btn-action" data-topo="meshes">3 Mắt lưới (a, b, c)</button>
+            <button class="btn-action" data-topo="loopD">Vòng ghép (d) &ne; Mắt lưới</button>
+            <button class="btn-action" data-topo="surface">Mặt kín S (Cut-set)</button>
+            <button class="btn-action" data-topo="nonplanar">Mạch không phẳng</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 265" aria-label="Minh họa nhánh, nút, vòng, mắt lưới và mạch không phẳng">
+              <rect width="560" height="265" fill="#f8fafc" />
+              <g id="s1TopoSvg"></g>
+            </svg>
+          </div>
+
+          <div class="readout-bar" id="s1Readout">
+            <span>Mạch phẳng gồm <strong>d = 4 nút</strong> (A, B, C, D) và <strong>n = 6 nhánh</strong> &rArr; có 3 PT KCL độc lập và 6 &minus; 4 + 1 = 3 PT KVL độc lập (tổng = 6 PT cho 6 ẩn dòng!).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: KCL & KVL ==================== -->
+    <section class="slide" data-title="Định luật Kirchhoff 1 (KCL) & Kirchhoff 2 (KVL)">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 2 / 5 &bull; Hai định luật trụ cột của Lý thuyết mạch</div>
+        <h2>Định luật Kirchhoff 1 (KCL) &amp; Định luật Kirchhoff 2 (KVL)</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">Bản chất vật lý &amp; Công thức chuẩn hóa</div>
+          <ul class="concept-list">
+            <li class="concept-item">
+              <strong>Định luật Kirchhoff 1 (KCL / K1 — Tính liên tục dòng điện):</strong>
+              <br />Tổng đại số dòng điện tại một nút (hoặc xuyên qua một mặt kín S bất kỳ) bằng 0:
+              <br /><span class="mono">&sum; i<sub>vào</sub> = &sum; i<sub>ra</sub></span> &nbsp;(hoặc <span class="mono">&sum;<sub>nút</sub> &plusmn;i<sub>k</sub> = 0</span>).
+              <br />Mạch đơn liên có <em>d</em> nút viết được đúng <strong>(d &minus; 1)</strong> phương trình KCL độc lập (nếu có <em>m</em> mảnh rời nhau thì viết <strong>d &minus; m</strong> PT).
+            </li>
+            <li class="concept-item teal">
+              <strong>Định luật Kirchhoff 2 (KVL / K2 — Tính chất thế điện áp):</strong>
+              <br />Đi trọn một vòng kín theo chiều chọn trước, tổng đại số điện áp trên các phần tử bằng 0:
+              <br /><span class="mono">&sum;<sub>vòng</sub> &plusmn;u<sub>k</sub> = 0</span> &nbsp;&hArr;&nbsp; <span class="mono">&sum;<sub>vòng</sub> &plusmn;u<sub>phần tử</sub> = &sum;<sub>vòng</sub> &plusmn;e<sub>k</sub></span>.
+              <br /><em>Quy tắc dấu khi đi theo chiều vòng:</em> Với phần tử thụ động, đi từ (+) sang (&minus;) lấy <strong>+</strong>; với nguồn sđđ <em>e</em>, đi từ (&minus;) sang (+) lấy <strong>+</strong> ở vế phải!
+            </li>
+          </ul>
+
+          <div class="std-box">
+            <strong>Lưu ý chuẩn hóa kiến thức (Hiệu đính KVL dạng vi tích phân):</strong>
+            <br />Công thức KVL viết theo dòng nhánh chuẩn phải đầy đủ hai vế và chứa <strong>điện áp ban đầu u<sub>Ck</sub>(t₀)</strong> của tụ điện (một số bản in cũ dễ bị thiếu dấu <span class="mono">=</span> hoặc bỏ quên điều kiện đầu của tích phân):
+            <br /><span class="mono">&sum; (&plusmn;R<sub>k</sub>i<sub>k</sub> &plusmn; L<sub>k</sub>di<sub>k</sub>/dt &plusmn; [(1/C<sub>k</sub>)&int;<sub>t₀</sub><sup>t</sup> i<sub>k</sub>(&tau;)d&tau; + u<sub>Ck</sub>(t₀)]) = &sum; &plusmn;e<sub>k</sub></span>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Phòng thí nghiệm KCL, KVL &amp; Bảo toàn công suất</span>
+            <span class="lab-badge">Giải mạch trực tiếp</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 255" aria-label="Mạch 2 mắt lưới kiểm chứng KCL và KVL theo thời gian thực">
+              <rect width="560" height="255" fill="#f8fafc" />
+              <g id="s2CircuitSvg"></g>
+            </svg>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s2E1Slider"><span>Nguồn E₁ (trái)</span><span class="mono" id="s2E1Val">18 V</span></label>
+              <input type="range" id="s2E1Slider" min="6" max="30" step="3" value="18" />
+            </div>
+            <div class="slider-item">
+              <label for="s2E2Slider"><span>Nguồn E₂ (phải)</span><span class="mono" id="s2E2Val">6 V</span></label>
+              <input type="range" id="s2E2Slider" min="0" max="24" step="3" value="6" />
+            </div>
+            <div class="slider-item">
+              <label for="s2R2Slider"><span>Điện trở giữa R₂</span><span class="mono" id="s2R2Val">6 &Omega;</span></label>
+              <input type="range" id="s2R2Slider" min="2" max="12" step="2" value="6" />
+            </div>
+          </div>
+
+          <div class="readout-bar" id="s2Readout">
+            <span>Kiểm tra KCL nút A &amp; KVL 2 mắt lưới theo thời gian thực!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: SOLVING WITH DEPENDENT SOURCES ==================== -->
+    <section class="slide" data-title="Giải mạch KCL–KVL & Lưu ý Nguồn phụ thuộc">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 3 / 5 &bull; Thực hành lập hệ phương trình</div>
+        <h2>Quy trình Giải mạch KCL–KVL &amp; Xử lý Nguồn phụ thuộc</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">4 Bước giải mọi bài toán mạch bằng KCL + KVL</div>
+          <ul class="concept-list">
+            <li class="concept-item">
+              <strong>Bước 1:</strong> Chọn tùy ý chiều dương dòng điện trên đủ <em>n</em> nhánh (lưu ý nếu giải ra giá trị âm nghĩa là dòng thực chạy ngược chiều mũi tên đã chọn!).
+            </li>
+            <li class="concept-item teal">
+              <strong>Bước 2:</strong> Viết <strong>(d &minus; 1)</strong> phương trình KCL độc lập cho (d &minus; 1) nút.
+            </li>
+            <li class="concept-item amber">
+              <strong>Bước 3:</strong> Viết <strong>(n &minus; d + 1)</strong> phương trình KVL độc lập (chọn ngay các mắt lưới nếu là mạch phẳng).
+            </li>
+            <li class="concept-item violet">
+              <strong>Bước 4 (Nếu có nguồn phụ thuộc):</strong> Biểu diễn biến điều khiển (như <span class="mono">u₁, i₁</span>) theo các ẩn dòng nhánh vừa đặt, rồi giải hệ phương trình tuyến tính!
+            </li>
+          </ul>
+
+          <div class="std-box">
+            <strong>Lưu ý chuẩn hóa kiến thức (Cẩn trọng dấu âm khi giải tay):</strong>
+            <br />Trong một số tài liệu cũ, lỗi in ấn rất hay làm rơi mất dấu trừ ở nghiệm trung gian (ví dụ hệ 2 mắt lưới cho <span class="mono">I₁ = 10 A, I₂ = &minus;2 A, I₃ = 12 A</span> nhưng lại in nhầm thành <span class="mono">I₂ = +2 A</span>). Mẹo tự kiểm tra ngay trong 5 giây: <strong>thay nghiệm vào KCL tại nút</strong> (<span class="mono">&minus;10 + (&minus;2) + 12 = 0</span>) và kiểm tra <strong>cân bằng công suất</strong>!
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Giải tự động Mạch có Nguồn áp phụ thuộc r&middot;I₁</span>
+            <span class="lab-badge">Kiểm tra dấu âm</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 250" aria-label="Mô phỏng mạch có nguồn phụ thuộc r.I1">
+              <rect width="560" height="250" fill="#f8fafc" />
+              <g id="s3DepCircSvg"></g>
+            </svg>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s3ESlider"><span>Nguồn E</span><span class="mono" id="s3EVal">12 V</span></label>
+              <input type="range" id="s3ESlider" min="6" max="24" step="3" value="12" />
+            </div>
+            <div class="slider-item">
+              <label for="s3GainSlider"><span>Hệ số phụ thuộc r</span><span class="mono" id="s3GainVal">8 &Omega;</span></label>
+              <input type="range" id="s3GainSlider" min="0" max="12" step="2" value="8" />
+            </div>
+          </div>
+
+          <div class="readout-bar" id="s3Readout">
+            <span>Khi r = 8 &Omega;, giải hệ thu được <strong>I₁ = 10.0 A, I₂ = &minus;2.0 A, I₃ = 12.0 A</strong> — dấu trừ ở I₂ nghĩa là dòng thực tế đi từ dưới lên nút a!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: MATH & PHYSICS EXTENSIONS ==================== -->
+    <section class="slide" data-title="Góc mở rộng & Liên hệ Toán học – Vật lý">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 4 / 5 &bull; Góc mở rộng &amp; Liên hệ Toán học – Vật lý</div>
+        <h2>Vì sao cần đúng (d &minus; 1) nút &amp; (n &minus; d + 1) vòng? Bản chất Đại số Tuyến tính!</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">3 Trụ cột Toán – Lý – Đời sống đứng sau KCL &amp; KVL</div>
+          <div class="analogy-grid">
+            <div class="analogy-card">
+              <span class="analogy-tag" style="background:var(--primary-soft);color:var(--primary-dark);">1. Đại số tuyến tính (Hạng ma trận)</span>
+              <p style="font-size:0.84rem;">
+                Nếu viết KCL cho cả <em>d</em> nút, đem cộng vế theo vế sẽ triệt tiêu sạch thành <span class="mono">0 = 0</span>! Nghĩa là ma trận liên kết nút có hạng <span class="mono">rank = d &minus; 1</span> (chỉ có <em>d &minus; 1</em> hàng độc lập tuyến tính). Ghép thêm <span class="mono">(n &minus; d + 1)</span> phương trình KVL độc lập ta có đúng <strong>ma trận vuông n&times;n khả nghịch</strong> để giải duy nhất <em>n</em> dòng nhánh!
+              </p>
+              <div class="analogy-svg">
+                <svg viewBox="0 0 420 124" aria-label="Sơ đồ ma trận hạng (d-1) KCL kết hợp (n-d+1) KVL tạo ma trận vuông n nhân n khả nghịch">
+                  <rect width="420" height="124" fill="#f8fafc" />
+                  <!-- KCL Matrix Block -->
+                  <rect x="10" y="14" width="124" height="62" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+                  <text x="72" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">KCL: (d &minus; 1) hàng</text>
+                  <text x="72" y="45" text-anchor="middle" font-size="9" font-family="monospace" fill="#1e293b">[-1 +1  0 +1  0  0]</text>
+                  <text x="72" y="57" text-anchor="middle" font-size="9" font-family="monospace" fill="#1e293b">[ 0 -1 +1  0 -1  0]</text>
+                  <text x="72" y="69" text-anchor="middle" font-size="9" font-family="monospace" fill="#1e293b">[ 0  0 -1  0 +1 +1]</text>
+                  <!-- Redundant row -->
+                  <rect x="10" y="82" width="124" height="28" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <text x="72" y="95" text-anchor="middle" font-size="8.8" font-weight="700" fill="#dc2626">Hàng thứ d dư thừa</text>
+                  <text x="72" y="106" text-anchor="middle" font-size="8.5" fill="#991b1b">Cộng lại &rArr; 0 = 0 (bỏ)</text>
+
+                  <!-- Plus -->
+                  <text x="148" y="62" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">+</text>
+
+                  <!-- KVL Matrix Block -->
+                  <rect x="162" y="24" width="122" height="68" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6" />
+                  <text x="223" y="41" text-anchor="middle" font-size="10" font-weight="800" fill="#0f766e">KVL: (n &minus; d + 1) hàng</text>
+                  <text x="223" y="57" text-anchor="middle" font-size="9" font-family="monospace" fill="#1e293b">[ R₁  0  0 R₄  0  0]</text>
+                  <text x="223" y="70" text-anchor="middle" font-size="9" font-family="monospace" fill="#1e293b">[ 0  R₂  0 -R₄ R₅ 0]</text>
+                  <text x="223" y="83" text-anchor="middle" font-size="9" font-family="monospace" fill="#1e293b">[ 0   0 R₃  0 -R₅ R₆]</text>
+
+                  <!-- Equals -->
+                  <text x="298" y="62" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">=</text>
+
+                  <!-- Result Invertible Square Matrix -->
+                  <rect x="312" y="14" width="98" height="96" rx="8" fill="#0f172a" />
+                  <text x="361" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#38bdf8">Hệ n &times; n</text>
+                  <text x="361" y="50" text-anchor="middle" font-size="9.5" font-family="monospace" fill="#e2e8f0">M &middot; [I] = [E]</text>
+                  <line x1="324" y1="59" x2="398" y2="59" stroke="#334155" stroke-width="1" />
+                  <text x="361" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#34d399">det(M) &ne; 0</text>
+                  <text x="361" y="90" text-anchor="middle" font-size="8.8" fill="#cbd5e1">Nghiệm duy nhất</text>
+                  <text x="361" y="102" text-anchor="middle" font-size="9" font-family="monospace" fill="#fbbf24">[I₁ .. Iₙ]ᵀ</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="analogy-card">
+              <span class="analogy-tag" style="background:var(--teal-soft);color:var(--teal);">2. Vật lý &amp; Đời sống: Ngã tư &amp; Leo núi</span>
+              <p style="font-size:0.84rem;">
+                &bull; <strong>KCL &harr; Ngã tư giao thông:</strong> Lượng xe (hay nước) chảy vào ngã tư bao nhiêu phải thoát ra hết bấy nhiêu (bảo toàn điện tích).<br />
+                &bull; <strong>KVL &harr; Leo núi khép kín:</strong> Đi bộ từ chân núi leo lên đỉnh (+12 m), xuống dốc (&minus;4 m) rồi đi bộ tiếp về đúng điểm xuất phát (&minus;8 m) thì tổng độ cao thay đổi ròng <strong>luôn bằng 0</strong>!
+              </p>
+              <div class="analogy-svg">
+                <svg viewBox="0 0 420 126" aria-label="Hình ảnh hóa KCL như ngã tư giao thông và KVL như hành trình leo núi khép kín">
+                  <rect width="420" height="126" fill="#f8fafc" />
+                  <!-- Left panel: KCL Intersection -->
+                  <rect x="8" y="8" width="194" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                  <text x="105" y="23" text-anchor="middle" font-size="9.8" font-weight="800" fill="#1d4ed8">KCL &harr; Ngã tư giao thông</text>
+                  <!-- Roads -->
+                  <rect x="24" y="54" width="162" height="18" fill="#e2e8f0" />
+                  <rect x="96" y="28" width="18" height="72" fill="#e2e8f0" />
+                  <circle cx="105" cy="63" r="10" fill="#0f172a" />
+                  <text x="105" y="66.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">Nút</text>
+                  <!-- Arrows in (blue) -->
+                  <line x1="26" y1="63" x2="88" y2="63" stroke="#2563eb" stroke-width="2.6" />
+                  <polygon points="92,63 83,58.5 83,67.5" fill="#2563eb" />
+                  <text x="53" y="50" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">i₁ = 4 (vào)</text>
+
+                  <line x1="105" y1="102" x2="105" y2="79" stroke="#2563eb" stroke-width="2.6" />
+                  <polygon points="105,74 100.5,83 109.5,83" fill="#2563eb" />
+                  <text x="148" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">i₂ = 2 (vào)</text>
+                  <!-- Arrows out (teal) -->
+                  <line x1="118" y1="63" x2="180" y2="63" stroke="#0d9488" stroke-width="2.6" />
+                  <polygon points="185,63 176,58.5 176,67.5" fill="#0d9488" />
+                  <text x="156" y="50" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">i₃ = 5 (ra)</text>
+
+                  <line x1="105" y1="50" x2="105" y2="33" stroke="#0d9488" stroke-width="2.6" />
+                  <polygon points="105,28 100.5,37 109.5,37" fill="#0d9488" />
+                  <text x="64" y="38" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">i₄ = 1 (ra)</text>
+                  <text x="105" y="113" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">Vào (4 + 2) = Ra (5 + 1)</text>
+
+                  <!-- Right panel: KVL Mountain Loop -->
+                  <rect x="212" y="8" width="200" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                  <text x="312" y="23" text-anchor="middle" font-size="9.8" font-weight="800" fill="#b45309">KVL &harr; Leo núi khép kín</text>
+                  <!-- Ground 0m -->
+                  <line x1="224" y1="92" x2="400" y2="92" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <!-- Mountain contour -->
+                  <polyline points="232,92 284,38 332,58 388,92" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linejoin="round" />
+                  <!-- Return loop arrow along base -->
+                  <line x1="388" y1="97" x2="238" y2="97" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 2" />
+                  <polygon points="232,97 240,93.5 240,100.5" fill="#7c3aed" />
+                  <!-- Points & Labels -->
+                  <circle cx="232" cy="92" r="3.5" fill="#0f172a" />
+                  <circle cx="284" cy="38" r="3.5" fill="#d97706" />
+                  <circle cx="332" cy="58" r="3.5" fill="#0d9488" />
+                  <circle cx="388" cy="92" r="3.5" fill="#0f172a" />
+                  <text x="249" y="61" font-size="9" font-weight="800" fill="#b45309">+12 m</text>
+                  <text x="312" y="44" font-size="9" font-weight="800" fill="#dc2626">&minus;4 m</text>
+                  <text x="369" y="69" font-size="9" font-weight="800" fill="#0f766e">&minus;8 m</text>
+                  <text x="232" y="84" font-size="8" font-weight="700" fill="#475569">0 m</text>
+                  <text x="312" y="113" text-anchor="middle" font-size="8.6" font-weight="700" fill="#7c3aed">+12 &minus; 4 &minus; 8 = 0 m (về điểm cũ)</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="analogy-card">
+              <span class="analogy-tag" style="background:var(--violet-soft);color:var(--violet);">3. Lượng giác &amp; Số phức (j)</span>
+              <p style="font-size:0.84rem;">
+                Ở Chương 2 (mạch xoay chiều hình sin), KCL và KVL vẫn giữ nguyên cấu trúc nhưng chuyển từ đại số thực sang <strong>tổng vector quay / số phức</strong>: <span class="mono">&sum; I&#775; = 0</span> và <span class="mono">&sum; U&#775; = 0</span> (cộng các vector trên mặt phẳng phức tạo thành đa giác khép kín!).
+              </p>
+              <div class="analogy-svg">
+                <svg viewBox="0 0 420 126" aria-label="Đa giác khép kín vector số phức trên mặt phẳng phức và tổng sóng sin lượng giác">
+                  <rect width="420" height="126" fill="#f8fafc" />
+                  <!-- Left: Complex plane closed triangle -->
+                  <rect x="8" y="8" width="194" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                  <text x="105" y="22" text-anchor="middle" font-size="9.6" font-weight="800" fill="#6d28d9">Mặt phẳng phức (+1, +j)</text>
+                  <!-- Axes -->
+                  <line x1="30" y1="96" x2="188" y2="96" stroke="#94a3b8" stroke-width="1.2" />
+                  <line x1="46" y1="30" x2="46" y2="108" stroke="#94a3b8" stroke-width="1.2" />
+                  <text x="180" y="107" font-size="8.5" font-weight="700" fill="#64748b">+1 (Re)</text>
+                  <text x="51" y="37" font-size="8.5" font-weight="700" fill="#64748b">+j (Im)</text>
+                  <!-- Vector I1: (46,96) -> (126,96) -->
+                  <line x1="46" y1="96" x2="120" y2="96" stroke="#2563eb" stroke-width="2.5" />
+                  <polygon points="126,96 117,92 117,100" fill="#2563eb" />
+                  <text x="86" y="89" text-anchor="middle" font-size="9" font-weight="800" fill="#1d4ed8">I&#775;₁</text>
+                  <!-- Vector I2: (126,96) -> (156,46) -->
+                  <line x1="126" y1="96" x2="153" y2="51" stroke="#0d9488" stroke-width="2.5" />
+                  <polygon points="156,46 148,51.5 154.5,56" fill="#0d9488" />
+                  <text x="154" y="76" font-size="9" font-weight="800" fill="#0f766e">I&#775;₂</text>
+                  <!-- Vector -I3 closing back to origin: (156,46) -> (46,96) -->
+                  <line x1="156" y1="46" x2="52" y2="93" stroke="#7c3aed" stroke-width="2.3" stroke-dasharray="4 2" />
+                  <polygon points="46,96 56,95.5 52.5,88.5" fill="#7c3aed" />
+                  <text x="95" y="61" text-anchor="middle" font-size="9" font-weight="800" fill="#6d28d9">&minus;I&#775;₃</text>
+                  <text x="105" y="113" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">Đa giác khép kín: I&#775;₁ + I&#775;₂ &minus; I&#775;₃ = 0</text>
+
+                  <!-- Right: Trig sine wave superposition -->
+                  <rect x="212" y="8" width="200" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+                  <text x="312" y="22" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f766e">Lượng giác: Cộng sóng sin theo t</text>
+                  <line x1="224" y1="68" x2="400" y2="68" stroke="#94a3b8" stroke-width="1.1" />
+                  <line x1="232" y1="30" x2="232" y2="104" stroke="#94a3b8" stroke-width="1.1" />
+                  <!-- i1(t) sine -->
+                  <path d="M 232 68 Q 252 44, 272 68 T 312 68 T 352 68 T 392 68" fill="none" stroke="#2563eb" stroke-width="1.8" />
+                  <!-- i2(t) shifted sine -->
+                  <path d="M 232 82 Q 246 88, 260 68 T 300 68 T 340 68 T 380 68 L 392 80" fill="none" stroke="#0d9488" stroke-width="1.8" />
+                  <!-- i3(t) = i1+i2 resultant -->
+                  <path d="M 232 82 Q 252 34, 276 68 T 318 68 T 358 68 L 392 52" fill="none" stroke="#7c3aed" stroke-width="2.4" />
+                  <!-- Legend -->
+                  <text x="242" y="40" font-size="8.5" font-weight="800" fill="#1d4ed8">i₁(t)</text>
+                  <text x="278" y="40" font-size="8.5" font-weight="800" fill="#0f766e">i₂(t)</text>
+                  <text x="318" y="40" font-size="8.5" font-weight="800" fill="#6d28d9">i₃(t) = i₁ + i₂</text>
+                  <text x="312" y="113" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">Đúng tại mọi thời điểm t (góc pha &phi;)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Mô phỏng "Hành trình Leo núi Điện thế" kiểm chứng KVL = 0</span>
+            <span class="lab-badge">Đồ thị bậc thang</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 250" aria-label="Biểu đồ điện thế bậc thang dọc theo một vòng kín KVL">
+              <rect width="560" height="250" fill="#f8fafc" />
+              <g id="s4KvlWalkSvg"></g>
+            </svg>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s4E1Slider"><span>Độ cao nguồn E (bước nhảy +)</span><span class="mono" id="s4E1Val">12 V</span></label>
+              <input type="range" id="s4E1Slider" min="6" max="18" step="3" value="12" />
+            </div>
+            <div class="slider-item">
+              <label for="s4RatioSlider"><span>Tỉ lệ sụt áp R₁ / (R₁ + R₂)</span><span class="mono" id="s4RatioVal">50%</span></label>
+              <input type="range" id="s4RatioSlider" min="20" max="80" step="10" value="50" />
+            </div>
+          </div>
+
+          <div class="readout-bar" id="s4Readout">
+            <span>Bắt đầu từ mốc 0 V, đi qua nguồn tăng +12 V, qua R₁ hạ xuống, qua R₂ hạ đúng về <strong>0 V</strong> — tổng vòng kín bằng 0!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: SUMMARY, QUIZ & CREATIVE EXERCISES ==================== -->
+    <section class="slide" data-title="Tổng kết, Trắc nghiệm & Bài tập tự luyện">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 5 / 5 &bull; Hệ thống hóa &amp; Thực hành</div>
+        <h2>Bảng tổng hợp KCL–KVL &amp; Bài tập tự luyện – Vận dụng</h2>
+      </div>
+
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Khái niệm / Định luật</th>
+              <th>Công thức chuẩn (Việt Nam &amp; IEEE)</th>
+              <th>Số PT độc lập</th>
+              <th>Lưu ý cốt lõi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Cấu trúc mạch (đơn liên)</strong></td>
+              <td class="mono">d nút (nodes n), n nhánh (branches b)</td>
+              <td class="mono">(d &minus; 1) + (n &minus; d + 1) = n</td>
+              <td>Nếu có <em>m</em> phần rời nhau: KCL có <em>d &minus; m</em>, KVL có <em>n &minus; d + m</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Định luật Kirchhoff 1 (KCL)</strong></td>
+              <td class="mono">&sum; i<sub>vào</sub> = &sum; i<sub>ra</sub> &nbsp;|&nbsp; &sum;<sub>nút</sub> &plusmn;i<sub>k</sub> = 0</td>
+              <td class="mono">d &minus; 1</td>
+              <td>Áp dụng đúng cho cả <strong>mặt kín S (cut-set)</strong> bao quanh nhiều nút.</td>
+            </tr>
+            <tr>
+              <td><strong>Định luật Kirchhoff 2 (KVL)</strong></td>
+              <td class="mono">&sum;<sub>vòng</sub> &plusmn;u<sub>k</sub> = 0 &nbsp;|&nbsp; &sum; &plusmn;u<sub>pt</sub> = &sum; &plusmn;e<sub>k</sub></td>
+              <td class="mono">n &minus; d + 1</td>
+              <td>Với mạch phẳng, chọn ngay <strong>(n &minus; d + 1) mắt lưới</strong> làm các vòng độc lập.</td>
+            </tr>
+            <tr>
+              <td><strong>KVL cho R–L–C tổng quát</strong></td>
+              <td class="mono">&sum; (&plusmn;Ri &plusmn; Ldi/dt &plusmn; [(1/C)&int;i d&tau; + u<sub>C</sub>(t₀)]) = &sum; &plusmn;e</td>
+              <td>Theo vòng</td>
+              <td>Không được quên điện áp ban đầu <em>u<sub>C</sub>(t₀)</em> khi viết tích phân tụ điện.</td>
+            </tr>
+            <tr>
+              <td><strong>Bảo toàn công suất</strong></td>
+              <td class="mono">&sum; P<sub>phát (nguồn)</sub> = &sum; P<sub>tiêu thụ (tải)</sub></td>
+              <td>Kiểm chứng</td>
+              <td>Dùng để tự kiểm tra lại nghiệm dòng/áp vừa giải xong có đúng hay không.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-card">
+          <p>Câu 1: Một mạch điện phẳng đơn liên có 5 nút và 8 nhánh. Để giải toàn bộ 8 dòng điện nhánh bằng KCL và KVL, ta cần viết bao nhiêu phương trình mỗi loại?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="true">A. 4 phương trình KCL và 4 phương trình KVL</button>
+            <button class="quiz-opt" data-correct="false">B. 5 phương trình KCL và 3 phương trình KVL</button>
+            <button class="quiz-opt" data-correct="false">C. 4 phương trình KCL và 5 phương trình KVL</button>
+          </div>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 2: Phát biểu nào sau đây đúng khi mở rộng Định luật Kirchhoff 1 cho một mặt kín S bao quanh 2 nút?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A. Tổng các dòng điện đi vào mặt S luôn lớn hơn đi ra</button>
+            <button class="quiz-opt" data-correct="true">B. Tổng đại số các dòng xuyên qua mặt S bằng 0 (&sum; i_vào = &sum; i_ra)</button>
+            <button class="quiz-opt" data-correct="false">C. Chỉ áp dụng được cho mạch có chứa tụ điện</button>
+          </div>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 3: Khi giải mạch 2 mắt lưới thu được dòng I₂ = &minus;2.5 A (mũi tên ban đầu chọn đi từ trên xuống). Điều đó có ý nghĩa gì?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A. Bắt buộc phải giải lại từ đầu vì ra số âm là sai</button>
+            <button class="quiz-opt" data-correct="true">B. Dòng điện thực tế có độ lớn 2.5 A và chạy ngược lại (từ dưới lên)</button>
+            <button class="quiz-opt" data-correct="false">C. Nhánh đó bị hở mạch</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creative Practice Exercises -->
+      <div class="section-divider">
+        <h3>Bài tập tự luyện &amp; Vận dụng (Tình huống thực tế &amp; Mở rộng)</h3>
+        <span class="lab-badge" style="background:var(--primary-soft);color:var(--primary-dark);border-color:#bfdbfe;">4 Bài tập sáng tạo &bull; Kèm lời giải chi tiết</span>
+      </div>
+
+      <div class="exercise-grid">
+        <!-- Exercise 1 -->
+        <article class="exercise-card">
+          <div class="exercise-head">
+            <span class="exercise-badge">Bài 1 &bull; Topology &amp; Mặt kín S</span>
+            <span class="exercise-diff">Cấu trúc mạch cầu</span>
+          </div>
+          <p class="exercise-prompt">
+            Cho sơ đồ mạch cầu gồm nguồn <span class="mono">E</span> và 5 điện trở <span class="mono">R₁..R₅</span> như hình vẽ.
+            <br />a) Xác định số nút (<span class="mono">d</span>), số nhánh (<span class="mono">n</span>), số phương trình KCL độc lập và số mắt lưới (KVL độc lập) theo cả ký hiệu Việt Nam và chuẩn IEEE.
+            <br />b) Viết phương trình KCL tổng quát cho <strong>mặt kín S</strong> nét đứt bao quanh hai nút B và D (với chiều dòng các nhánh cho như hình).
+          </p>
+          <div class="exercise-svg">
+            <svg viewBox="0 0 440 124" aria-label="Mạch cầu 4 nút 6 nhánh với mặt kín S">
+              <rect width="440" height="124" fill="#f8fafc" />
+              <!-- Outer loop E left -->
+              <circle cx="54" cy="62" r="15" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <text x="54" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">E</text>
+              <line x1="54" y1="47" x2="54" y2="20" stroke="#334155" stroke-width="2" />
+              <line x1="54" y1="77" x2="54" y2="104" stroke="#334155" stroke-width="2" />
+              <line x1="54" y1="20" x2="210" y2="20" stroke="#334155" stroke-width="2" />
+              <line x1="54" y1="104" x2="210" y2="104" stroke="#334155" stroke-width="2" />
+              <!-- Diamond bridge A(210,20), B(145,62), C(210,104), D(275,62) -->
+              <line x1="210" y1="20" x2="145" y2="62" stroke="#2563eb" stroke-width="2.2" />
+              <line x1="210" y1="20" x2="275" y2="62" stroke="#2563eb" stroke-width="2.2" />
+              <line x1="145" y1="62" x2="210" y2="104" stroke="#0d9488" stroke-width="2.2" />
+              <line x1="275" y1="62" x2="210" y2="104" stroke="#0d9488" stroke-width="2.2" />
+              <line x1="145" y1="62" x2="275" y2="62" stroke="#dc2626" stroke-width="2.2" />
+              <!-- Dashed closed surface S around B & D -->
+              <ellipse cx="210" cy="62" rx="82" ry="22" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5 3" />
+              <text x="304" y="66" font-size="11.5" font-weight="800" fill="#7c3aed">Mặt kín S</text>
+              <!-- Nodes -->
+              <circle cx="210" cy="20" r="3.5" fill="#0f172a" /><text x="218" y="16" font-size="10.5" font-weight="800">A</text>
+              <circle cx="145" cy="62" r="3.5" fill="#0f172a" /><text x="130" y="65" font-size="10.5" font-weight="800">B</text>
+              <circle cx="210" cy="104" r="3.5" fill="#0f172a" /><text x="218" y="116" font-size="10.5" font-weight="800">C</text>
+              <circle cx="275" cy="62" r="3.5" fill="#0f172a" /><text x="282" y="54" font-size="10.5" font-weight="800">D</text>
+              <!-- Currents -->
+              <text x="166" y="34" font-size="10" font-weight="700" fill="#1d4ed8">I₁(&darr;B)</text>
+              <text x="242" y="34" font-size="10" font-weight="700" fill="#1d4ed8">I₂(&darr;D)</text>
+              <text x="162" y="96" font-size="10" font-weight="700" fill="#0f766e">I₃(&darr;C)</text>
+              <text x="242" y="96" font-size="10" font-weight="700" fill="#0f766e">I₄(&darr;C)</text>
+              <text x="210" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">I₅(B&rarr;D)</text>
+            </svg>
+          </div>
+          <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
+          <div class="solution-box">
+            <p><strong>a) Đếm cấu trúc mạch:</strong></p>
+            <p>&bull; Số nút: <span class="mono">d = 4</span> (A, B, C, D) [Chuẩn IEEE: <span class="mono">n = 4 nodes</span>].</p>
+            <p>&bull; Số nhánh: <span class="mono">n = 6</span> (nhánh nguồn E, và 5 nhánh R₁..R₅) [Chuẩn IEEE: <span class="mono">b = 6 branches</span>].</p>
+            <p>&bull; Số PT KCL độc lập: <span class="mono">d &minus; 1 = <strong>3 PT</strong></span>. Số mắt lưới (KVL độc lập): <span class="mono">n &minus; d + 1 = 6 &minus; 4 + 1 = <strong>3 PT</strong></span> (tổng = 6 PT).</p>
+            <p><strong>b) KCL cho mặt kín S:</strong></p>
+            <p>&bull; Dòng đi vào mặt kín S: <span class="mono">I₁</span> (vào B) và <span class="mono">I₂</span> (vào D). Dòng đi ra khỏi mặt kín S: <span class="mono">I₃</span> (từ B ra C) và <span class="mono">I₄</span> (từ D ra C). Dòng <span class="mono">I₅</span> nằm hoàn toàn bên trong mặt S nên tự triệt tiêu!</p>
+            <p>&rArr; Phương trình KCL cho mặt S: <strong>I₁ + I₂ &minus; I₃ &minus; I₄ = 0</strong> (hay <span class="mono">I₁ + I₂ = I₃ + I₄</span>).</p>
+          </div>
+        </article>
+
+        <!-- Exercise 2 -->
+        <article class="exercise-card">
+          <div class="exercise-head">
+            <span class="exercise-badge">Bài 2 &bull; Giải mạch &amp; Công suất</span>
+            <span class="exercise-diff">Trạm sạc 2 nguồn</span>
+          </div>
+          <p class="exercise-prompt">
+            Cho mạch điện 2 mắt lưới gồm nguồn dòng <span class="mono">J = 3 A</span>, nguồn áp <span class="mono">E = 36 V</span> và 3 điện trở <span class="mono">R₁ = 4 &Omega;</span>, <span class="mono">R₂ = 12 &Omega;</span>, <span class="mono">R₃ = 6 &Omega;</span> (chiều dòng chọn như hình).
+            <br />a) Lập hệ phương trình KCL tại nút A và KVL cho 2 mắt lưới để tìm <span class="mono">I₁, I₂, I₃</span>.
+            <br />b) Tính tổng công suất phát ra bởi 2 nguồn và đối chiếu với tổng công suất tiêu thụ trên 3 điện trở.
+          </p>
+          <div class="exercise-svg">
+            <svg viewBox="0 0 440 120" aria-label="Mạch 2 mắt lưới nguồn dòng 3A và nguồn áp 36V">
+              <rect width="440" height="120" fill="#f8fafc" />
+              <line x1="60" y1="26" x2="360" y2="26" stroke="#334155" stroke-width="2" />
+              <line x1="60" y1="96" x2="360" y2="96" stroke="#334155" stroke-width="2" />
+              <!-- Leftmost J=3A up -->
+              <line x1="60" y1="26" x2="60" y2="96" stroke="#334155" stroke-width="2" />
+              <circle cx="60" cy="61" r="15" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+              <line x1="60" y1="70" x2="60" y2="54" stroke="#7c3aed" stroke-width="2" />
+              <polygon points="60,48 56,55 64,55" fill="#7c3aed" />
+              <text x="38" y="65" text-anchor="end" font-size="11" font-weight="800" fill="#6d28d9">3A</text>
+              <!-- R1=4Ohm down -->
+              <line x1="140" y1="26" x2="140" y2="96" stroke="#334155" stroke-width="2" />
+              <rect x="134" y="44" width="12" height="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="152" y="58" font-size="10.5" font-weight="700" fill="#1d4ed8">R₁=4Ω</text>
+              <text x="152" y="74" font-size="10.5" font-weight="700" fill="#dc2626">I₁(&darr;)</text>
+              <!-- R2=12Ohm down at node A(235,26) -->
+              <circle cx="235" cy="26" r="3.5" fill="#0f172a" /><text x="235" y="16" text-anchor="middle" font-size="11" font-weight="800">A</text>
+              <line x1="235" y1="26" x2="235" y2="96" stroke="#334155" stroke-width="2" />
+              <rect x="229" y="44" width="12" height="34" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" />
+              <text x="247" y="58" font-size="10.5" font-weight="700" fill="#0f766e">R₂=12Ω</text>
+              <text x="247" y="74" font-size="10.5" font-weight="700" fill="#dc2626">I₂(&darr;)</text>
+              <!-- R3=6Ohm top right, E=36V right down -->
+              <rect x="282" y="20" width="36" height="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="300" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">R₃=6Ω, I₃(&larr;)</text>
+              <line x1="360" y1="26" x2="360" y2="96" stroke="#334155" stroke-width="2" />
+              <circle cx="360" cy="61" r="15" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <text x="360" y="57" text-anchor="middle" font-size="10" font-weight="800" fill="#dc2626">+</text>
+              <text x="360" y="70" text-anchor="middle" font-size="10" font-weight="800" fill="#2563eb">&minus;</text>
+              <text x="382" y="65" font-size="11" font-weight="800" fill="#b45309">36V</text>
+            </svg>
+          </div>
+          <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
+          <div class="solution-box">
+            <p><strong>a) Lập hệ và giải dòng nhánh:</strong></p>
+            <p>&bull; KCL tại nút trên (nút A): dòng vào là <span class="mono">3 A</span> và <span class="mono">I₃</span>; dòng ra là <span class="mono">I₁</span> và <span class="mono">I₂</span> &rArr; <span class="mono">I₁ + I₂ &minus; I₃ = 3</span> (1).</p>
+            <p>&bull; KVL mắt lưới trái (cùng chiều kim đồng hồ, chứa R₁ và R₂): <span class="mono">&minus;4I₁ + 12I₂ = 0 &rArr; I₁ = 3I₂</span> (2).</p>
+            <p>&bull; KVL mắt lưới phải (cùng chiều kim đồng hồ, chứa R₂, R₃, 36V): <span class="mono">&minus;12I₂ &minus; 6I₃ = &minus;36 &rArr; 2I₂ + I₃ = 6</span> (3).</p>
+            <p>&bull; Thế (2) và <span class="mono">I₃ = 6 &minus; 2I₂</span> từ (3) vào (1): <span class="mono">3I₂ + I₂ &minus; (6 &minus; 2I₂) = 3 &rArr; 6I₂ = 9 &rArr; <strong>I₂ = 1.5 A</strong></span>.</p>
+            <p>&rArr; Suy ra: <strong>I₁ = 4.5 A</strong>; <strong>I₃ = 3.0 A</strong>.</p>
+            <p><strong>b) Kiểm tra cân bằng công suất:</strong></p>
+            <p>&bull; Điện áp trên nguồn dòng 3 A chính bằng áp trên R₁: <span class="mono">U<sub>J</sub> = 4 &times; 4.5 = 18 V</span> (+ ở trên) &rArr; nguồn dòng phát <span class="mono">P<sub>J</sub> = 18 &times; 3 = 54 W</span>.</p>
+            <p>&bull; Nguồn áp 36 V có dòng I₃ = 3 A đi ra cực (+): <span class="mono">P<sub>E</sub> = 36 &times; 3 = 108 W</span>. Tổng phát = <span class="mono">54 + 108 = <strong>162 W</strong></span>.</p>
+            <p>&bull; Tổng tiêu thụ trên 3 điện trở: <span class="mono">4(4.5)&sup2; + 12(1.5)&sup2; + 6(3)&sup2; = 81 + 27 + 54 = <strong>162 W</strong></span> (Khớp 100%!).</p>
+          </div>
+        </article>
+
+        <!-- Exercise 3 -->
+        <article class="exercise-card">
+          <div class="exercise-head">
+            <span class="exercise-badge">Bài 3 &bull; Nguồn phụ thuộc CCCS</span>
+            <span class="exercise-diff">Tầng khuếch đại dòng</span>
+          </div>
+          <p class="exercise-prompt">
+            Một mạch khuếch đại dòng đơn giản gồm nguồn áp đầu vào <span class="mono">E = 5 V</span> nối tiếp điện trở <span class="mono">R₁ = 400 &Omega;</span> đưa dòng <span class="mono">I₁</span> vào nút <span class="mono">a</span>. Tại nút <span class="mono">a</span> có nguồn dòng phụ thuộc <span class="mono">19&middot;I₁</span> bơm lên cùng vào nút <span class="mono">a</span>, tổng dòng gộp thành <span class="mono">I₂</span> đi qua điện trở tải <span class="mono">R<sub>L</sub> = 30 &Omega;</span> xuống đất.
+            <br />Hãy dùng KCL và KVL tính dòng <span class="mono">I₁</span>, dòng tải <span class="mono">I₂</span> và điện áp ra <span class="mono">U<sub>ra</sub></span> trên tải <span class="mono">R<sub>L</sub></span>.
+          </p>
+          <div class="exercise-svg">
+            <svg viewBox="0 0 440 112" aria-label="Sơ đồ mạch khuếch đại CCCS bài tập 3">
+              <rect width="440" height="112" fill="#f8fafc" />
+              <circle cx="52" cy="58" r="14" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <text x="26" y="62" font-size="10.5" font-weight="800" fill="#b45309">5V</text>
+              <line x1="52" y1="44" x2="52" y2="24" stroke="#334155" stroke-width="2" />
+              <line x1="52" y1="72" x2="52" y2="92" stroke="#334155" stroke-width="2" />
+              <line x1="52" y1="24" x2="115" y2="24" stroke="#334155" stroke-width="2" />
+              <rect x="115" y="18" width="44" height="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="137" y="13" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">400Ω (I₁&rarr;)</text>
+              <line x1="159" y1="24" x2="365" y2="24" stroke="#334155" stroke-width="2" />
+              <line x1="52" y1="92" x2="365" y2="92" stroke="#334155" stroke-width="2" />
+              <circle cx="240" cy="24" r="3.5" fill="#0f172a" /><text x="240" y="15" text-anchor="middle" font-size="11" font-weight="800">a</text>
+              <line x1="240" y1="24" x2="240" y2="92" stroke="#334155" stroke-width="2" />
+              <polygon points="240,42 254,58 240,74 226,58" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+              <text x="262" y="62" font-size="10.5" font-weight="800" fill="#6d28d9">19·I₁ (&uarr;)</text>
+              <line x1="365" y1="24" x2="365" y2="92" stroke="#334155" stroke-width="2" />
+              <rect x="359" y="40" width="12" height="36" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" />
+              <text x="380" y="55" font-size="10.5" font-weight="700" fill="#0f766e">R_L=30Ω</text>
+              <text x="380" y="72" font-size="10.5" font-weight="700" fill="#dc2626">I₂(&darr;), U_ra</text>
+            </svg>
+          </div>
+          <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
+          <div class="solution-box">
+            <p>1. <strong>Áp dụng KCL tại nút a:</strong> <span class="mono">I₁ + 19I₁ &minus; I₂ = 0 &rArr; <strong>I₂ = 20I₁</strong></span>.</p>
+            <p>2. <strong>Áp dụng KVL cho vòng ngoài lớn (5 V &rarr; 400 &Omega; &rarr; 30 &Omega;):</strong></p>
+            <p><span class="mono">400&middot;I₁ + 30&middot;I₂ = 5</span>.</p>
+            <p>3. <strong>Thế I₁ = I₂ / 20 vào PT KVL:</strong> <span class="mono">400(I₂ / 20) + 30I₂ = 5 &rArr; 20I₂ + 30I₂ = 5 &rArr; 50I₂ = 5</span>.</p>
+            <p>&rArr; <strong>I₂ = 0.10 A (100 mA)</strong>; <strong>I₁ = 0.005 A (5 mA)</strong>; <strong>U<sub>ra</sub> = 30 &times; 0.10 = 3.0 V</strong>.</p>
+          </div>
+        </article>
+
+        <!-- Exercise 4 -->
+        <article class="exercise-card">
+          <div class="exercise-head">
+            <span class="exercise-badge">Bài 4 &bull; KVL chuẩn hóa với Tụ C</span>
+            <span class="exercise-diff">Lưu ý điều kiện đầu u<sub>C</sub>(0)</span>
+          </div>
+          <p class="exercise-prompt">
+            Đóng khóa K tại thời điểm <span class="mono">t = 0</span> vào một vòng kín mắc nối tiếp gồm nguồn <span class="mono">E = 24 V</span>, điện trở <span class="mono">R = 6 &Omega;</span> và tụ điện <span class="mono">C = 0.25 F</span>. Biết trước khi đóng khóa, tụ điện đã tích sẵn điện áp ban đầu <span class="mono">u<sub>C</sub>(0) = 6 V</span> (cực + hướng về phía điện trở R).
+            <br />a) Viết phương trình KVL chuẩn hóa dạng tích phân cho vòng mạch tại <span class="mono">t &ge; 0</span> (nhớ kèm hằng số <span class="mono">u<sub>C</sub>(0)</span>!).
+            <br />b) Tính ngay dòng điện ban đầu <span class="mono">i(0⁺)</span> vừa lúc đóng khóa và tốc độ dâng điện áp <span class="mono">du<sub>C</sub>/dt</span> tại <span class="mono">t = 0⁺</span>.
+          </p>
+          <div class="exercise-svg">
+            <svg viewBox="0 0 440 108" aria-label="Vòng kín E, R, C có điện áp ban đầu uC(0)">
+              <rect width="440" height="108" fill="#f8fafc" />
+              <rect x="64" y="24" width="312" height="62" rx="8" fill="none" stroke="#334155" stroke-width="2" />
+              <circle cx="64" cy="55" r="15" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <text x="38" y="59" text-anchor="end" font-size="11" font-weight="800" fill="#b45309">24V</text>
+              <rect x="190" y="18" width="52" height="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="216" y="13" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">R = 6 Ω</text>
+              <rect x="366" y="45" width="20" height="18" fill="#f8fafc" />
+              <line x1="358" y1="47" x2="394" y2="47" stroke="#0d9488" stroke-width="3.5" />
+              <line x1="358" y1="61" x2="394" y2="61" stroke="#0d9488" stroke-width="3.5" />
+              <text x="350" y="54" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f766e">C=0.25F, u_C(0)=6V</text>
+            </svg>
+          </div>
+          <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
+          <div class="solution-box">
+            <p><strong>a) Phương trình KVL chuẩn hóa dạng tích phân:</strong></p>
+            <p><span class="mono">R&middot;i(t) + (1/C)&int;<sub>0</sub><sup>t</sup> i(&tau;)d&tau; + u<sub>C</sub>(0) = E</span> &hArr; <span class="mono">6&middot;i(t) + 4&int;<sub>0</sub><sup>t</sup> i(&tau;)d&tau; + 6 = 24</span>.</p>
+            <p>(Nếu quên hạng tử <span class="mono">u<sub>C</sub>(0) = 6 V</span> sẽ giải sai hoàn toàn!)</p>
+            <p><strong>b) Tại ngay thời điểm đóng khóa t = 0⁺:</strong></p>
+            <p>&bull; Tích phân từ 0 đến 0⁺ bằng 0, nhưng <span class="mono">u<sub>C</sub>(0⁺) = u<sub>C</sub>(0) = 6 V</span> &rArr; <span class="mono">6&middot;i(0⁺) + 6 = 24 &rArr; <strong>i(0⁺) = 3 A</strong></span>.</p>
+            <p>&bull; Tốc độ dâng điện áp trên tụ tại <span class="mono">t = 0⁺</span>: <span class="mono">du<sub>C</sub>/dt = i(0⁺) / C = 3 / 0.25 = <strong>12 V/s</strong></span>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIDEO-LIKE BOTTOM PLAYER BAR ==================== -->
+  <footer class="player-bar" aria-label="Thanh điều khiển bài giảng tương tác">
+    <div class="progress-track" id="progressTrack" title="Tiến độ bài giảng">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="player-inner">
+      <div class="player-controls">
+        <button class="p-btn" id="prevBtn" title="Cảnh trước">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+          Lùi cảnh
+        </button>
+        <button class="p-btn" id="autoPlayBtn" title="Phát tự động chuyển cảnh như video">
+          <svg id="playIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="autoPlayText">Phát tự động</span>
+        </button>
+        <button class="p-btn" id="nextBtn" title="Cảnh tiếp theo">
+          Tiến cảnh
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button class="p-btn" id="voiceBtn" title="Bật/Tắt giọng đọc thuyết minh tiếng Việt">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span id="voiceBtnText">Thuyết minh: Tắt</span>
+        </button>
+      </div>
+      <div class="player-caption" id="playerCaption">Phân cảnh 1: Phân biệt nhánh, nút, vòng, mắt lưới trong mạch điện...</div>
+      <div class="slide-counter" id="slideCounter">1 / 5</div>
+    </div>
+  </footer>
+
+  <script>
+    // ================== SLIDE NAVIGATION & VIDEO-LIKE PLAYER ==================
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const autoPlayBtn = document.getElementById("autoPlayBtn");
+    const autoPlayText = document.getElementById("autoPlayText");
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceBtnText = document.getElementById("voiceBtnText");
+    const slideCounter = document.getElementById("slideCounter");
+    const progressFill = document.getElementById("progressFill");
+    const playerCaption = document.getElementById("playerCaption");
+
+    const narrations = [
+      "Phân cảnh 1: Khái niệm nhánh, nút, vòng và mắt lưới trong sơ đồ mạch. Với mạch phẳng có d nút và n nhánh, số mắt lưới độc lập là n trừ d cộng 1. Mạch không phẳng thì không có khái niệm mắt lưới.",
+      "Phân cảnh 2: Định luật Kirchhoff 1 KCL phát biểu tổng đại số dòng điện tại một nút hoặc qua một mặt kín bằng không. Định luật Kirchhoff 2 KVL phát biểu tổng đại số điện áp dọc theo một vòng kín bằng không, cần lưu ý hằng số điện áp đầu của tụ điện trong dạng tích phân.",
+      "Phân cảnh 3: Quy trình bốn bước giải mạch bằng KCL và KVL, bao gồm cách xử lý nguồn phụ thuộc và tự kiểm tra nghiệm âm bằng cân bằng công suất.",
+      "Phân cảnh 4: Góc mở rộng liên hệ Đại số tuyến tính lý giải hạng của ma trận nút và vòng, ví von KCL như ngã tư giao thông và KVL như hành trình leo núi khép kín luôn quay về độ cao không.",
+      "Phân cảnh 5: Bảng tổng hợp công thức KCL, KVL, câu hỏi trắc nghiệm nhanh và bốn bài tập tự luyện sáng tạo có lời giải chi tiết."
+    ];
+
+    let currentSlide = 0;
+    let isAutoPlaying = false;
+    let isVoiceOn = false;
+    let autoTimer = null;
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speakCurrentSlide(onComplete) {
+      stopSpeech();
+      if (!isVoiceOn || !("speechSynthesis" in window)) {
+        if (onComplete) onComplete(false);
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(narrations[currentSlide]);
+      utter.lang = "vi-VN";
+      utter.rate = 1.02;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("vi"));
+      if (viVoice) utter.voice = viVoice;
+      utter.onend = () => { if (onComplete) onComplete(true); };
+      utter.onerror = () => { if (onComplete) onComplete(false); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function scheduleNextAuto() {
+      clearTimeout(autoTimer);
+      if (!isAutoPlaying) return;
+      if (isVoiceOn && "speechSynthesis" in window) {
+        speakCurrentSlide((spoke) => {
+          if (!isAutoPlaying) return;
+          autoTimer = setTimeout(advanceAutoSlide, spoke ? 1200 : 9500);
+        });
+      } else {
+        autoTimer = setTimeout(advanceAutoSlide, 9500);
+      }
+    }
+
+    function advanceAutoSlide() {
+      if (!isAutoPlaying) return;
+      if (currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+      else toggleAutoPlay(false);
+    }
+
+    function goToSlide(idx) {
+      currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+      tabBtns.forEach((b, i) => b.classList.toggle("active", i === currentSlide));
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+      playerCaption.textContent = narrations[currentSlide];
+
+      if (isAutoPlaying) scheduleNextAuto();
+      else if (isVoiceOn) speakCurrentSlide();
+      else stopSpeech();
+    }
+
+    function toggleAutoPlay(forceState) {
+      isAutoPlaying = typeof forceState === "boolean" ? forceState : !isAutoPlaying;
+      autoPlayBtn.classList.toggle("play-active", isAutoPlaying);
+      autoPlayText.textContent = isAutoPlaying ? "Đang phát..." : "Phát tự động";
+      if (isAutoPlaying) scheduleNextAuto();
+      else { clearTimeout(autoTimer); stopSpeech(); }
+    }
+
+    tabBtns.forEach((b) => b.addEventListener("click", () => goToSlide(Number(b.dataset.slide))));
+    prevBtn.addEventListener("click", () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentSlide + 1));
+    autoPlayBtn.addEventListener("click", () => toggleAutoPlay());
+    voiceBtn.addEventListener("click", () => {
+      isVoiceOn = !isVoiceOn;
+      voiceBtn.classList.toggle("voice-on", isVoiceOn);
+      voiceBtnText.textContent = isVoiceOn ? "Thuyết minh: Bật" : "Thuyết minh: Tắt";
+      if (isVoiceOn) {
+        if (isAutoPlaying) scheduleNextAuto();
+        else speakCurrentSlide();
+      } else stopSpeech();
+    });
+
+    // ================== SLIDE 1: TOPOLOGY HIGHLIGHTER ==================
+    let s1Topo = "all";
+    const s1TopoBtns = Array.from(document.querySelectorAll("#s1TopoBtns .btn-action"));
+    const s1TopoSvg = document.getElementById("s1TopoSvg");
+    const s1Readout = document.getElementById("s1Readout");
+
+    function renderSlide1() {
+      if (s1Topo === "nonplanar") {
+        s1TopoSvg.innerHTML = `
+          <text x="280" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">Ví dụ Mạch Không phẳng (Cầu chéo K₅ / K₃,₃): Luôn có dây cắt chéo nhau!</text>
+          <polygon points="280,54 450,120 390,224 170,224 110,120" fill="none" stroke="#334155" stroke-width="2.8"/>
+          <line x1="280" y1="54" x2="390" y2="224" stroke="#7c3aed" stroke-width="2.5"/>
+          <line x1="280" y1="54" x2="170" y2="224" stroke="#7c3aed" stroke-width="2.5"/>
+          <line x1="110" y1="120" x2="450" y2="120" stroke="#dc2626" stroke-width="2.8"/>
+          <line x1="110" y1="120" x2="390" y2="224" stroke="#2563eb" stroke-width="2.5"/>
+          <line x1="450" y1="120" x2="170" y2="224" stroke="#2563eb" stroke-width="2.5"/>
+          <!-- Crossing highlight -->
+          <circle cx="280" cy="120" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <circle cx="222" cy="144" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <circle cx="338" cy="144" r="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="280" y="250" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Không thể trải phẳng không cắt nhánh &rArr; Không có khái niệm Mắt lưới (vẫn dùng được Vòng độc lập!)</text>
+        `;
+        s1Readout.innerHTML = `<span><strong>Mạch không phẳng:</strong> Dù vẽ lại thế nào vẫn có nhánh cắt chéo nhau nên không có khái niệm mắt lưới, nhưng công thức <span class="mono">n &minus; d + 1</span> phương trình KVL độc lập vẫn đúng!</span>`;
+        return;
+      }
+
+      const hiMesh = s1Topo === "meshes";
+      const hiLoopD = s1Topo === "loopD";
+      const hiSurf = s1Topo === "surface";
+
+      s1TopoSvg.innerHTML = `
+        <!-- Base 6-branch, 4-node circuit -->
+        <!-- Outer rectangle C(80,156) - top(80,44) - A(280,44) - top(480,44) - B(480,156) - bottom(480,224) - C_bot(80,224) -->
+        <line x1="80" y1="44" x2="480" y2="44" stroke="#334155" stroke-width="2.8"/>
+        <line x1="80" y1="156" x2="480" y2="156" stroke="#334155" stroke-width="2.8"/>
+        <line x1="80" y1="44" x2="80" y2="224" stroke="#334155" stroke-width="2.8"/>
+        <line x1="480" y1="44" x2="480" y2="224" stroke="#334155" stroke-width="2.8"/>
+        <line x1="80" y1="224" x2="480" y2="224" stroke="#334155" stroke-width="2.8"/>
+        <line x1="280" y1="44" x2="280" y2="156" stroke="#334155" stroke-width="2.8"/>
+
+        <!-- Sources e1, e2 and resistors -->
+        <circle cx="80" cy="100" r="18" fill="#fffbeb" stroke="#d97706" stroke-width="2.4"/>
+        <text x="52" y="104" text-anchor="end" font-size="12" font-weight="800" fill="#b45309">e₁</text>
+        <circle cx="480" cy="100" r="18" fill="#fffbeb" stroke="#d97706" stroke-width="2.4"/>
+        <text x="508" y="104" font-size="12" font-weight="800" fill="#b45309">e₂</text>
+
+        <rect x="150" y="36" width="58" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="179" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Nhánh 1 (R₁)</text>
+
+        <rect x="352" y="36" width="58" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="381" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">Nhánh 2 (R₂)</text>
+
+        <rect x="272" y="76" width="16" height="46" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="295" y="104" font-size="11.5" font-weight="800" fill="#0f766e">Nhánh 6 (R₆)</text>
+
+        <rect x="150" y="148" width="58" height="16" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="179" y="141" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">Nhánh 4 (R₄)</text>
+
+        <rect x="352" y="148" width="58" height="16" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="381" y="141" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">Nhánh 5 (R₅)</text>
+
+        <rect x="250" y="216" width="60" height="16" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="280" y="248" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">Nhánh 3 (R₃)</text>
+
+        <!-- 4 Nodes A, B, C, D -->
+        <circle cx="280" cy="44" r="6" fill="#dc2626"/><text x="280" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">Nút A</text>
+        <circle cx="480" cy="156" r="6" fill="#dc2626"/><text x="498" y="160" font-size="13" font-weight="800" fill="#dc2626">Nút B</text>
+        <circle cx="80" cy="156" r="6" fill="#dc2626"/><text x="64" y="160" text-anchor="end" font-size="13" font-weight="800" fill="#dc2626">Nút C</text>
+        <circle cx="280" cy="156" r="6" fill="#dc2626"/><text x="280" y="176" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">Nút D</text>
+
+        <!-- Highlights -->
+        ${hiMesh ? `
+          <rect x="92" y="56" width="176" height="88" rx="14" fill="#2563eb" opacity="0.14" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="180" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">Mắt lưới (a)</text>
+          <rect x="292" y="56" width="176" height="88" rx="14" fill="#0d9488" opacity="0.14" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="380" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">Mắt lưới (b)</text>
+          <rect x="92" y="166" width="376" height="48" rx="14" fill="#7c3aed" opacity="0.14" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="280" y="195" text-anchor="middle" font-size="13" font-weight="800" fill="#6d28d9">Mắt lưới (c)</text>
+        ` : ''}
+
+        ${hiLoopD ? `
+          <rect x="74" y="38" width="412" height="192" rx="18" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 6"/>
+          <text x="280" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">Vòng ngoài (d) = (1, 2, 3) chứa cả 3 mắt lưới bên trong &rArr; KHÔNG PHẢI MẮT LƯỚI!</text>
+        ` : ''}
+
+        ${hiSurf ? `
+          <ellipse cx="380" cy="156" rx="125" ry="38" fill="#7c3aed" opacity="0.12" stroke="#7c3aed" stroke-width="3" stroke-dasharray="8 5"/>
+          <text x="380" y="196" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">Mặt kín (S) bao 2 nút B và D</text>
+        ` : ''}
+      `;
+
+      if (s1Topo === "all") s1Readout.innerHTML = `<span>Sơ đồ gồm <strong>d = 4 nút</strong> (A, B, C, D) và <strong>n = 6 nhánh</strong> (1..6) &rArr; có 3 PT KCL và 3 PT KVL độc lập.</span>`;
+      else if (hiMesh) s1Readout.innerHTML = `<span><strong>3 Mắt lưới (a), (b), (c)</strong> là 3 ô trống nhỏ nhất — viết KVL cho 3 ô này đảm bảo 100% độc lập tuyến tính!</span>`;
+      else if (hiLoopD) s1Readout.innerHTML = `<span><strong>Vòng (d)</strong> gồm nhánh 1, 2, 3 là một vòng hợp lệ nhưng <em>không phải mắt lưới</em> (vì PT KVL của nó chính là tổng của 3 mắt lưới a + b + c!).</span>`;
+      else if (hiSurf) s1Readout.innerHTML = `<span><strong>Mặt kín (S)</strong> bao nút B và D cắt qua 4 nhánh (2, 3, 4, 6) &rArr; KCL tổng quát: tổng dòng đi vào S bằng tổng dòng đi ra khỏi S!</span>`;
+    }
+
+    s1TopoBtns.forEach((b) => b.addEventListener("click", () => {
+      s1Topo = b.dataset.topo;
+      s1TopoBtns.forEach((x) => x.classList.toggle("active-pill", x === b));
+      renderSlide1();
+    }));
+    renderSlide1();
+
+    // ================== SLIDE 2: LIVE KCL + KVL SOLVER ==================
+    const s2E1Slider = document.getElementById("s2E1Slider");
+    const s2E2Slider = document.getElementById("s2E2Slider");
+    const s2R2Slider = document.getElementById("s2R2Slider");
+    const s2E1Val = document.getElementById("s2E1Val");
+    const s2E2Val = document.getElementById("s2E2Val");
+    const s2R2Val = document.getElementById("s2R2Val");
+    const s2CircuitSvg = document.getElementById("s2CircuitSvg");
+    const s2Readout = document.getElementById("s2Readout");
+
+    function updateSlide2() {
+      const E1 = Number(s2E1Slider.value);
+      const E2 = Number(s2E2Slider.value);
+      const R1 = 6, R2 = Number(s2R2Slider.value), R3 = 6;
+      s2E1Val.textContent = `${E1} V`;
+      s2E2Val.textContent = `${E2} V`;
+      s2R2Val.textContent = `${R2} Ω`;
+
+      // Node A voltage VA relative to bottom B=0:
+      // (VA - E1)/R1 + VA/R2 + (VA - E2)/R3 = 0
+      const VA = (E1 / R1 + E2 / R3) / (1 / R1 + 1 / R2 + 1 / R3);
+      const I1 = (E1 - VA) / R1; // right into A
+      const I2 = VA / R2;        // down out of A
+      const I3 = (VA - E2) / R3; // right out of A
+
+      const pGen = E1 * I1 - E2 * I3; // net delivered by sources
+      const pDiss = R1 * I1 * I1 + R2 * I2 * I2 + R3 * I3 * I3;
+
+      s2CircuitSvg.innerHTML = `
+        <!-- Wires -->
+        <line x1="76" y1="48" x2="484" y2="48" stroke="#334155" stroke-width="2.8"/>
+        <line x1="76" y1="186" x2="484" y2="186" stroke="#334155" stroke-width="2.8"/>
+        <line x1="76" y1="48" x2="76" y2="186" stroke="#334155" stroke-width="2.8"/>
+        <line x1="280" y1="48" x2="280" y2="186" stroke="#334155" stroke-width="2.8"/>
+        <line x1="484" y1="48" x2="484" y2="186" stroke="#334155" stroke-width="2.8"/>
+
+        <!-- Sources -->
+        <circle cx="76" cy="117" r="22" fill="#fffbeb" stroke="#d97706" stroke-width="2.6"/>
+        <text x="76" y="111" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">+</text>
+        <text x="76" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">−</text>
+        <text x="44" y="121" text-anchor="end" font-size="12.5" font-weight="800" fill="#b45309">E₁=${E1}V</text>
+
+        <circle cx="484" cy="117" r="22" fill="#fffbeb" stroke="#d97706" stroke-width="2.6"/>
+        <text x="484" y="111" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">+</text>
+        <text x="484" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">−</text>
+        <text x="514" y="121" font-size="12.5" font-weight="800" fill="#b45309">E₂=${E2}V</text>
+
+        <!-- Resistors -->
+        <rect x="138" y="40" width="66" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+        <text x="171" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">R₁=6Ω</text>
+
+        <rect x="272" y="88" width="16" height="58" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2"/>
+        <text x="296" y="122" font-size="11.5" font-weight="800" fill="#0f766e">R₂=${R2}Ω</text>
+
+        <rect x="356" y="40" width="66" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+        <text x="389" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">R₃=6Ω</text>
+
+        <!-- Nodes A & B -->
+        <circle cx="280" cy="48" r="5.5" fill="#dc2626"/>
+        <text x="280" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">Nút A (V_A=${VA.toFixed(1)}V)</text>
+        <circle cx="280" cy="186" r="5.5" fill="#0f172a"/>
+        <text x="280" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Nút B (0 V)</text>
+
+        <!-- Current arrows & readouts -->
+        <text x="171" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb" class="mono">I₁=${I1.toFixed(2)}A &rarr;</text>
+        <text x="268" y="122" text-anchor="end" font-size="12" font-weight="800" fill="#0d9488" class="mono">I₂=${I2.toFixed(2)}A(&darr;)</text>
+        <text x="389" y="76" text-anchor="middle" font-size="12" font-weight="800" fill="#7c3aed" class="mono">I₃=${I3.toFixed(2)}A &rarr;</text>
+
+        <!-- Live Verification Banner -->
+        <rect x="44" y="214" width="472" height="32" rx="8" fill="#0f172a"/>
+        <text x="280" y="234" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38bdf8" class="mono">
+          KCL(A): I₁−I₂−I₃ = ${(I1 - I2 - I3).toFixed(2)} A  |  ΣP_nguồn = ${pGen.toFixed(1)} W = ΣP_R = ${pDiss.toFixed(1)} W
+        </text>
+      `;
+
+      const kvl1 = (R1 * I1 + R2 * I2 - E1).toFixed(2);
+      const kvl2 = (-R2 * I2 + R3 * I3 + E2).toFixed(2);
+      s2Readout.innerHTML = `<span>KVL mắt lưới 1: <strong>6I₁ + ${R2}I₂ &minus; ${E1} = ${kvl1} V</strong> &nbsp;|&nbsp; KVL mắt lưới 2: <strong>&minus;${R2}I₂ + 6I₃ + ${E2} = ${kvl2} V</strong> (luôn khớp 0.00 V!).</span>`;
+    }
+
+    [s2E1Slider, s2E2Slider, s2R2Slider].forEach((s) => s.addEventListener("input", updateSlide2));
+    updateSlide2();
+
+    // ================== SLIDE 3: DEPENDENT SOURCE SOLVER ==================
+    const s3ESlider = document.getElementById("s3ESlider");
+    const s3GainSlider = document.getElementById("s3GainSlider");
+    const s3EVal = document.getElementById("s3EVal");
+    const s3GainVal = document.getElementById("s3GainVal");
+    const s3DepCircSvg = document.getElementById("s3DepCircSvg");
+    const s3Readout = document.getElementById("s3Readout");
+
+    function updateSlide3() {
+      const E = Number(s3ESlider.value);
+      const r = Number(s3GainSlider.value);
+      s3EVal.textContent = `${E} V`;
+      s3GainVal.textContent = `${r} Ω`;
+
+      // Circuit matching Example 1.5 topology:
+      // 2I1 + 4I2 = E  (Mesh I)
+      // -4I2 + 6I3 = r*I1  (Mesh II, dependent source r*I1 with - top, + bottom)
+      // -I1 + I2 + I3 = 0  => I3 = I1 - I2
+      // -4I2 + 6(I1 - I2) = r*I1  => (6 - r)*I1 = 10*I2 => I2 = ((6 - r)/10)*I1
+      // Substitute into Mesh I: (2 + 4*(6 - r)/10)*I1 = E => (4.4 - 0.4*r)*I1 = E
+      const denom = 4.4 - 0.4 * r;
+      const I1 = E / denom;
+      const I2 = ((6 - r) / 10) * I1;
+      const I3 = I1 - I2;
+
+      s3DepCircSvg.innerHTML = `
+        <line x1="76" y1="48" x2="480" y2="48" stroke="#334155" stroke-width="2.6"/>
+        <line x1="76" y1="184" x2="480" y2="184" stroke="#334155" stroke-width="2.6"/>
+        <line x1="76" y1="48" x2="76" y2="184" stroke="#334155" stroke-width="2.6"/>
+        <line x1="276" y1="48" x2="276" y2="184" stroke="#334155" stroke-width="2.6"/>
+        <line x1="480" y1="48" x2="480" y2="184" stroke="#334155" stroke-width="2.6"/>
+
+        <circle cx="76" cy="116" r="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="76" y="111" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">+</text>
+        <text x="76" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb">−</text>
+        <text x="46" y="120" text-anchor="end" font-size="12" font-weight="800" fill="#b45309">${E}V</text>
+
+        <rect x="140" y="40" width="60" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="170" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">2Ω (I₁&rarr;)</text>
+
+        <rect x="268" y="88" width="16" height="56" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+        <text x="256" y="120" text-anchor="end" font-size="11.5" font-weight="800" fill="#0f766e">4Ω</text>
+
+        <rect x="348" y="40" width="60" height="16" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="378" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">6Ω (I₃&rarr;)</text>
+
+        <!-- Dependent source diamond (- at top, + at bottom) -->
+        <polygon points="480,88 504,116 480,144 456,116" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+        <text x="480" y="109" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">−</text>
+        <text x="480" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">+</text>
+        <text x="514" y="120" font-size="12" font-weight="800" fill="#6d28d9">${r}·I₁</text>
+
+        <!-- Solutions box -->
+        <rect x="36" y="200" width="488" height="38" rx="9" fill="#0f172a"/>
+        <text x="280" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="#38bdf8" class="mono">
+          I₁ = ${I1.toFixed(2)} A   |   I₂ = ${I2 >= 0 ? "+" : ""}${I2.toFixed(2)} A   |   I₃ = ${I3.toFixed(2)} A
+        </text>
+      `;
+
+      s3Readout.innerHTML = I2 < 0
+        ? `<span><strong>Chú ý dấu âm:</strong> Với r = ${r} &Omega;, giải hệ ra <strong>I₂ = ${I2.toFixed(2)} A</strong> (dấu âm!). Kiểm tra KCL tại nút trên: <span class="mono">−I₁ + I₂ + I₃ = ${(-I1 + I2 + I3).toFixed(2)} A</span> (chính xác!).</span>`
+        : `<span>Với r = ${r} &Omega;, cả ba dòng nhánh đều dương (cùng chiều giả thiết): <strong>I₁ = ${I1.toFixed(2)} A, I₂ = ${I2.toFixed(2)} A, I₃ = ${I3.toFixed(2)} A</strong>.</span>`;
+    }
+
+    [s3ESlider, s3GainSlider].forEach((s) => s.addEventListener("input", updateSlide3));
+    updateSlide3();
+
+    // ================== SLIDE 4: KVL POTENTIAL STAIRCASE ==================
+    const s4E1Slider = document.getElementById("s4E1Slider");
+    const s4RatioSlider = document.getElementById("s4RatioSlider");
+    const s4E1Val = document.getElementById("s4E1Val");
+    const s4RatioVal = document.getElementById("s4RatioVal");
+    const s4KvlWalkSvg = document.getElementById("s4KvlWalkSvg");
+    const s4Readout = document.getElementById("s4Readout");
+
+    function updateSlide4() {
+      const E = Number(s4E1Slider.value);
+      const pct = Number(s4RatioSlider.value);
+      const dU1 = E * (pct / 100);
+      const dU2 = E - dU1;
+      s4E1Val.textContent = `${E} V`;
+      s4RatioVal.textContent = `${pct}%`;
+
+      const yBase = 205;
+      const pxPerV = 8.2;
+      const yTop = yBase - E * pxPerV;
+      const yMid = yBase - (E - dU1) * pxPerV;
+
+      s4KvlWalkSvg.innerHTML = `
+        <!-- Axes -->
+        <line x1="54" y1="28" x2="54" y2="${yBase + 10}" stroke="#64748b" stroke-width="1.6"/>
+        <line x1="48" y1="${yBase}" x2="520" y2="${yBase}" stroke="#64748b" stroke-width="1.6"/>
+        <text x="46" y="${yBase + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#475569">0V</text>
+        <text x="64" y="34" font-size="11.5" font-weight="700" fill="#475569">Điện thế V (Độ cao địa hình)</text>
+
+        <!-- Staircase path: Start(80,0V) -> Climb E(150, +E) -> Plateau(230) -> Drop R1(300, E-dU1) -> Plateau(370) -> Drop R2(440, 0V) -> Return(500, 0V) -->
+        <path d="M 74 ${yBase} L 136 ${yBase} L 136 ${yTop.toFixed(1)} L 250 ${yTop.toFixed(1)} L 250 ${yMid.toFixed(1)} L 365 ${yMid.toFixed(1)} L 365 ${yBase} L 500 ${yBase}"
+              fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round"/>
+
+        <!-- Step annotations -->
+        <text x="144" y="${((yBase + yTop) / 2).toFixed(1)}" font-size="12" font-weight="800" fill="#16a34a">+${E}V (Nguồn)</text>
+        <text x="193" y="${(yTop - 8).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">${E.toFixed(1)} V</text>
+        <text x="258" y="${((yTop + yMid) / 2 + 4).toFixed(1)}" font-size="11.5" font-weight="800" fill="#dc2626">&minus;${dU1.toFixed(1)}V (R₁)</text>
+        <text x="308" y="${(yMid - 8).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#0d9488">${dU2.toFixed(1)} V</text>
+        <text x="373" y="${((yMid + yBase) / 2 + 4).toFixed(1)}" font-size="11.5" font-weight="800" fill="#dc2626">&minus;${dU2.toFixed(1)}V (R₂)</text>
+        <circle cx="84" cy="${yBase}" r="5.5" fill="#0f172a"/>
+        <circle cx="486" cy="${yBase}" r="5.5" fill="#16a34a"/>
+        <text x="105" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Xuất phát (0V)</text>
+        <text x="466" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Về đúng đích (0V)</text>
+      `;
+
+      s4Readout.innerHTML = `<span>Hành trình khép kín: <strong>0 V &rarr; +${E} V (leo nguồn) &minus; ${dU1.toFixed(1)} V (qua R₁) &minus; ${dU2.toFixed(1)} V (qua R₂) = 0.0 V</strong> (Định luật bảo toàn thế năng!).</span>`;
+    }
+
+    [s4E1Slider, s4RatioSlider].forEach((s) => s.addEventListener("input", updateSlide4));
+    updateSlide4();
+
+    // ================== SLIDE 5: QUIZ & SOLUTION TOGGLES ==================
+    document.querySelectorAll(".quiz-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const parent = btn.closest(".quiz-opts");
+        parent.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("correct", "wrong"));
+        btn.classList.add(btn.dataset.correct === "true" ? "correct" : "wrong");
+      });
+    });
+
+    function toggleSol(btn) {
+      const box = btn.nextElementSibling;
+      const open = box.classList.toggle("open");
+      btn.textContent = open ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết";
+    }
+
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+  </script>
+</body>
+</html>
