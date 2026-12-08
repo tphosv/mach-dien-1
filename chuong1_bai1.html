@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương 1 - Bài 1: Khái niệm cơ bản về Mạch điện | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 108px;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .back-link:hover { background: #dbeafe; }
+
+    .lesson-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .chapter-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--text);
+      color: #ffffff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .lesson-title-bar h1 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .slide-tabs {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem 0.65rem;
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .slide-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Stage Container */
+    .stage {
+      max-width: var(--max-w);
+      margin: 1.35rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeSlide 0.32s ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      margin-bottom: 1rem;
+    }
+
+    .slide-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .slide-header h2 {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .concept-item {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 0.78rem 0.95rem;
+      font-size: 0.92rem;
+    }
+
+    .concept-item.teal { border-left-color: var(--teal); }
+    .concept-item.amber { border-left-color: var(--amber); }
+    .concept-item.violet { border-left-color: var(--violet); }
+    .concept-item.red { border-left-color: var(--red); }
+
+    .concept-item strong {
+      color: var(--text);
+    }
+
+    .formula-box {
+      margin-top: 0.75rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.4rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-chip {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .note-banner {
+      margin-top: 0.85rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.86rem;
+    }
+
+    .note-banner.blue {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    /* Interactive Lab Panel */
+    .lab-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .lab-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #99f6e4;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .svg-stage svg, .svg-stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .controls-row {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s;
+    }
+
+    .btn-action:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .btn-action.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-action.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-action.active-pill {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+
+    .slider-group {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      padding: 0.85rem;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .readout-bar {
+      margin-top: 0.8rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 0.86rem;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Animated flow dashed line */
+    .flow-line {
+      stroke-dasharray: 8 10;
+      animation: flowDash 1s linear infinite;
+    }
+    .flow-line.reverse {
+      animation: flowDashRev 1s linear infinite;
+    }
+    .flow-line.paused {
+      animation: none;
+      opacity: 0.25;
+    }
+    @keyframes flowDash {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flowDashRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 36; }
+    }
+
+    /* Formula Summary Table & Mini Quiz */
+    .summary-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.summary-table th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 0.78rem 0.95rem;
+      font-weight: 600;
+    }
+
+    table.summary-table td {
+      padding: 0.75rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.summary-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .quiz-box {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .quiz-card p {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 0.48rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 600; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Bottom Video-Style Player Bar */
+    .player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(14px);
+      color: #f8fafc;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.6%;
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+      transition: width 0.25s ease;
+    }
+
+    .player-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .p-btn {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.46rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .p-btn:hover:not(:disabled) {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: #38bdf8;
+    }
+
+    .p-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .p-btn.play-active {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .p-btn.voice-on {
+      background: #0d9488;
+      border-color: #14b8a6;
+    }
+
+    .player-caption {
+      flex: 1;
+      min-width: 200px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 880px) {
+      .slide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body { padding-bottom: 145px; }
+      .player-caption { display: none; }
+      .player-inner { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Mục lục Mạch điện 1
+      </a>
+      <div class="lesson-title-bar">
+        <span class="chapter-pill">Chương 1 &bull; Bài 1</span>
+        <h1>Khái niệm cơ bản về Mạch điện (1.1 – 1.2)</h1>
+      </div>
+    </div>
+
+    <div class="slide-tabs" id="slideTabs" role="tablist" aria-label="Các phân cảnh bài giảng">
+      <button class="tab-btn active" data-slide="0">1. Trường vs. Mạch</button>
+      <button class="tab-btn" data-slide="1">2. Điện áp u<sub>AB</sub></button>
+      <button class="tab-btn" data-slide="2">3. Dòng điện i</button>
+      <button class="tab-btn" data-slide="3">4. Phần tử lý tưởng</button>
+      <button class="tab-btn" data-slide="4">5. Sơ đồ thay thế</button>
+      <button class="tab-btn" data-slide="5">6. Công thức ôn thi</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide active" data-title="1.1 Giới hạn & Phạm vi ứng dụng của Lý thuyết Mạch">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 1 / 6 &bull; Mục 1.1 Giáo trình Phạm Thị Cư</div>
+        <h2>Từ Mô hình Trường đến Mô hình Mạch điện</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">Bản chất vật lý &amp; Điều kiện đơn giản hóa</div>
+          <ul class="concept-list">
+            <li class="concept-item violet">
+              <strong>Mô hình trường (Lý thuyết trường điện từ):</strong> Khảo sát vectơ <strong>E(r,t)</strong>, <strong>H(r,t)</strong>, mật độ dòng <strong>J(r,t)</strong> theo hệ phương trình Maxwell. Rất chính xác cho bức xạ, truyền sóng, hiệu ứng bề mặt nhưng toán học phức tạp.
+            </li>
+            <li class="concept-item">
+              <strong>Mô hình mạch (Lý thuyết mạch điện):</strong> Khi <strong>kích thước hình học ℓ rất nhỏ so với bước sóng điện từ λ (ℓ ≪ λ)</strong>, thời gian truyền sóng trong linh kiện không đáng kể.
+            </li>
+            <li class="concept-item teal">
+              <strong>Lợi thế của mô hình mạch:</strong> Biến không phụ thuộc không gian mà chỉ phụ thuộc thời gian <em>t</em> gồm <strong>dòng điện i(t)</strong> và <strong>điện áp u(t)</strong> tại các cực, giải bằng 2 định luật Kirchhoff và phương trình phần tử.
+            </li>
+          </ul>
+          <div class="formula-box">
+            <span>Điều kiện dùng Lý thuyết Mạch:</span>
+            <span class="formula-chip">ℓ ≪ λ = c / f</span>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Thí nghiệm trực quan: Bước sóng λ vs. Kích thước mạch ℓ</span>
+            <span class="lab-badge">Tương tác</span>
+          </div>
+          <div class="svg-stage">
+            <svg id="svgSlide1" viewBox="0 0 560 270" aria-label="Minh họa điều kiện bước sóng">
+              <rect width="560" height="270" fill="#f8fafc" />
+              <!-- Grid -->
+              <path d="M40 40 H520 M40 120 H520 M40 200 H520" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+              <!-- Circuit box of length l -->
+              <rect id="s1CircuitBox" x="120" y="78" width="120" height="84" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+              <text x="180" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Mạch điện</text>
+              <text x="180" y="135" text-anchor="middle" font-size="12" font-weight="600" fill="#2563eb">ℓ = 0.2 m</text>
+              <!-- Dimension bracket for l -->
+              <path d="M120 176 V186 M240 176 V186 M120 181 H240" stroke="#1d4ed8" stroke-width="2" />
+              <rect x="154" y="170" width="52" height="20" rx="4" fill="#f8fafc" />
+              <text x="180" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">ℓ = 0.2 m</text>
+
+              <!-- Electromagnetic wave -->
+              <path id="s1WavePath" d="" fill="none" stroke="#0d9488" stroke-width="3" />
+              <!-- Status pill at top -->
+              <rect id="s1StatusBg" x="40" y="16" width="480" height="34" rx="8" fill="#dcfce7" />
+              <text id="s1StatusText" x="280" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">
+                f = 50 Hz → λ = 6.000 km (ℓ ≪ λ) → Dùng MÔ HÌNH MẠCH
+              </text>
+              <!-- Bottom legend -->
+              <text x="40" y="245" font-size="12" font-weight="600" fill="#0d9488">Đường xanh: Sóng điện từ bước sóng λ</text>
+              <text x="520" y="245" text-anchor="end" font-size="12" font-weight="600" fill="#475569" id="s1RatioText">Tỉ số ℓ/λ ≈ 0</text>
+            </svg>
+          </div>
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s1FreqSlider">
+                <span>Tần số tín hiệu f</span>
+                <span class="mono" id="s1FreqVal">50 Hz (Điện lưới)</span>
+              </label>
+              <input type="range" id="s1FreqSlider" min="1" max="100" value="5" />
+            </div>
+          </div>
+          <div class="readout-bar" id="s1Readout">
+            <span>Ở tần số 50 Hz, dọc theo toàn bộ dây dẫn 0.2 m, điện áp coi như đồng thời tại mọi điểm — mô hình mạch chính xác tuyệt đối.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide" data-title="1.2 Mạch điện, Nguồn - Tải & Điện áp uAB">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 2 / 6 &bull; Mục 1.2 (Hình 1.1 &amp; 1.2)</div>
+        <h2>Thành phần mạch &amp; Quy ước dấu Điện áp u<sub>AB</sub></h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">Nguồn – Phụ tải &amp; Định nghĩa Điện áp</div>
+          <ul class="concept-list">
+            <li class="concept-item">
+              <strong>Nguồn &amp; Phụ tải:</strong> <em>Nguồn</em> biến đổi cơ/hóa/nhiệt năng thành điện năng (máy phát, ắc-qui). <em>Phụ tải</em> nhận điện năng biến thành quang/cơ/nhiệt năng (đèn, động cơ, bếp điện).
+            </li>
+            <li class="concept-item teal">
+              <strong>Điện áp u giữa A và B (đơn vị Vôn - V):</strong> Là công cần thiết để dịch chuyển một đơn vị điện tích dương (<strong>+1 C</strong>) từ điểm A đến điểm B.
+            </li>
+            <li class="concept-item amber">
+              <strong>Quy ước dấu (Hình 1.1 &amp; 1.2):</strong> Trên sơ đồ đặt dấu <strong>(+) ở phía A</strong> và dấu <strong>(&minus;) ở phía B</strong>. Đảo vị trí dấu (+), (&minus;) thì giá trị điện áp đổi dấu!
+            </li>
+          </ul>
+          <div class="formula-box">
+            <span>Tính chất đối xứng chỉ số:</span>
+            <span class="formula-chip">u<sub>AB</sub> = &minus;u<sub>BA</sub></span>
+          </div>
+          <div class="note-banner blue">
+            Hình 1.2a (cực + tại A, cực &minus; tại B, ghi 5 V) và Hình 1.2b (cực &minus; tại A, cực + tại B, ghi &minus;5 V) biểu diễn <strong>cùng một trạng thái điện áp vật lý</strong>.
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Mô phỏng Hình 1.2: Đảo dấu cực đo điện áp</span>
+            <span class="lab-badge">Đảo cực</span>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 280" aria-label="Mô phỏng điện áp uAB">
+              <rect width="560" height="280" fill="#f8fafc" />
+
+              <!-- Physical reality banner -->
+              <rect x="30" y="16" width="500" height="32" rx="8" fill="#eff6ff" stroke="#bfdbfe" />
+              <text x="280" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">
+                Thực tế vật lý cố định: Điểm A có điện thế cao hơn điểm B đúng 5 V
+              </text>
+
+              <!-- Node A & B wires -->
+              <line x1="150" y1="78" x2="230" y2="78" stroke="#334155" stroke-width="3" />
+              <line x1="230" y1="78" x2="230" y2="105" stroke="#334155" stroke-width="3" />
+              <line x1="230" y1="195" x2="230" y2="222" stroke="#334155" stroke-width="3" />
+              <line x1="150" y1="222" x2="230" y2="222" stroke="#334155" stroke-width="3" />
+
+              <!-- Terminals A and B -->
+              <circle cx="150" cy="78" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <circle cx="150" cy="222" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <text x="128" y="83" text-anchor="end" font-size="16" font-weight="800" fill="#0f172a">A</text>
+              <text x="128" y="227" text-anchor="end" font-size="16" font-weight="800" fill="#0f172a">B</text>
+
+              <!-- Element Box -->
+              <rect x="200" y="105" width="60" height="90" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <text x="230" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Phần tử</text>
+
+              <!-- Polarity signs (never overlapping box) -->
+              <circle id="s2TopSignBg" cx="176" cy="96" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+              <text id="s2TopSign" x="176" y="102" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">+</text>
+
+              <circle id="s2BotSignBg" cx="176" cy="204" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+              <text id="s2BotSign" x="176" y="209" text-anchor="middle" font-size="18" font-weight="800" fill="#2563eb">&minus;</text>
+
+              <!-- Voltmeter readout badge -->
+              <rect x="290" y="112" width="235" height="76" rx="12" fill="#0f172a" />
+              <text id="s2LabelText" x="407" y="138" text-anchor="middle" font-size="13" font-weight="600" fill="#94a3b8">
+                Theo Hình 1.2a (cực + tại A):
+              </text>
+              <text id="s2VoltText" x="407" y="168" text-anchor="middle" font-size="24" font-weight="800" fill="#38bdf8" class="mono">
+                u = +5 V
+              </text>
+
+              <!-- +1C test charge moving A -> B -->
+              <g id="s2ChargeGroup">
+                <line x1="88" y1="88" x2="88" y2="212" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4" />
+                <polygon points="88,216 83,205 93,205" fill="#94a3b8" />
+                <circle id="s2ChargeDot" cx="88" cy="120" r="13" fill="#f59e0b" stroke="#b45309" stroke-width="2" />
+                <text id="s2ChargeTxt" x="88" y="124" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">+1C</text>
+              </g>
+              <text x="88" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">Dịch chuyển +1C</text>
+            </svg>
+          </div>
+          <div class="controls-row">
+            <button class="btn-action primary" id="s2ToggleBtn">Đảo dấu cực (+ / &minus;) &harr; Hình 1.2a / 1.2b</button>
+            <span class="mono" id="s2EquivBadge" style="font-size:0.85rem;font-weight:700;color:var(--teal);">u_AB = +5 V</span>
+          </div>
+          <div class="readout-bar" id="s2Readout">
+            <span>Đặt dấu (+) tại A, (&minus;) tại B: đo được <strong>u<sub>AB</sub> = +5 V</strong> (A cao hơn B).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 ==================== -->
+    <section class="slide" data-title="1.2 Dòng điện i & Quy ước chiều dương">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 3 / 6 &bull; Mục 1.2 (Hình 1.3 &amp; 1.4)</div>
+        <h2>Dòng điện i &amp; Ý nghĩa dấu đại số của dòng điện</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">Bản chất dòng điện &amp; Chiều dương tùy chọn</div>
+          <ul class="concept-list">
+            <li class="concept-item">
+              <strong>Định nghĩa (đơn vị Ampe - A):</strong> Cường độ dòng điện là lượng điện tích dịch chuyển qua tiết diện ngang dây dẫn trong một đơn vị thời gian.
+            </li>
+            <li class="concept-item teal">
+              <strong>Chiều thực tế:</strong> Quy ước là <strong>chiều chuyển động của các điện tích dương (+)</strong> (ngược chiều chuyển động của electron mang điện âm).
+            </li>
+            <li class="concept-item amber">
+              <strong>Chọn chiều dương tùy ý (Hình 1.3 &amp; 1.4):</strong> Trước khi giải mạch, ta chọn tùy ý một chiều mũi tên làm <em>chiều dương</em>:
+              <br />&bull; Nếu dòng thực tế <strong>trùng</strong> mũi tên &rarr; <strong>i &gt; 0</strong>.
+              <br />&bull; Nếu dòng thực tế <strong>ngược</strong> mũi tên &rarr; <strong>i &lt; 0</strong>.
+            </li>
+          </ul>
+          <div class="formula-box">
+            <span>Hình 1.4a &harr; Hình 1.4b:</span>
+            <span class="formula-chip">i<sub>AB</sub> = +2 A &hArr; i<sub>BA</sub> = &minus;2 A</span>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Mô phỏng Hình 1.4: Hạt điện tích &amp; Đảo mũi tên chiều dương</span>
+            <span class="lab-badge">Chuyển động</span>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 280" aria-label="Mô phỏng dòng điện i và hạt điện tích">
+              <rect width="560" height="280" fill="#f8fafc" />
+
+              <!-- Physical truth -->
+              <rect x="30" y="16" width="500" height="32" rx="8" fill="#f0fdfa" stroke="#99f6e4" />
+              <text x="280" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">
+                Dòng thực tế cố định: Điện tích dương (+) dịch chuyển từ A sang phần tử (trái &rarr; phải)
+              </text>
+
+              <!-- Wire & Element -->
+              <line x1="70" y1="145" x2="220" y2="145" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+              <line x1="340" y1="145" x2="490" y2="145" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+              <!-- Inner moving flow line -->
+              <line id="s3FlowLine" x1="75" y1="145" x2="215" y2="145" stroke="#38bdf8" stroke-width="3" class="flow-line" />
+              <line x1="345" y1="145" x2="485" y2="145" stroke="#38bdf8" stroke-width="3" class="flow-line" />
+
+              <circle cx="70" cy="145" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <circle cx="490" cy="145" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <text x="50" y="150" text-anchor="end" font-size="16" font-weight="800" fill="#0f172a">A</text>
+              <text x="510" y="150" text-anchor="start" font-size="16" font-weight="800" fill="#0f172a">B</text>
+
+              <rect x="220" y="115" width="120" height="60" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <text x="280" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Phần tử mạch</text>
+
+              <!-- Animated positive charge particles -->
+              <g id="s3Particles"></g>
+
+              <!-- Reference Arrow above wire (toggles direction) -->
+              <g id="s3RefArrowGroup">
+                <line id="s3ArrowShaft" x1="100" y1="88" x2="188" y2="88" stroke="#dc2626" stroke-width="3.5" />
+                <polygon id="s3ArrowHead" points="196,88 182,81 182,95" fill="#dc2626" />
+                <rect x="95" y="57" width="106" height="24" rx="6" fill="#ffffff" stroke="#fecaca" />
+                <text id="s3ArrowLabel" x="148" y="74" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">
+                  i = +2 A
+                </text>
+              </g>
+
+              <!-- Electron note below -->
+              <text x="280" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="#2563eb">
+                Hạt cam (+): Điện tích dương dịch chuyển thực tế (trái &rarr; phải)
+              </text>
+              <text x="280" y="240" text-anchor="middle" font-size="12" fill="#64748b">
+                (Electron mang điện âm chuyển động ngược lại từ phải &rarr; trái)
+              </text>
+            </svg>
+          </div>
+          <div class="controls-row">
+            <button class="btn-action primary" id="s3FlipBtn">Đảo chiều mũi tên chọn dương (H.1.4a &harr; H.1.4b)</button>
+            <button class="btn-action" id="s3PauseBtn">Tạm dừng hạt</button>
+          </div>
+          <div class="readout-bar" id="s3Readout">
+            <span>Mũi tên chọn dương hướng sang phải (trùng chiều chuyển động thực tế của +q) &rArr; <strong>i = +2 A</strong>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide" data-title="Các phần tử mạch lý tưởng (R, L, C, e, j)">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 4 / 6 &bull; Mục 1.2 (Hình 1.5)</div>
+        <h2>5 Phần tử mạch lý tưởng &amp; Quan hệ Dòng – Áp</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">2 Hiện tượng năng lượng &amp; 5 Thông số cơ bản</div>
+          <ul class="concept-list">
+            <li class="concept-item red">
+              <strong>Điện trở R (Tiêu tán năng lượng):</strong> Biến điện năng thành nhiệt năng không hoàn trả. Quan hệ: <strong class="mono">u = R&middot;i</strong>.
+            </li>
+            <li class="concept-item">
+              <strong>Điện cảm L (Tích phóng trường từ):</strong> Tích năng lượng từ trường khi dòng tăng và trả lại khi dòng giảm: <strong class="mono">u = L&middot;di/dt</strong>.
+            </li>
+            <li class="concept-item teal">
+              <strong>Điện dung C (Tích phóng trường điện):</strong> Tích năng lượng điện trường giữa hai bản cực: <strong class="mono">i = C&middot;du/dt</strong>.
+            </li>
+            <li class="concept-item amber">
+              <strong>Nguồn áp e(t) &amp; Nguồn dòng j(t):</strong> Nguồn áp duy trì <strong class="mono">u(t) = e(t)</strong> bất kể dòng <em>i</em>. Nguồn dòng duy trì <strong class="mono">i(t) = j(t)</strong> bất kể áp <em>u</em>.
+            </li>
+          </ul>
+          <div class="note-banner">
+            <strong>Lưu ý ký hiệu sách Phạm Thị Cư:</strong> Ở Chương 1, chữ <em>j(t)</em> ký hiệu cường độ nguồn dòng (Ampe). Sang Chương 2 (số phức), chữ <em>j</em> dùng làm đơn vị ảo (<em>j</em> = &radic;&minus;1) cho <strong>U&#775;, I&#775;, Z</strong>.
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Phòng thí nghiệm Phần tử Lý tưởng (Hình 1.5)</span>
+            <span class="lab-badge">Đồ thị sóng</span>
+          </div>
+
+          <div class="controls-row" style="margin-top:0; margin-bottom:0.75rem;" id="s4ElementBtns">
+            <button class="btn-action active-pill" data-el="R">a) Điện trở R</button>
+            <button class="btn-action" data-el="L">b) Điện cảm L</button>
+            <button class="btn-action" data-el="C">c) Điện dung C</button>
+            <button class="btn-action" data-el="E">d) Nguồn áp e</button>
+            <button class="btn-action" data-el="J">e) Nguồn dòng j</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="svgSlide4" viewBox="0 0 560 265" aria-label="Mô phỏng 5 phần tử lý tưởng và đồ thị u, i">
+              <rect width="560" height="265" fill="#f8fafc" />
+              <!-- Left box: Ideal Element Symbol (Standard passive sign convention) -->
+              <rect x="18" y="18" width="215" height="228" rx="12" fill="#ffffff" stroke="#e2e8f0" />
+              <text id="s4ElTitle" x="125" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">a) Phần tử điện trở R</text>
+
+              <!-- Wires -->
+              <line x1="38" y1="125" x2="88" y2="125" stroke="#334155" stroke-width="3" />
+              <line x1="162" y1="125" x2="212" y2="125" stroke="#334155" stroke-width="3" />
+              <!-- Current arrow -->
+              <line x1="44" y1="104" x2="78" y2="104" stroke="#2563eb" stroke-width="2.5" />
+              <polygon points="84,104 75,99 75,109" fill="#2563eb" />
+              <text x="61" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">i</text>
+
+              <!-- Polarity + / - and u -->
+              <text x="72" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#dc2626">+</text>
+              <text x="178" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#2563eb">&minus;</text>
+              <text x="125" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">u</text>
+
+              <!-- Dynamic Element Graphic -->
+              <g id="s4SymbolGroup"></g>
+
+              <rect x="34" y="196" width="183" height="36" rx="8" fill="#0f172a" />
+              <text id="s4EqText" x="125" y="219" text-anchor="middle" font-size="13" font-weight="700" fill="#38bdf8" class="mono">u = R &middot; i</text>
+
+              <!-- Right box: Live Waveform Plot u(t) & i(t) -->
+              <rect x="246" y="18" width="296" height="228" rx="12" fill="#ffffff" stroke="#e2e8f0" />
+              <text x="262" y="42" font-size="12" font-weight="700" fill="#0f172a">Đồ thị đáp ứng thời gian u(t), i(t)</text>
+              <!-- Axes -->
+              <line x1="266" y1="138" x2="526" y2="138" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="274" y1="62" x2="274" y2="216" stroke="#94a3b8" stroke-width="1.5" />
+              <text x="524" y="154" text-anchor="end" font-size="11" fill="#64748b">t</text>
+
+              <path id="s4WaveU" d="" fill="none" stroke="#dc2626" stroke-width="2.6" />
+              <path id="s4WaveI" d="" fill="none" stroke="#2563eb" stroke-width="2.6" />
+
+              <!-- Legend -->
+              <line x1="268" y1="230" x2="290" y2="230" stroke="#dc2626" stroke-width="3" />
+              <text x="296" y="234" font-size="11" font-weight="700" fill="#dc2626">Áp u(t)</text>
+              <line x1="364" y1="230" x2="386" y2="230" stroke="#2563eb" stroke-width="3" />
+              <text x="392" y="234" font-size="11" font-weight="700" fill="#2563eb">Dòng i(t)</text>
+            </svg>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s4ParamSlider">
+                <span id="s4ParamName">Điện trở R</span>
+                <span class="mono" id="s4ParamVal">10 &Omega;</span>
+              </label>
+              <input type="range" id="s4ParamSlider" min="1" max="20" value="10" />
+            </div>
+            <div class="slider-item">
+              <label for="s4FreqSlider">
+                <span>Tần số kích thích f</span>
+                <span class="mono" id="s4FreqVal">50 Hz</span>
+              </label>
+              <input type="range" id="s4FreqSlider" min="25" max="150" value="50" />
+            </div>
+          </div>
+
+          <div class="readout-bar" id="s4Readout">
+            <span>Với R = 10 &Omega;, điện áp u(t) và dòng i(t) luôn <strong>cùng pha</strong> và tỉ lệ tuyến tính u = R&middot;i.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 ==================== -->
+    <section class="slide" data-title="Sơ đồ thay thế phần tử thực & Sơ đồ mạch">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 5 / 6 &bull; Mục 1.2 (Hình 1.6, 1.7 &amp; 1.8)</div>
+        <h2>Từ Phần tử thực &amp; Mạch thực đến Sơ đồ mạch tương đương</h2>
+      </div>
+
+      <div class="slide-grid">
+        <div class="card">
+          <div class="card-title">Sơ đồ thay thế &amp; Khóa đóng/ngắt mạch</div>
+          <ul class="concept-list">
+            <li class="concept-item">
+              <strong>Sơ đồ thay thế phần tử thực (Hình 1.6):</strong> Linh kiện thực luôn có hiệu ứng phụ (ký sinh): điện trở thực có <em>L<sub>r</sub>, C<sub>r</sub></em>; tụ điện có tổn hao điện môi <em>r<sub>C</sub></em> và <em>L<sub>C</sub></em>; cuộn dây có điện trở dây <em>r<sub>L</sub></em> và điện dung vòng dây <em>C<sub>L</sub></em>.
+            </li>
+            <li class="concept-item teal">
+              <strong>Ví dụ Ắc-qui &amp; Đèn sợi nung (Hình 1.7 &rarr; 1.8):</strong>
+              <br />&bull; <strong>Ắc-qui</strong> = Nguồn áp lý tưởng <strong>E</strong> nối tiếp điện trở trong <strong>r<sub>n</sub></strong>.
+              <br />&bull; <strong>Đèn sợi nung</strong> = Điện trở tiêu tán <strong>r</strong> (bỏ qua điện trở dây nối).
+            </li>
+          </ul>
+          <div class="formula-box">
+            <span>Khi khóa K đóng:</span>
+            <span class="formula-chip">i = E / (r<sub>n</sub> + r)</span>
+          </div>
+          <div class="note-banner blue">
+            Thử đóng/ngắt khóa <strong>K</strong> và thay đổi <strong>E, r<sub>n</sub>, r</strong> bên phải để quan sát độ sáng đèn, dòng hạt điện tích và sụt áp trong nguồn <em>r<sub>n</sub>&middot;i</em>.
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <span class="card-title" style="margin:0;">Mô phỏng Hình 1.7 &harr; Hình 1.8: Mạch Ắc-qui – Đèn</span>
+            <span class="lab-badge">Đóng/Ngắt K</span>
+          </div>
+
+          <div class="controls-row" style="margin-top:0; margin-bottom:0.75rem;">
+            <button class="btn-action primary" id="s5SwitchBtn">Khóa K: ĐANG ĐÓNG (Cho dòng chạy)</button>
+            <button class="btn-action" id="s5ParasiticBtn">Chế độ: Sơ đồ mạch (H.1.8)</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 265" aria-label="Mô phỏng mạch ắc qui và đèn sợi nung">
+              <rect width="560" height="265" fill="#f8fafc" />
+
+              <!-- Outer rectangular loop -->
+              <!-- Top wire left of switch -->
+              <line x1="95" y1="55" x2="215" y2="55" stroke="#334155" stroke-width="3" />
+              <!-- Switch K -->
+              <circle cx="215" cy="55" r="4.5" fill="#0f172a" />
+              <circle cx="275" cy="55" r="4.5" fill="#0f172a" />
+              <line id="s5SwitchBlade" x1="215" y1="55" x2="275" y2="55" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" />
+              <text x="245" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626" id="s5SwitchLabel">K (Đóng)</text>
+
+              <!-- Top wire right of switch -->
+              <line x1="275" y1="55" x2="445" y2="55" stroke="#334155" stroke-width="3" />
+              <!-- Bottom wire -->
+              <line x1="95" y1="220" x2="445" y2="220" stroke="#334155" stroke-width="3" />
+
+              <!-- Animated current loop overlay -->
+              <path id="s5CurrentPath" d="M 95 55 H 445 V 220 H 95 Z" fill="none" stroke="#38bdf8" stroke-width="3" class="flow-line" />
+
+              <!-- Left branch: Battery E + internal resistance rn -->
+              <line x1="95" y1="55" x2="95" y2="90" stroke="#334155" stroke-width="3" />
+              <circle cx="95" cy="112" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <text x="95" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">+</text>
+              <text x="95" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">&minus;</text>
+              <text x="58" y="117" text-anchor="end" font-size="14" font-weight="800" fill="#0f172a" id="s5ETag">E=12V</text>
+
+              <line x1="95" y1="134" x2="95" y2="152" stroke="#334155" stroke-width="3" />
+              <!-- Internal resistor rn (zigzag) -->
+              <path d="M 95 152 L 104 157 L 86 165 L 104 173 L 86 181 L 104 189 L 95 194" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+              <line x1="95" y1="194" x2="95" y2="220" stroke="#334155" stroke-width="3" />
+              <text x="68" y="178" text-anchor="end" font-size="13" font-weight="700" fill="#b45309" id="s5RnTag">r_n=1Ω</text>
+
+              <!-- Dashed box around Battery model -->
+              <rect x="18" y="78" width="114" height="126" rx="10" fill="none" stroke="#94a3b8" stroke-dasharray="5 4" />
+              <text x="75" y="213" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Mô hình Ắc-qui</text>
+
+              <!-- Right branch: Bulb / Load r -->
+              <line x1="445" y1="55" x2="445" y2="108" stroke="#334155" stroke-width="3" />
+              <!-- Bulb glow -->
+              <circle id="s5BulbGlow" cx="445" cy="138" r="36" fill="#fef08a" opacity="0.65" />
+              <circle id="s5BulbCircle" cx="445" cy="138" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+              <!-- Resistor inside / symbol -->
+              <g id="s5LoadSymbol">
+                <path d="M 445 116 L 454 122 L 436 130 L 454 138 L 436 146 L 454 154 L 445 160" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" />
+              </g>
+              <line x1="445" y1="160" x2="445" y2="220" stroke="#334155" stroke-width="3" />
+              <text x="485" y="142" text-anchor="start" font-size="14" font-weight="800" fill="#1d4ed8" id="s5RTag">r=5Ω</text>
+
+              <!-- Current i arrow -->
+              <line x1="330" y1="42" x2="385" y2="42" stroke="#2563eb" stroke-width="2.5" />
+              <polygon points="392,42 381,37 381,47" fill="#2563eb" />
+              <text x="360" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb" id="s5ITag">i = 2.00 A</text>
+
+              <!-- Center info box -->
+              <rect x="172" y="102" width="210" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0" />
+              <text x="277" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Kết quả tính mạch (H.1.8)</text>
+              <text x="277" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#2563eb" class="mono" id="s5CalcI">i = 2.00 A</text>
+              <text x="277" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d9488" class="mono" id="s5CalcU">U_tải = 10.00 V</text>
+            </svg>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-item">
+              <label for="s5ESlider"><span>Sức điện động E</span><span class="mono" id="s5EVal">12 V</span></label>
+              <input type="range" id="s5ESlider" min="6" max="24" value="12" />
+            </div>
+            <div class="slider-item">
+              <label for="s5RnSlider"><span>Nội trở r<sub>n</sub></span><span class="mono" id="s5RnVal">1 &Omega;</span></label>
+              <input type="range" id="s5RnSlider" min="0" max="5" step="0.5" value="1" />
+            </div>
+            <div class="slider-item">
+              <label for="s5RSlider"><span>Điện trở đèn r</span><span class="mono" id="s5RVal">5 &Omega;</span></label>
+              <input type="range" id="s5RSlider" min="1" max="15" value="5" />
+            </div>
+          </div>
+
+          <div class="readout-bar" id="s5Readout">
+            <span>Khóa K đang <strong>ĐÓNG</strong>: dòng điện chạy qua mạch <em>i = 12 / (1 + 5) = 2.00 A</em>, đèn sáng với áp đầu cực <em>U = 10.00 V</em>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 ==================== -->
+    <section class="slide" data-title="Tổng kết công thức cốt lõi & Trắc nghiệm ôn thi">
+      <div class="slide-header">
+        <div class="slide-kicker">Phân cảnh 6 / 6 &bull; Tiện ích ôn thi</div>
+        <h2>Bảng tóm tắt Công thức cốt lõi &amp; Tự kiểm tra nhanh</h2>
+      </div>
+
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Khái niệm / Phần tử</th>
+              <th>Ký hiệu &amp; Đơn vị</th>
+              <th>Công thức / Quy ước cốt lõi</th>
+              <th>Bản chất vật lý</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Điều kiện mô hình mạch</strong></td>
+              <td class="mono">&ell;, &lambda;, f</td>
+              <td class="mono">&ell; &ll; &lambda; = c / f</td>
+              <td>Bỏ qua sự phân bố không gian; chỉ xét biến theo thời gian <em>t</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Điện áp</strong></td>
+              <td class="mono">u, u<sub>AB</sub> (V)</td>
+              <td class="mono">u<sub>AB</sub> = &minus;u<sub>BA</sub></td>
+              <td>Công dịch chuyển +1 C từ A (+ ) đến B (&minus;).</td>
+            </tr>
+            <tr>
+              <td><strong>Dòng điện</strong></td>
+              <td class="mono">i (A)</td>
+              <td class="mono">i &gt; 0 (trùng chiều dương), i &lt; 0 (ngược)</td>
+              <td>Chiều chuyển động điện tích dương (ngược chiều electron).</td>
+            </tr>
+            <tr>
+              <td><strong>Điện trở lý tưởng</strong></td>
+              <td class="mono">R (&Omega;)</td>
+              <td class="mono">u = R &middot; i</td>
+              <td>Đặc trưng hiện tượng <strong>tiêu tán năng lượng</strong> thành nhiệt.</td>
+            </tr>
+            <tr>
+              <td><strong>Điện cảm lý tưởng</strong></td>
+              <td class="mono">L (H)</td>
+              <td class="mono">u = L &middot; di/dt</td>
+              <td>Đặc trưng <strong>tích phóng năng lượng trường từ</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Điện dung lý tưởng</strong></td>
+              <td class="mono">C (F)</td>
+              <td class="mono">i = C &middot; du/dt</td>
+              <td>Đặc trưng <strong>tích phóng năng lượng trường điện</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Nguồn áp / Nguồn dòng</strong></td>
+              <td class="mono">e(t) (V) / j(t) (A)</td>
+              <td class="mono">u(t) = e(t) &nbsp;|&nbsp; i(t) = j(t)</td>
+              <td>Nguồn áp giữ áp cố định; nguồn dòng giữ dòng cố định.</td>
+            </tr>
+            <tr>
+              <td><strong>Chuẩn bị Chương 2 (Số phức)</strong></td>
+              <td class="mono">U&#775;, I&#775;, Z, j = &radic;&minus;1</td>
+              <td class="mono">U&#775; = Z &middot; I&#775;</td>
+              <td>Phân biệt ký hiệu <em>j(t)</em> (nguồn dòng Ch.1) với đơn vị ảo <em>j</em> (Ch.2).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-card">
+          <p>Câu 1: Nếu chọn chiều dương từ A &rarr; B và đo được i<sub>AB</sub> = &minus;3 A, thực tế điện tích dương dịch chuyển theo chiều nào?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A. Từ A đến B</button>
+            <button class="quiz-opt" data-correct="true">B. Từ B đến A</button>
+            <button class="quiz-opt" data-correct="false">C. Không có dòng điện</button>
+          </div>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 2: Phần tử lý tưởng nào đặc trưng cho hiện tượng tích phóng năng lượng trường từ?</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="false">A. Điện trở R</button>
+            <button class="quiz-opt" data-correct="true">B. Điện cảm L (u = L&middot;di/dt)</button>
+            <button class="quiz-opt" data-correct="false">C. Điện dung C (i = C&middot;du/dt)</button>
+          </div>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 3: Trong sơ đồ thay thế của một ắc-qui thực (Hình 1.8), ta mô hình hóa nó gồm:</p>
+          <div class="quiz-opts">
+            <button class="quiz-opt" data-correct="true">A. Nguồn áp E nối tiếp điện trở trong r<sub>n</sub></button>
+            <button class="quiz-opt" data-correct="false">B. Chỉ một nguồn áp lý tưởng E</button>
+            <button class="quiz-opt" data-correct="false">C. Điện cảm L nối tiếp tụ C</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIDEO-LIKE BOTTOM PLAYER BAR ==================== -->
+  <footer class="player-bar" aria-label="Thanh điều khiển bài giảng tương tác">
+    <div class="progress-track" id="progressTrack" title="Tiến độ bài giảng">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="player-inner">
+      <div class="player-controls">
+        <button class="p-btn" id="prevBtn" title="Cảnh trước">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+          Lùi cảnh
+        </button>
+        <button class="p-btn" id="autoPlayBtn" title="Phát tự động chuyển cảnh như video">
+          <svg id="playIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="autoPlayText">Phát tự động</span>
+        </button>
+        <button class="p-btn" id="nextBtn" title="Cảnh tiếp theo">
+          Tiến cảnh
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button class="p-btn" id="voiceBtn" title="Bật/Tắt giọng đọc thuyết minh tiếng Việt">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span id="voiceBtnText">Thuyết minh: Tắt</span>
+        </button>
+      </div>
+      <div class="player-caption" id="playerCaption">Phân cảnh 1: Giới hạn và phạm vi ứng dụng của lý thuyết mạch...</div>
+      <div class="slide-counter" id="slideCounter">1 / 6</div>
+    </div>
+  </footer>
+
+  <script>
+    // ================== SLIDE NAVIGATION & VIDEO-LIKE PLAYER ==================
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const autoPlayBtn = document.getElementById("autoPlayBtn");
+    const autoPlayText = document.getElementById("autoPlayText");
+    const voiceBtn = document.getElementById("voiceBtn");
+    const voiceBtnText = document.getElementById("voiceBtnText");
+    const slideCounter = document.getElementById("slideCounter");
+    const progressFill = document.getElementById("progressFill");
+    const playerCaption = document.getElementById("playerCaption");
+
+    const narrations = [
+      "Phân cảnh 1: Giới hạn và phạm vi ứng dụng của lý thuyết mạch. Để khảo sát hiện tượng điện từ có mô hình trường và mô hình mạch. Khi kích thước mạch l nhỏ hơn rất nhiều so với bước sóng điện từ lamda, ta dùng mô hình mạch với dòng điện i và điện áp u chỉ phụ thuộc thời gian.",
+      "Phân cảnh 2: Mạch điện gồm nguồn cung cấp năng lượng và phụ tải tiêu thụ. Điện áp u A B giữa điểm A và điểm B là công dịch chuyển một Cu lông điện tích dương từ A đến B. Khi đảo hai dấu cộng trừ, giá trị điện áp đổi dấu theo quy tắc u A B bằng trừ u B A.",
+      "Phân cảnh 3: Dòng điện i là dòng chuyển dịch có hướng của các điện tích dương. Để tính toán mạch, ta chọn tùy ý một mũi tên làm chiều dương. Nếu dòng thực tế trùng mũi tên thì i dương, ngược mũi tên thì i âm.",
+      "Phân cảnh 4: Có năm phần tử mạch lý tưởng cơ bản. Điện trở R tiêu tán năng lượng với u bằng R nhân i. Điện cảm L tích phóng năng lượng từ trường với u bằng L d i trên d t. Điện dung C tích phóng năng lượng điện trường với i bằng C d u trên d t. Nguồn áp e và nguồn dòng j giữ nguyên áp hoặc dòng.",
+      "Phân cảnh 5: Linh kiện thực luôn có phần tử ký sinh. Khi lập sơ đồ mạch thay thế, ắc qui được biểu diễn bằng nguồn áp E nối tiếp điện trở trong r n, còn bóng đèn sợi nung là điện trở r. Đóng khóa K ta có dòng điện i bằng E chia tổng r n cộng r.",
+      "Phân cảnh 6: Bảng tóm tắt công thức cốt lõi chương một và câu hỏi trắc nghiệm ôn thi. Bạn hãy xem lại quy ước dấu u A B bằng trừ u B A, phương trình ba phần tử R, L, C và phân biệt nguồn dòng j t ở chương một với đơn vị ảo j ở chương hai."
+    ];
+
+    let currentSlide = 0;
+    let isAutoPlaying = false;
+    let isVoiceOn = false;
+    let autoTimer = null;
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakCurrentSlide(onComplete) {
+      stopSpeech();
+      if (!isVoiceOn || !("speechSynthesis" in window)) {
+        if (onComplete) onComplete(false);
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(narrations[currentSlide]);
+      utter.lang = "vi-VN";
+      utter.rate = 1.02;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("vi"));
+      if (viVoice) utter.voice = viVoice;
+      utter.onend = () => { if (onComplete) onComplete(true); };
+      utter.onerror = () => { if (onComplete) onComplete(false); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function scheduleNextAuto() {
+      clearTimeout(autoTimer);
+      if (!isAutoPlaying) return;
+      if (isVoiceOn && "speechSynthesis" in window) {
+        speakCurrentSlide((spoke) => {
+          if (!isAutoPlaying) return;
+          if (spoke) {
+            autoTimer = setTimeout(advanceAutoSlide, 1200);
+          } else {
+            autoTimer = setTimeout(advanceAutoSlide, 9000);
+          }
+        });
+      } else {
+        autoTimer = setTimeout(advanceAutoSlide, 9000);
+      }
+    }
+
+    function advanceAutoSlide() {
+      if (!isAutoPlaying) return;
+      if (currentSlide < slides.length - 1) {
+        goToSlide(currentSlide + 1);
+      } else {
+        toggleAutoPlay(false);
+      }
+    }
+
+    function goToSlide(idx) {
+      currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+      tabBtns.forEach((b, i) => b.classList.toggle("active", i === currentSlide));
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+      playerCaption.textContent = narrations[currentSlide];
+
+      if (isAutoPlaying) {
+        scheduleNextAuto();
+      } else if (isVoiceOn) {
+        speakCurrentSlide();
+      } else {
+        stopSpeech();
+      }
+    }
+
+    function toggleAutoPlay(forceState) {
+      isAutoPlaying = typeof forceState === "boolean" ? forceState : !isAutoPlaying;
+      autoPlayBtn.classList.toggle("play-active", isAutoPlaying);
+      autoPlayText.textContent = isAutoPlaying ? "Đang phát..." : "Phát tự động";
+      if (isAutoPlaying) {
+        scheduleNextAuto();
+      } else {
+        clearTimeout(autoTimer);
+        stopSpeech();
+      }
+    }
+
+    tabBtns.forEach((b) => b.addEventListener("click", () => goToSlide(Number(b.dataset.slide))));
+    prevBtn.addEventListener("click", () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentSlide + 1));
+    autoPlayBtn.addEventListener("click", () => toggleAutoPlay());
+
+    voiceBtn.addEventListener("click", () => {
+      isVoiceOn = !isVoiceOn;
+      voiceBtn.classList.toggle("voice-on", isVoiceOn);
+      voiceBtnText.textContent = isVoiceOn ? "Thuyết minh: Bật" : "Thuyết minh: Tắt";
+      if (isVoiceOn) {
+        if (isAutoPlaying) scheduleNextAuto();
+        else speakCurrentSlide();
+      } else {
+        stopSpeech();
+      }
+    });
+
+    // ================== SLIDE 1: WAVELENGTH vs CIRCUIT SIZE ==================
+    const s1FreqSlider = document.getElementById("s1FreqSlider");
+    const s1FreqVal = document.getElementById("s1FreqVal");
+    const s1WavePath = document.getElementById("s1WavePath");
+    const s1StatusBg = document.getElementById("s1StatusBg");
+    const s1StatusText = document.getElementById("s1StatusText");
+    const s1RatioText = document.getElementById("s1RatioText");
+    const s1Readout = document.getElementById("s1Readout");
+
+    function updateSlide1() {
+      const v = Number(s1FreqSlider.value); // 1..100
+      let freqLabel = "";
+      let lambdaText = "";
+      let ratio = 0;
+      let cycles = 0.25;
+
+      if (v <= 25) {
+        freqLabel = "50 Hz (Điện lưới)";
+        lambdaText = "6.000 km";
+        ratio = 0.00000003;
+        cycles = 0.35;
+      } else if (v <= 55) {
+        const khz = (v - 20) * 10;
+        freqLabel = `${khz} kHz (Âm tần / Công nghiệp)`;
+        lambdaText = `${(300000 / khz).toFixed(0)} m`;
+        ratio = 0.2 / (300000 / khz);
+        cycles = 1.2 + (v - 25) * 0.05;
+      } else if (v <= 80) {
+        const mhz = (v - 50) * 10;
+        freqLabel = `${mhz} MHz (Sóng vô tuyến)`;
+        const lam = 300 / mhz;
+        lambdaText = `${lam.toFixed(2)} m`;
+        ratio = 0.2 / lam;
+        cycles = 3 + (v - 55) * 0.16;
+      } else {
+        const ghz = ((v - 78) * 0.5).toFixed(1);
+        freqLabel = `${ghz} GHz (Vi ba / Siêu cao tần)`;
+        const lam = 0.3 / Number(ghz);
+        lambdaText = `${(lam * 100).toFixed(1)} cm`;
+        ratio = 0.2 / lam;
+        cycles = 7 + (v - 80) * 0.35;
+      }
+
+      s1FreqVal.textContent = freqLabel;
+      const isCircuitValid = ratio < 0.05;
+      s1StatusBg.setAttribute("fill", isCircuitValid ? "#dcfce7" : "#fee2e2");
+      s1StatusText.setAttribute("fill", isCircuitValid ? "#166534" : "#991b1b");
+      s1StatusText.textContent = isCircuitValid
+        ? `f = ${freqLabel} → λ = ${lambdaText} (ℓ ≪ λ) → Dùng MÔ HÌNH MẠCH`
+        : `f = ${freqLabel} → λ = ${lambdaText} (ℓ ≈ λ) → Phải dùng MÔ HÌNH TRƯỜNG`;
+      s1RatioText.textContent = `Tỉ số ℓ/λ ≈ ${ratio < 0.001 ? "< 0.001" : ratio.toFixed(2)}`;
+      s1Readout.innerHTML = isCircuitValid
+        ? `<span>Kích thước ℓ = 0.2 m rất nhỏ so với bước sóng <strong>${lambdaText}</strong> → dòng, áp xác định theo thời gian <em>t</em> bằng mô hình mạch.</span>`
+        : `<span>Khi bước sóng <strong>${lambdaText}</strong> xấp xỉ hoặc nhỏ hơn kích thước mạch 0.2 m, điện áp biến thiên theo không gian → cần hệ phương trình Maxwell (mô hình trường).</span>`;
+
+      let d = "M 40 120";
+      for (let x = 40; x <= 520; x += 4) {
+        const phase = ((x - 40) / 480) * Math.PI * 2 * cycles;
+        const y = 120 - Math.sin(phase) * 34;
+        d += ` L ${x} ${y.toFixed(1)}`;
+      }
+      s1WavePath.setAttribute("d", d);
+    }
+    s1FreqSlider.addEventListener("input", updateSlide1);
+    updateSlide1();
+
+    // ================== SLIDE 2: VOLTAGE POLARITY +1C ANIMATION ==================
+    let s2Flipped = false;
+    const s2ToggleBtn = document.getElementById("s2ToggleBtn");
+    const s2TopSignBg = document.getElementById("s2TopSignBg");
+    const s2TopSign = document.getElementById("s2TopSign");
+    const s2BotSignBg = document.getElementById("s2BotSignBg");
+    const s2BotSign = document.getElementById("s2BotSign");
+    const s2LabelText = document.getElementById("s2LabelText");
+    const s2VoltText = document.getElementById("s2VoltText");
+    const s2EquivBadge = document.getElementById("s2EquivBadge");
+    const s2Readout = document.getElementById("s2Readout");
+    const s2ChargeDot = document.getElementById("s2ChargeDot");
+    const s2ChargeTxt = document.getElementById("s2ChargeTxt");
+
+    s2ToggleBtn.addEventListener("click", () => {
+      s2Flipped = !s2Flipped;
+      if (!s2Flipped) {
+        s2TopSignBg.setAttribute("fill", "#fee2e2"); s2TopSignBg.setAttribute("stroke", "#dc2626");
+        s2TopSign.textContent = "+"; s2TopSign.setAttribute("fill", "#dc2626");
+        s2BotSignBg.setAttribute("fill", "#dbeafe"); s2BotSignBg.setAttribute("stroke", "#2563eb");
+        s2BotSign.textContent = "−"; s2BotSign.setAttribute("fill", "#2563eb");
+        s2LabelText.textContent = "Theo Hình 1.2a (cực + tại A):";
+        s2VoltText.textContent = "u = +5 V";
+        s2EquivBadge.textContent = "u_AB = +5 V";
+        s2Readout.innerHTML = "<span>Đặt dấu (+) tại A, (&minus;) tại B: đo được <strong>u<sub>AB</sub> = +5 V</strong> (A cao hơn B).</span>";
+      } else {
+        s2TopSignBg.setAttribute("fill", "#dbeafe"); s2TopSignBg.setAttribute("stroke", "#2563eb");
+        s2TopSign.textContent = "−"; s2TopSign.setAttribute("fill", "#2563eb");
+        s2BotSignBg.setAttribute("fill", "#fee2e2"); s2BotSignBg.setAttribute("stroke", "#dc2626");
+        s2BotSign.textContent = "+"; s2BotSign.setAttribute("fill", "#dc2626");
+        s2LabelText.textContent = "Theo Hình 1.2b (cực + tại B):";
+        s2VoltText.textContent = "u = −5 V";
+        s2EquivBadge.textContent = "u_BA = −5 V";
+        s2Readout.innerHTML = "<span>Đảo dấu (+) xuống B, (&minus;) lên A: giá trị đọc đổi dấu thành <strong>u<sub>BA</sub> = &minus;5 V</strong> (trạng thái vật lý không đổi!).</span>";
+      }
+    });
+
+    // ================== SLIDE 3: CURRENT DIRECTION & PARTICLES ==================
+    let s3Flipped = false;
+    let s3Paused = false;
+    const s3FlipBtn = document.getElementById("s3FlipBtn");
+    const s3PauseBtn = document.getElementById("s3PauseBtn");
+    const s3ArrowHead = document.getElementById("s3ArrowHead");
+    const s3ArrowLabel = document.getElementById("s3ArrowLabel");
+    const s3Readout = document.getElementById("s3Readout");
+    const s3ParticlesGroup = document.getElementById("s3Particles");
+
+    const particles = [
+      { x: 90 }, { x: 135 }, { x: 180 },
+      { x: 365 }, { x: 410 }, { x: 455 }
+    ];
+    const particleEls = particles.map(() => {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("r", "7.5");
+      c.setAttribute("cy", "145");
+      c.setAttribute("fill", "#f59e0b");
+      c.setAttribute("stroke", "#ffffff");
+      c.setAttribute("stroke-width", "1.5");
+      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t.setAttribute("y", "149");
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("font-size", "10");
+      t.setAttribute("font-weight", "800");
+      t.setAttribute("fill", "#ffffff");
+      t.textContent = "+";
+      g.appendChild(c);
+      g.appendChild(t);
+      s3ParticlesGroup.appendChild(g);
+      return { c, t };
+    });
+
+    s3FlipBtn.addEventListener("click", () => {
+      s3Flipped = !s3Flipped;
+      if (!s3Flipped) {
+        s3ArrowHead.setAttribute("points", "196,88 182,81 182,95");
+        s3ArrowLabel.textContent = "i = +2 A";
+        s3Readout.innerHTML = "<span>Mũi tên chọn dương hướng sang phải (trùng chiều chuyển động thực tế của +q) &rArr; <strong>i = +2 A</strong>.</span>";
+      } else {
+        s3ArrowHead.setAttribute("points", "92,88 106,81 106,95");
+        s3ArrowLabel.textContent = "i = −2 A";
+        s3Readout.innerHTML = "<span>Mũi tên chọn dương hướng sang trái (ngược chiều chuyển động thực tế của +q) &rArr; <strong>i = &minus;2 A</strong>.</span>";
+      }
+    });
+
+    s3PauseBtn.addEventListener("click", () => {
+      s3Paused = !s3Paused;
+      s3PauseBtn.textContent = s3Paused ? "Tiếp tục hạt" : "Tạm dừng hạt";
+      document.querySelectorAll("#svgSlide3, .flow-line").forEach((el) => {
+        if (el.closest(".slide") === slides[2]) {
+          el.classList.toggle("paused", s3Paused);
+        }
+      });
+    });
+
+    // ================== SLIDE 4: 5 IDEAL ELEMENTS LAB ==================
+    let s4Element = "R";
+    const s4Btns = Array.from(document.querySelectorAll("#s4ElementBtns .btn-action"));
+    const s4ElTitle = document.getElementById("s4ElTitle");
+    const s4SymbolGroup = document.getElementById("s4SymbolGroup");
+    const s4EqText = document.getElementById("s4EqText");
+    const s4ParamSlider = document.getElementById("s4ParamSlider");
+    const s4ParamName = document.getElementById("s4ParamName");
+    const s4ParamVal = document.getElementById("s4ParamVal");
+    const s4FreqSlider = document.getElementById("s4FreqSlider");
+    const s4FreqVal = document.getElementById("s4FreqVal");
+    const s4WaveU = document.getElementById("s4WaveU");
+    const s4WaveI = document.getElementById("s4WaveI");
+    const s4Readout = document.getElementById("s4Readout");
+
+    const elMeta = {
+      R: {
+        title: "a) Phần tử điện trở R",
+        eq: "u = R · i",
+        paramLabel: "Điện trở R",
+        unit: "Ω",
+        min: 2, max: 20, val: 10,
+        svg: `<path d="M 88 125 L 95 113 L 107 137 L 119 113 L 131 137 L 143 113 L 155 137 L 162 125" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round"/>
+              <text x="125" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">R</text>`
+      },
+      L: {
+        title: "b) Phần tử điện cảm L",
+        eq: "u = L · di/dt",
+        paramLabel: "Điện cảm L",
+        unit: "mH",
+        min: 5, max: 80, val: 30,
+        svg: `<path d="M 88 125 Q 96 103 106 125 Q 116 103 125 125 Q 134 103 144 125 Q 154 103 162 125" fill="none" stroke="#2563eb" stroke-width="3"/>
+              <text x="125" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">L</text>`
+      },
+      C: {
+        title: "c) Phần tử điện dung C",
+        eq: "i = C · du/dt",
+        paramLabel: "Điện dung C",
+        unit: "µF",
+        min: 10, max: 200, val: 80,
+        svg: `<line x1="88" y1="125" x2="117" y2="125" stroke="#334155" stroke-width="3"/>
+              <line x1="117" y1="102" x2="117" y2="148" stroke="#0d9488" stroke-width="4"/>
+              <line x1="133" y1="102" x2="133" y2="148" stroke="#0d9488" stroke-width="4"/>
+              <line x1="133" y1="125" x2="162" y2="125" stroke="#334155" stroke-width="3"/>
+              <text x="125" y="94" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">C</text>`
+      },
+      E: {
+        title: "d) Phần tử nguồn áp e(t)",
+        eq: "u(t) = e(t)",
+        paramLabel: "Biên độ nguồn áp E",
+        unit: "V",
+        min: 5, max: 24, val: 12,
+        svg: `<circle cx="125" cy="125" r="22" fill="#fffbeb" stroke="#d97706" stroke-width="3"/>
+              <line x1="103" y1="125" x2="147" y2="125" stroke="#d97706" stroke-width="2.5"/>
+              <text x="125" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">e(t)</text>`
+      },
+      J: {
+        title: "e) Phần tử nguồn dòng j(t)",
+        eq: "i(t) = j(t)",
+        paramLabel: "Biên độ nguồn dòng J",
+        unit: "A",
+        min: 1, max: 15, val: 5,
+        svg: `<circle cx="125" cy="125" r="22" fill="#f5f3ff" stroke="#7c3aed" stroke-width="3"/>
+              <line x1="112" y1="125" x2="134" y2="125" stroke="#7c3aed" stroke-width="2.8"/>
+              <polygon points="141,125 131,119 131,131" fill="#7c3aed"/>
+              <text x="125" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#6d28d9">j(t)</text>`
+      }
+    };
+
+    function selectElement(elKey) {
+      s4Element = elKey;
+      const m = elMeta[elKey];
+      s4Btns.forEach((b) => b.classList.toggle("active-pill", b.dataset.el === elKey));
+      s4ElTitle.textContent = m.title;
+      s4EqText.textContent = m.eq;
+      s4SymbolGroup.innerHTML = m.svg;
+      s4ParamName.textContent = m.paramLabel;
+      s4ParamSlider.min = m.min;
+      s4ParamSlider.max = m.max;
+      s4ParamSlider.value = m.val;
+      updateSlide4();
+    }
+
+    function updateSlide4() {
+      const m = elMeta[s4Element];
+      const pVal = Number(s4ParamSlider.value);
+      const freq = Number(s4FreqSlider.value);
+      s4ParamVal.textContent = `${pVal} ${m.unit}`;
+      s4FreqVal.textContent = `${freq} Hz`;
+
+      const cycles = freq / 25; // 1..6 cycles across plot
+      let dU = "";
+      let dI = "";
+      for (let x = 274; x <= 522; x += 3) {
+        const theta = ((x - 274) / 248) * Math.PI * 2 * cycles;
+        let uVal = Math.sin(theta);
+        let iVal = Math.sin(theta);
+
+        if (s4Element === "R") {
+          uVal = Math.sin(theta) * 0.9;
+          iVal = (uVal * (10 / pVal)) * 0.9;
+          iVal = Math.max(-0.95, Math.min(0.95, iVal));
+        } else if (s4Element === "L") {
+          // u = L di/dt -> u leads i by 90 deg
+          iVal = Math.sin(theta) * 0.78;
+          uVal = Math.cos(theta) * Math.min(0.95, (pVal / 30) * (freq / 50) * 0.55);
+        } else if (s4Element === "C") {
+          // i = C du/dt -> i leads u by 90 deg
+          uVal = Math.sin(theta) * 0.78;
+          iVal = Math.cos(theta) * Math.min(0.95, (pVal / 80) * (freq / 50) * 0.55);
+        } else if (s4Element === "E") {
+          uVal = Math.sin(theta) * (pVal / 24);
+          iVal = Math.sin(theta) * 0.48;
+        } else if (s4Element === "J") {
+          iVal = Math.sin(theta) * (pVal / 15);
+          uVal = Math.sin(theta) * 0.45;
+        }
+
+        const yU = 138 - uVal * 62;
+        const yI = 138 - iVal * 62;
+        dU += (x === 274 ? "M " : " L ") + `${x} ${yU.toFixed(1)}`;
+        dI += (x === 274 ? "M " : " L ") + `${x} ${yI.toFixed(1)}`;
+      }
+      s4WaveU.setAttribute("d", dU);
+      s4WaveI.setAttribute("d", dI);
+
+      if (s4Element === "R") {
+        s4Readout.innerHTML = `<span>Điện trở <strong>R = ${pVal} &Omega;</strong>: điện áp u(t) và dòng i(t) luôn <strong>cùng pha</strong> (u = R&middot;i). Tăng R làm dòng giảm.</span>`;
+      } else if (s4Element === "L") {
+        s4Readout.innerHTML = `<span>Điện cảm <strong>L = ${pVal} mH</strong>: do <em>u = L&middot;di/dt</em>, điện áp <strong>sớm pha 90&deg;</strong> so với dòng điện, biên độ áp tỉ lệ với L và tần số f.</span>`;
+      } else if (s4Element === "C") {
+        s4Readout.innerHTML = `<span>Điện dung <strong>C = ${pVal} &mu;F</strong>: do <em>i = C&middot;du/dt</em>, dòng điện <strong>sớm pha 90&deg;</strong> so với điện áp, biên độ dòng tỉ lệ với C và f.</span>`;
+      } else if (s4Element === "E") {
+        s4Readout.innerHTML = `<span>Nguồn áp lý tưởng <strong>e(t)</strong> biên độ <strong>${pVal} V</strong>: giữ nguyên đồ thị áp u(t) = e(t) bất kể phụ tải nối vào.</span>`;
+      } else {
+        s4Readout.innerHTML = `<span>Nguồn dòng lý tưởng <strong>j(t)</strong> biên độ <strong>${pVal} A</strong>: giữ nguyên dòng i(t) = j(t) bất kể điện áp trên hai cực.</span>`;
+      }
+    }
+
+    s4Btns.forEach((b) => b.addEventListener("click", () => selectElement(b.dataset.el)));
+    s4ParamSlider.addEventListener("input", updateSlide4);
+    s4FreqSlider.addEventListener("input", updateSlide4);
+    selectElement("R");
+
+    // ================== SLIDE 5: SWITCHABLE BATTERY-BULB CIRCUIT ==================
+    let s5Closed = true;
+    let s5ShowRealWiring = false;
+    const s5SwitchBtn = document.getElementById("s5SwitchBtn");
+    const s5ParasiticBtn = document.getElementById("s5ParasiticBtn");
+    const s5SwitchBlade = document.getElementById("s5SwitchBlade");
+    const s5SwitchLabel = document.getElementById("s5SwitchLabel");
+    const s5CurrentPath = document.getElementById("s5CurrentPath");
+    const s5BulbGlow = document.getElementById("s5BulbGlow");
+    const s5LoadSymbol = document.getElementById("s5LoadSymbol");
+    const s5ETag = document.getElementById("s5ETag");
+    const s5RnTag = document.getElementById("s5RnTag");
+    const s5RTag = document.getElementById("s5RTag");
+    const s5ITag = document.getElementById("s5ITag");
+    const s5CalcI = document.getElementById("s5CalcI");
+    const s5CalcU = document.getElementById("s5CalcU");
+    const s5ESlider = document.getElementById("s5ESlider");
+    const s5RnSlider = document.getElementById("s5RnSlider");
+    const s5RSlider = document.getElementById("s5RSlider");
+    const s5EVal = document.getElementById("s5EVal");
+    const s5RnVal = document.getElementById("s5RnVal");
+    const s5RVal = document.getElementById("s5RVal");
+    const s5Readout = document.getElementById("s5Readout");
+
+    function updateSlide5() {
+      const E = Number(s5ESlider.value);
+      const rn = Number(s5RnSlider.value);
+      const r = Number(s5RSlider.value);
+      s5EVal.textContent = `${E} V`;
+      s5RnVal.textContent = `${rn} Ω`;
+      s5RVal.textContent = `${r} Ω`;
+      s5ETag.textContent = `E=${E}V`;
+      s5RnTag.textContent = `r_n=${rn}Ω`;
+      s5RTag.textContent = `r=${r}Ω`;
+
+      const current = s5Closed ? E / (rn + r) : 0;
+      const uLoad = current * r;
+      const powerLoad = current * uLoad;
+
+      s5SwitchBtn.textContent = s5Closed ? "Khóa K: ĐANG ĐÓNG (Cho dòng chạy)" : "Khóa K: ĐANG NGẮT (Mạch hở)";
+      s5SwitchBlade.setAttribute("x2", s5Closed ? "275" : "265");
+      s5SwitchBlade.setAttribute("y2", s5Closed ? "55" : "26");
+      s5SwitchLabel.textContent = s5Closed ? "K (Đóng)" : "K (Ngắt)";
+      s5CurrentPath.classList.toggle("paused", !s5Closed);
+      s5CurrentPath.style.animationDuration = s5Closed ? `${Math.max(0.25, 1.4 - current * 0.2).toFixed(2)}s` : "";
+
+      const glowOpacity = s5Closed ? Math.min(0.95, 0.15 + powerLoad / 45) : 0;
+      s5BulbGlow.setAttribute("opacity", glowOpacity.toFixed(2));
+
+      s5ITag.textContent = `i = ${current.toFixed(2)} A`;
+      s5CalcI.textContent = `i = ${current.toFixed(2)} A`;
+      s5CalcU.textContent = `U_tải = ${uLoad.toFixed(2)} V`;
+
+      s5LoadSymbol.innerHTML = s5ShowRealWiring
+        ? `<line x1="429" y1="122" x2="461" y2="154" stroke="#0f172a" stroke-width="2.5"/>
+           <line x1="461" y1="122" x2="429" y2="154" stroke="#0f172a" stroke-width="2.5"/>`
+        : `<path d="M 445 116 L 454 122 L 436 130 L 454 138 L 436 146 L 454 154 L 445 160" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>`;
+
+      s5ParasiticBtn.textContent = s5ShowRealWiring ? "Chế độ: Sơ đồ nối dây (H.1.7)" : "Chế độ: Sơ đồ mạch (H.1.8)";
+
+      s5Readout.innerHTML = s5Closed
+        ? `<span>Khóa K <strong>ĐÓNG</strong>: i = ${E} / (${rn} + ${r}) = <strong>${current.toFixed(2)} A</strong>; sụt áp trong ắc-qui là ${(current * rn).toFixed(2)} V, áp trên đèn U = <strong>${uLoad.toFixed(2)} V</strong>.</span>`
+        : `<span>Khóa K <strong>NGẮT</strong> (hở mạch): dòng <strong>i = 0 A</strong>, đèn tắt, toàn bộ áp hai đầu K bằng E = ${E} V.</span>`;
+    }
+
+    s5SwitchBtn.addEventListener("click", () => { s5Closed = !s5Closed; updateSlide5(); });
+    s5ParasiticBtn.addEventListener("click", () => { s5ShowRealWiring = !s5ShowRealWiring; updateSlide5(); });
+    [s5ESlider, s5RnSlider, s5RSlider].forEach((s) => s.addEventListener("input", updateSlide5));
+    updateSlide5();
+
+    // ================== CONTINUOUS PARTICLE ANIMATION LOOP ==================
+    let lastTs = 0;
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+
+      // Slide 2 +1C animation (loops from y=92 to y=206)
+      const phase2 = ((ts / 1800) % 1);
+      const y2 = 92 + phase2 * 114;
+      s2ChargeDot.setAttribute("cy", y2.toFixed(1));
+      s2ChargeTxt.setAttribute("y", (y2 + 4).toFixed(1));
+
+      // Slide 3 charge particles moving left -> right
+      if (!s3Paused) {
+        particles.forEach((p, idx) => {
+          p.x += dt * 48;
+          if (p.x > 210 && p.x < 350) {
+            if (idx < 3) p.x = 75;
+            else p.x = 350;
+          }
+          if (p.x > 480) p.x = idx < 3 ? 75 : 350;
+          particleEls[idx].c.setAttribute("cx", p.x.toFixed(1));
+          particleEls[idx].t.setAttribute("x", p.x.toFixed(1));
+        });
+      }
+
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // ================== SLIDE 6: INTERACTIVE MINI QUIZ ==================
+    document.querySelectorAll(".quiz-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const parent = btn.closest(".quiz-opts");
+        parent.querySelectorAll(".quiz-opt").forEach((b) => {
+          b.classList.remove("correct", "wrong");
+        });
+        const ok = btn.dataset.correct === "true";
+        btn.classList.add(ok ? "correct" : "wrong");
+      });
+    });
+
+    // Init voices if supported
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+  </script>
+</body>
+</html>
