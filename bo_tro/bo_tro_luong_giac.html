@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bổ trợ Toán–Lý 1: Lượng giác &amp; Sóng sin | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid #bfdbfe;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .back-link:hover { background: #dbeafe; }
+
+    .back-link.home {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .back-link.home:hover { background: #e2e8f0; }
+
+    .lesson-title-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .chapter-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--teal);
+      color: #ffffff;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .lesson-title-bar h1 { font-size: 0.98rem; font-weight: 700; }
+
+    .hub-tabs {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .hub-tab {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 0.36rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s;
+    }
+
+    .hub-tab:hover { border-color: var(--border); color: var(--text); }
+    .hub-tab.active {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    .stage {
+      max-width: var(--max-w);
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-banner h2 {
+      font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-banner p {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      max-width: 78ch;
+    }
+
+    .quick-anchors {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .anchor-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .anchor-pill:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Interactive Canvas Lab */
+    .lab-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .lab-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lab-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      border: 1px solid #1e293b;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .player-controls {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+
+    .btn-action:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-soft); }
+    .btn-action.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-action.primary:hover { background: var(--primary-dark); }
+    .btn-action.active-pill { background: var(--text); border-color: var(--text); color: #ffffff; }
+
+    .slider-grid {
+      margin-top: 0.85rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface-soft);
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .readout-bar {
+      margin-top: 0.85rem;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      justify-content: space-between;
+    }
+
+    /* Knowledge Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tag-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .concept-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .concept-item {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 0.72rem 0.92rem;
+      font-size: 0.89rem;
+    }
+
+    .concept-item.teal { border-left-color: var(--teal); }
+    .concept-item.amber { border-left-color: var(--amber); }
+    .concept-item.violet { border-left-color: var(--violet); }
+
+    .formula-box {
+      margin-top: 0.75rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      justify-content: space-between;
+    }
+
+    .formula-chip {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .summary-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: var(--surface-soft);
+      text-align: left;
+      padding: 0.68rem 0.85rem;
+      border-bottom: 2px solid var(--border);
+      font-weight: 700;
+    }
+
+    td {
+      padding: 0.66rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .quiz-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .quiz-card p { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.55rem; }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.48rem 0.7rem;
+      margin-bottom: 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .cross-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.6rem;
+    }
+
+    .cross-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+    }
+
+    .cross-btn:hover { background: #dbeafe; }
+
+    @media (max-width: 720px) {
+      .lesson-title-bar h1 { font-size: 0.88rem; }
+      .hero-banner { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);" title="Quay lại bài giảng trước đó">
+          <span>&larr;</span> Quay lại bài học
+        </a>
+        <a href="../index.html#bo-tro" class="back-link home" title="Về trang chủ Mạch điện 1">
+          Trang chủ
+        </a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Bổ trợ Toán–Lý</span>
+          <h1>Lượng giác &amp; Sóng hình sin</h1>
+        </div>
+      </div>
+
+      <nav class="hub-tabs" aria-label="Kho bài giảng bổ trợ">
+        <a href="bo_tro_luong_giac.html" class="hub-tab active">1. Lượng giác</a>
+        <a href="bo_tro_so_phuc.html" class="hub-tab">2. Số phức &amp; j</a>
+        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab">3. Đại số TT</a>
+        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">4. Vi tích phân</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Kho Bài giảng Bổ trợ Trực quan Động &bull; Nền tảng #1</div>
+      <h2>Từ Vòng tròn Lượng giác đến Sóng điện áp – Dòng điện hình sin</h2>
+      <p>
+        Sóng xoay chiều trong ổ cắm điện (220 V – 50 Hz) hay tín hiệu âm thanh thực chất chỉ là <strong>hình chiếu lên phương đứng (hoặc ngang) của một điểm đang quay đều trên vòng tròn lượng giác</strong>. Hiểu trực giác hình học này sẽ giúp bạn làm chủ toàn bộ khái niệm biên độ, tần số góc &omega;, chu kỳ T và độ lệch pha &Delta;&varphi; trong Mạch điện 1 &amp; 2.
+      </p>
+      <div class="quick-anchors">
+        <a href="#mo-phong-sin" class="anchor-pill">Mô phỏng quay thời gian thực</a>
+        <a href="#phan-vong-tron" class="anchor-pill">Vòng tròn lượng giác</a>
+        <a href="#phan-song-sin" class="anchor-pill">Biên độ, &omega;, f và Chu kỳ T</a>
+        <a href="#phan-goc-pha" class="anchor-pill">Góc pha &amp; Sớm/Trễ pha</a>
+      </div>
+    </section>
+
+    <!-- ANIMATED INTERACTIVE CANVAS -->
+    <section class="lab-panel" id="mo-phong-sin">
+      <div class="lab-header">
+        <div class="lab-title">Phòng thí nghiệm Động: Vòng tròn Lượng giác &rarr; Sóng Sin</div>
+        <span class="lab-badge">HTML5 Canvas &bull; 60 FPS</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="trigCanvas" width="960" height="380" aria-label="Hoạt hình vòng tròn lượng giác chiếu thành sóng sin theo thời gian thực"></canvas>
+      </div>
+
+      <div class="player-controls">
+        <div class="btn-row">
+          <button class="btn-action primary" id="playPauseBtn">Tạm dừng</button>
+          <button class="btn-action" id="resetBtn">Đặt lại t = 0</button>
+          <button class="btn-action active-pill" id="toggleWave2Btn">Đang hiện sóng thứ 2 (i)</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-action" data-preset="inphase">Cùng pha (0&deg;)</button>
+          <button class="btn-action" data-preset="lead90">i sớm pha 90&deg; (Tụ C)</button>
+          <button class="btn-action" data-preset="lag90">i trễ pha 90&deg; (Cuộn L)</button>
+          <button class="btn-action" data-preset="opp180">Ngược pha 180&deg;</button>
+        </div>
+      </div>
+
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="amp1Slider"><span>Biên độ sóng 1 (U<sub>m</sub>)</span><span class="mono" id="amp1Val">1.00</span></label>
+          <input type="range" id="amp1Slider" min="0.4" max="1.2" step="0.05" value="1.0" />
+        </div>
+        <div class="slider-item">
+          <label for="freqSlider"><span>Tần số f (tốc độ quay)</span><span class="mono" id="freqVal">0.50 Hz</span></label>
+          <input type="range" id="freqSlider" min="0.15" max="1.5" step="0.05" value="0.5" />
+        </div>
+        <div class="slider-item">
+          <label for="phi1Slider"><span>Pha ban đầu &varphi;<sub>u</sub></span><span class="mono" id="phi1Val">0&deg;</span></label>
+          <input type="range" id="phi1Slider" min="-180" max="180" step="5" value="0" />
+        </div>
+        <div class="slider-item">
+          <label for="phi2Slider"><span>Pha ban đầu &varphi;<sub>i</sub> (sóng 2)</span><span class="mono" id="phi2Val">-60&deg;</span></label>
+          <input type="range" id="phi2Slider" min="-180" max="180" step="5" value="-60" />
+        </div>
+        <div class="slider-item">
+          <label for="speedSlider"><span>Tốc độ phát (Speed)</span><span class="mono" id="speedVal">1.0x</span></label>
+          <input type="range" id="speedSlider" min="0.25" max="2.0" step="0.25" value="1.0" />
+        </div>
+      </div>
+
+      <div class="readout-bar" id="trigReadout">
+        <span>Đang khởi tạo thông số...</span>
+      </div>
+    </section>
+
+    <!-- PEDAGOGICAL DEEP DIVE -->
+    <div class="two-col">
+      <article class="card" id="phan-vong-tron">
+        <h3><span class="tag-dot"></span> 1. Bản chất hình học của sin(&theta;) và cos(&theta;)</h3>
+        <ul class="concept-list">
+          <li class="concept-item">
+            <strong>Điểm quay &amp; Hình chiếu:</strong> Khi một bán kính dài <span class="mono">U<sub>m</sub></span> quay ngược chiều kim đồng hồ tạo với trục hoành góc <span class="mono">&theta; = &omega;t + &varphi;</span>, tọa độ của đầu mút vector chính là:
+            <br />&bull; Hình chiếu lên trục <strong>tung (đứng)</strong> = <span class="mono">U<sub>m</sub> &middot; sin(&omega;t + &varphi;)</span>
+            <br />&bull; Hình chiếu lên trục <strong>hoành (ngang)</strong> = <span class="mono">U<sub>m</sub> &middot; cos(&omega;t + &varphi;)</span>
+          </li>
+          <li class="concept-item teal" id="phan-song-sin">
+            <strong>Tần số góc &omega;, Tần số f và Chu kỳ T:</strong>
+            <br />&bull; <strong>Chu kỳ <span class="mono">T</span> (giây):</strong> Thời gian kim quay hết đúng 1 vòng (<span class="mono">2&pi; rad = 360&deg;</span>).
+            <br />&bull; <strong>Tần số <span class="mono">f = 1/T</span> (Hz):</strong> Số vòng quay được trong mỗi giây. Điện lưới Việt Nam là <span class="mono">50 Hz</span> (50 vòng/giây!).
+            <br />&bull; <strong>Tần số góc <span class="mono">&omega; = 2&pi;f = 2&pi;/T</span> (rad/s):</strong> Tốc độ góc kim quay nhanh hay chậm.
+          </li>
+        </ul>
+        <div class="formula-box">
+          <span class="formula-chip">&omega; = 2&pi;f = 2&pi;/T</span>
+          <span class="formula-chip">U<sub>rms</sub> = U<sub>m</sub> / &radic;2</span>
+          <span class="formula-chip">sin(&theta;) = cos(&theta; &minus; 90&deg;)</span>
+        </div>
+      </article>
+
+      <article class="card" id="phan-goc-pha">
+        <h3><span class="tag-dot" style="background:var(--amber);"></span> 2. Góc pha &varphi; &amp; Ý nghĩa Sớm pha – Trễ pha</h3>
+        <ul class="concept-list">
+          <li class="concept-item amber">
+            <strong>Pha ban đầu &varphi;:</strong> Là góc xuất phát của kim quay tại đúng thời điểm bấm giờ <span class="mono">t = 0</span>. Nếu &varphi; &gt; 0, kim đã đứng trước mốc ngang nên đỉnh sóng xuất hiện sớm hơn!
+          </li>
+          <li class="concept-item violet">
+            <strong>Độ lệch pha &Delta;&varphi; = &varphi;<sub>u</sub> &minus; &varphi;<sub>i</sub>:</strong>
+            <br />&bull; <strong>&Delta;&varphi; &gt; 0 (u sớm pha hơn i):</strong> Gặp ở mạch có <strong>cuộn cảm L</strong> (vì quán tính từ thông khiến dòng điện tăng chậm hơn điện áp).
+            <br />&bull; <strong>&Delta;&varphi; &lt; 0 (i sớm pha hơn u):</strong> Gặp ở mạch có <strong>tụ điện C</strong> (dòng điện nạp phóng trước rồi điện áp trên bản tụ mới dâng theo).
+            <br />&bull; <strong>&Delta;&varphi; = 0 (cùng pha):</strong> Mạch thuần trở <strong>R</strong> hoặc mạch đang <strong>cộng hưởng</strong>!
+          </li>
+        </ul>
+        <div class="formula-box">
+          <span class="formula-chip">R: &Delta;&varphi; = 0&deg;</span>
+          <span class="formula-chip">L: u sớm i 90&deg;</span>
+          <span class="formula-chip">C: i sớm u 90&deg;</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- TABLE -->
+    <section class="card">
+      <h3><span class="tag-dot" style="background:var(--teal);"></span> 3. Bảng quy đổi các góc pha đặc biệt hay gặp trong Mạch điện</h3>
+      <div class="summary-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Độ lệch pha (&Delta;&varphi;)</th>
+              <th>Radian</th>
+              <th>Hình ảnh trên mô phỏng</th>
+              <th>Ý nghĩa vật lý trong Mạch điện</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">0&deg;</td>
+              <td class="mono">0</td>
+              <td>Hai kim chập làm một, hai đỉnh sóng trùng khớp</td>
+              <td>Cùng pha: Tải thuần trở R hoặc mạch đạt cộng hưởng (<span class="mono">&cos;&varphi; = 1</span>).</td>
+            </tr>
+            <tr>
+              <td class="mono">+90&deg;</td>
+              <td class="mono">+&pi;/2</td>
+              <td>Kim u đi trước kim i một góc vuông</td>
+              <td>Thuần cảm L: Khi dòng i qua 0, tốc độ biến thiên di/dt lớn nhất nên u đạt đỉnh!</td>
+            </tr>
+            <tr>
+              <td class="mono">-90&deg;</td>
+              <td class="mono">-&pi;/2</td>
+              <td>Kim i đi trước kim u một góc vuông</td>
+              <td>Thuần dung C: Dòng nạp cực đại lúc tụ chưa có điện áp (<span class="mono">u<sub>C</sub> = 0</span>).</td>
+            </tr>
+            <tr>
+              <td class="mono">&plusmn;180&deg;</td>
+              <td class="mono">&plusmn;&pi;</td>
+              <td>Hai kim đối xứng qua tâm, một lên đỉnh thì một xuống đáy</td>
+              <td>Ngược pha hoàn toàn: Gặp ở điện áp hai đầu L và C khi <span class="mono">X<sub>L</sub></span> và <span class="mono">X<sub>C</sub></span> triệt tiêu nhau.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QUIZ & CROSS LINKS -->
+    <section class="card">
+      <h3><span class="tag-dot" style="background:var(--violet);"></span> 4. Tự kiểm tra nhanh &amp; Chuyển tiếp sang Công cụ Cao hơn</h3>
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <p>Câu 1: Nếu giảm chu kỳ T đi một nửa (từ 20 ms xuống 10 ms), tốc độ quay của kim lượng giác và tần số f thay đổi ra sao?</p>
+          <button class="quiz-opt" data-correct="false">A. Giảm đi một nửa</button>
+          <button class="quiz-opt" data-correct="true">B. Tăng gấp đôi (f = 100 Hz, &omega; gấp đôi)</button>
+          <button class="quiz-opt" data-correct="false">C. Không thay đổi</button>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 2: Trên mặt đồng hồ lượng giác quay ngược chiều kim đồng hồ, <span class="mono">u(t) = 10sin(&omega;t + 30&deg;)</span> và <span class="mono">i(t) = 5sin(&omega;t &minus; 30&deg;)</span>. Nhận xét nào đúng?</p>
+          <button class="quiz-opt" data-correct="true">A. u sớm pha hơn i một góc 60&deg; (tính chất cảm kháng)</button>
+          <button class="quiz-opt" data-correct="false">B. i sớm pha hơn u một góc 60&deg;</button>
+          <button class="quiz-opt" data-correct="false">C. Hai sóng ngược pha nhau</button>
+        </div>
+      </div>
+      <div class="cross-links">
+        <a href="bo_tro_so_phuc.html" class="cross-btn">Tiếp theo: Biến kim quay thành Số phức &amp; Phasor &rarr;</a>
+        <a href="bo_tro_vi_tich_phan.html" class="cross-btn" style="background:var(--teal-soft);color:var(--teal);border-color:#99f6e4;">Xem thêm: Đạo hàm của sóng sin vì sao lệch pha 90&deg;?</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goBackLesson(e) {
+      if (document.referrer && document.referrer.indexOf("chuong") !== -1) {
+        e.preventDefault();
+        history.back();
+        return false;
+      }
+      return true;
+    }
+
+    // Interactive Canvas Animation: Unit Circle -> Sine Wave
+    const canvas = document.getElementById("trigCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const state = {
+      playing: true,
+      showWave2: true,
+      amp1: 1.0,
+      amp2: 0.72,
+      freq: 0.5,
+      phi1Deg: 0,
+      phi2Deg: -60,
+      speed: 1.0,
+      t: 0
+    };
+
+    const amp1Slider = document.getElementById("amp1Slider");
+    const freqSlider = document.getElementById("freqSlider");
+    const phi1Slider = document.getElementById("phi1Slider");
+    const phi2Slider = document.getElementById("phi2Slider");
+    const speedSlider = document.getElementById("speedSlider");
+
+    const amp1Val = document.getElementById("amp1Val");
+    const freqVal = document.getElementById("freqVal");
+    const phi1Val = document.getElementById("phi1Val");
+    const phi2Val = document.getElementById("phi2Val");
+    const speedVal = document.getElementById("speedVal");
+    const readout = document.getElementById("trigReadout");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const toggleWave2Btn = document.getElementById("toggleWave2Btn");
+
+    function updateLabels() {
+      state.amp1 = parseFloat(amp1Slider.value);
+      state.freq = parseFloat(freqSlider.value);
+      state.phi1Deg = parseFloat(phi1Slider.value);
+      state.phi2Deg = parseFloat(phi2Slider.value);
+      state.speed = parseFloat(speedSlider.value);
+
+      amp1Val.textContent = state.amp1.toFixed(2);
+      freqVal.textContent = state.freq.toFixed(2) + " Hz";
+      phi1Val.textContent = (state.phi1Deg > 0 ? "+" : "") + state.phi1Deg + "°";
+      phi2Val.textContent = (state.phi2Deg > 0 ? "+" : "") + state.phi2Deg + "°";
+      speedVal.textContent = state.speed.toFixed(2).replace(/\.00$/, ".0") + "x";
+    }
+
+    [amp1Slider, freqSlider, phi1Slider, phi2Slider, speedSlider].forEach(el => {
+      el.addEventListener("input", updateLabels);
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      state.playing = !state.playing;
+      playPauseBtn.textContent = state.playing ? "Tạm dừng" : "Phát tiếp";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.t = 0;
+    });
+
+    toggleWave2Btn.addEventListener("click", () => {
+      state.showWave2 = !state.showWave2;
+      toggleWave2Btn.classList.toggle("active-pill", state.showWave2);
+      toggleWave2Btn.textContent = state.showWave2 ? "Đang hiện sóng thứ 2 (i)" : "Hiện sóng thứ 2 (i)";
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.preset;
+        phi1Slider.value = 0;
+        if (p === "inphase") phi2Slider.value = 0;
+        if (p === "lead90") phi2Slider.value = 90;
+        if (p === "lag90") phi2Slider.value = -90;
+        if (p === "opp180") phi2Slider.value = 180;
+        if (!state.showWave2) toggleWave2Btn.click();
+        updateLabels();
+      });
+    });
+
+    function normalizeAngleDeg(deg) {
+      let d = ((deg + 180) % 360 + 360) % 360 - 180;
+      return d;
+    }
+
+    let lastTime = performance.now();
+
+    function drawFrame(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      if (state.playing) {
+        state.t += dt * state.speed;
+      }
+
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle background grid
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.1)";
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < W; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 40; gy < H; gy += 40) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      const cx = 190;
+      const cy = H / 2 + 6;
+      const baseR = 115;
+      const r1 = baseR * state.amp1;
+      const r2 = baseR * state.amp2;
+
+      const omega = 2 * Math.PI * state.freq;
+      const phi1 = (state.phi1Deg * Math.PI) / 180;
+      const phi2 = (state.phi2Deg * Math.PI) / 180;
+
+      const theta1 = omega * state.t + phi1;
+      const theta2 = omega * state.t + phi2;
+
+      // Axes on circle
+      ctx.strokeStyle = "rgba(203, 213, 225, 0.35)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(cx - baseR * 1.28, cy); ctx.lineTo(cx + baseR * 1.28, cy);
+      ctx.moveTo(cx, cy - baseR * 1.28); ctx.lineTo(cx, cy + baseR * 1.28);
+      ctx.stroke();
+
+      // Reference outer circle
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.3)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, r1, 0, Math.PI * 2); ctx.stroke();
+
+      if (state.showWave2) {
+        ctx.strokeStyle = "rgba(45, 212, 191, 0.25)";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.arc(cx, cy, r2, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Labels for Circle
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("VÒNG TRÒN LƯỢNG GIÁC", 95, 28);
+      ctx.fillText("+sin(θ)", cx + 6, cy - baseR * 1.22);
+      ctx.fillText("0°", cx + baseR * 1.15, cy - 6);
+
+      // Wave Plot Area
+      const waveX0 = 370;
+      const waveW = W - waveX0 - 30;
+      const pxPerSec = 175;
+
+      // Divider
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+      ctx.beginPath(); ctx.moveTo(waveX0, 25); ctx.lineTo(waveX0, H - 25); ctx.stroke();
+      // Zero axis
+      ctx.strokeStyle = "rgba(203, 213, 225, 0.45)";
+      ctx.beginPath(); ctx.moveTo(waveX0, cy); ctx.lineTo(W - 24, cy); ctx.stroke();
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("ĐỒ THỊ SÓNG THEO THỜI GIAN t (chiếu sang phải)", waveX0 + 14, 28);
+
+      // Draw Wave 2 first if enabled
+      if (state.showWave2) {
+        ctx.strokeStyle = "#2dd4bf";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let dx = 0; dx <= waveW; dx += 3) {
+          const tau = dx / pxPerSec;
+          const y = cy - r2 * Math.sin(theta2 - omega * tau);
+          if (dx === 0) ctx.moveTo(waveX0 + dx, y);
+          else ctx.lineTo(waveX0 + dx, y);
+        }
+        ctx.stroke();
+      }
+
+      // Draw Wave 1
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      for (let dx = 0; dx <= waveW; dx += 3) {
+        const tau = dx / pxPerSec;
+        const y = cy - r1 * Math.sin(theta1 - omega * tau);
+        if (dx === 0) ctx.moveTo(waveX0 + dx, y);
+        else ctx.lineTo(waveX0 + dx, y);
+      }
+      ctx.stroke();
+
+      // Tip coordinates on circle (note canvas Y grows downward, so -sin!)
+      const p1x = cx + r1 * Math.cos(theta1);
+      const p1y = cy - r1 * Math.sin(theta1);
+
+      // Angle arc for vector 1
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.7)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 28, -theta1, 0, Math.sin(theta1) >= 0 ? false : true);
+      // Use reliable parametric arc for positive counter-clockwise angle:
+      ctx.beginPath();
+      const arcSteps = 24;
+      const modTheta = ((theta1 % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      for (let s = 0; s <= arcSteps; s++) {
+        const a = (modTheta * s) / arcSteps;
+        const ax = cx + 28 * Math.cos(a);
+        const ay = cy - 28 * Math.sin(a);
+        if (s === 0) ctx.moveTo(ax, ay); else ctx.lineTo(ax, ay);
+      }
+      ctx.stroke();
+
+      // Projection dashed line 1 (circle -> wave start)
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.75)";
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(p1x, p1y); ctx.lineTo(waveX0, p1y); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Rotating radius vector 1
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p1x, p1y); ctx.stroke();
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath(); ctx.arc(p1x, p1y, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(waveX0, p1y, 6, 0, Math.PI * 2); ctx.fill();
+
+      // Rotating radius vector 2
+      if (state.showWave2) {
+        const p2x = cx + r2 * Math.cos(theta2);
+        const p2y = cy - r2 * Math.sin(theta2);
+
+        ctx.strokeStyle = "rgba(45, 212, 191, 0.65)";
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(p2x, p2y); ctx.lineTo(waveX0, p2y); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = "#2dd4bf";
+        ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p2x, p2y); ctx.stroke();
+        ctx.fillStyle = "#2dd4bf";
+        ctx.beginPath(); ctx.arc(p2x, p2y, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(waveX0, p2y, 5.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Update live telemetry
+      const uInst = state.amp1 * Math.sin(theta1);
+      const iInst = state.amp2 * Math.sin(theta2);
+      const dPhi = normalizeAngleDeg(state.phi1Deg - state.phi2Deg);
+      let phaseDesc = "Cùng pha";
+      if (Math.abs(Math.abs(dPhi) - 180) < 1) phaseDesc = "Ngược pha 180°";
+      else if (dPhi > 0.5) phaseDesc = `u sớm pha hơn i góc ${dPhi.toFixed(0)}° (tính cảm)`;
+      else if (dPhi < -0.5) phaseDesc = `i sớm pha hơn u góc ${Math.abs(dPhi).toFixed(0)}° (tính dung)`;
+
+      const T = 1 / state.freq;
+      readout.innerHTML =
+        `<span><strong>&omega;</strong> = <span class="mono">${omega.toFixed(2)} rad/s</span> | <strong>Chu kỳ T</strong> = <span class="mono">${T.toFixed(2)} s</span></span>` +
+        `<span><strong>u(t)</strong> = <span class="mono">${uInst.toFixed(2)}</span>${state.showWave2 ? ` | <strong>i(t)</strong> = <span class="mono">${iInst.toFixed(2)}</span>` : ""}</span>` +
+        `<span><strong>Trạng thái pha:</strong> ${phaseDesc}</span>`;
+
+      requestAnimationFrame(drawFrame);
+    }
+
+    updateLabels();
+    requestAnimationFrame(drawFrame);
+
+    // Quiz interactivity
+    document.querySelectorAll(".quiz-card").forEach(card => {
+      const opts = card.querySelectorAll(".quiz-opt");
+      opts.forEach(btn => {
+        btn.addEventListener("click", () => {
+          opts.forEach(b => b.classList.remove("correct", "wrong"));
+          btn.classList.add(btn.dataset.correct === "true" ? "correct" : "wrong");
+          if (btn.dataset.correct !== "true") {
+            const c = card.querySelector('.quiz-opt[data-correct="true"]');
+            if (c) c.classList.add("correct");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

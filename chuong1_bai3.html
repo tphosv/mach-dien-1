@@ -744,7 +744,59 @@
       .player-caption { display: none; }
       .player-inner { justify-content: center; }
     }
-  </style>
+  
+    /* Smart Math-Physics Links */
+    a.math-ref {
+      position: relative;
+      color: var(--primary-dark, #1d4ed8);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--violet, #7c3aed);
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease, border-bottom-color 0.15s ease;
+    }
+    a.math-ref:hover {
+      color: var(--violet, #7c3aed);
+      background-color: rgba(124, 58, 237, 0.1);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary, #2563eb);
+    }
+    .formula-box a.math-ref {
+      color: #7dd3fc;
+      border-bottom-color: #c4b5fd;
+    }
+    .formula-box a.math-ref:hover {
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.math-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+    }
+    a.math-ref:hover::after,
+    a.math-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }  </style>
 </head>
 <body>
   <header class="topbar">
@@ -1304,7 +1356,7 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>a) Biểu thức điện áp và công suất tức thời:</strong></p>
-            <p>&bull; Đạo hàm dòng điện: <span class="mono">di/dt = 4 &times; (2e<sup>&minus;2t</sup>) = 8e<sup>&minus;2t</sup> (A/s)</span>.</p>
+            <p>&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm</a> dòng điện: <span class="mono">di/dt = 4 &times; (2e<sup>&minus;2t</sup>) = 8e<sup>&minus;2t</sup> (A/s)</span>.</p>
             <p>&bull; Điện áp trên cuộn cảm: <span class="mono">u(t) = L&middot;di/dt = 0.5 &times; 8e<sup>&minus;2t</sup> = <strong>4e<sup>&minus;2t</sup> (V)</strong></span>.</p>
             <p>&bull; Công suất tức thời: <span class="mono">p<sub>L</sub>(t) = u(t)&middot;i(t) = 16&middot;e<sup>&minus;2t</sup>(1 &minus; e<sup>&minus;2t</sup>) (W)</span>.</p>
             <p><strong>b) Tại t = 0.5 s và trạng thái xác lập:</strong></p>
@@ -1353,7 +1405,7 @@
             <p><strong>a) Hệ số ghép k:</strong></p>
             <p><span class="mono">k = M / &radic;(L₁&middot;L₂) = 3 / &radic;(2 &times; 8) = 3 / 4 = <strong>0.75 &le; 1</strong></span> &rArr; Hoàn toàn hợp lệ về mặt vật lý.</p>
             <p><strong>b) Xác định dấu &plusmn;M và tính năng lượng từ trường W(t):</strong></p>
-            <p>&bull; Vì <span class="mono">i₁</span> đi <strong>vào</strong> cực chấm nhưng <span class="mono">i₂</span> đi <strong>ra khỏi</strong> cực chấm &rArr; từ thông hỗ cảm ngược chiều từ thông tự cảm &rArr; thành phần tương hỗ mang dấu <strong>&minus;M</strong>.</p>
+            <p>&bull; Vì <span class="mono">i₁</span> đi <strong>vào</strong> cực chấm nhưng <span class="mono">i₂</span> đi <strong>ra khỏi</strong> cực chấm &rArr; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> hỗ cảm ngược chiều <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> tự cảm &rArr; thành phần tương hỗ mang dấu <strong>&minus;M</strong>.</p>
             <p>&bull; Áp dụng công thức năng lượng hỗ cảm:
             <br /><span class="mono">W = &frac12;L₁i₁&sup2; + &frac12;L₂i₂&sup2; &minus; M&middot;i₁i₂</span>
             <br /><span class="mono">W = 0.5&times;2&times;3&sup2; + 0.5&times;8&times;2&sup2; &minus; 3&times;3&times;2 = 9 + 16 &minus; 18 = <strong>7 J</strong> (&ge; 0)</span>.</p>

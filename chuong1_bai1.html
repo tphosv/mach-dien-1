@@ -601,7 +601,59 @@
       .player-caption { display: none; }
       .player-inner { justify-content: center; }
     }
-  </style>
+  
+    /* Smart Math-Physics Links */
+    a.math-ref {
+      position: relative;
+      color: var(--primary-dark, #1d4ed8);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--violet, #7c3aed);
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease, border-bottom-color 0.15s ease;
+    }
+    a.math-ref:hover {
+      color: var(--violet, #7c3aed);
+      background-color: rgba(124, 58, 237, 0.1);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary, #2563eb);
+    }
+    .formula-box a.math-ref {
+      color: #7dd3fc;
+      border-bottom-color: #c4b5fd;
+    }
+    .formula-box a.math-ref:hover {
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.math-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+    }
+    a.math-ref:hover::after,
+    a.math-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }  </style>
 </head>
 <body>
   <header class="topbar">
@@ -641,7 +693,7 @@
           <div class="card-title">Bản chất vật lý &amp; Điều kiện đơn giản hóa</div>
           <ul class="concept-list">
             <li class="concept-item violet">
-              <strong>Mô hình trường (Lý thuyết trường điện từ):</strong> Khảo sát vectơ <strong>E(r,t)</strong>, <strong>H(r,t)</strong>, mật độ dòng <strong>J(r,t)</strong> theo hệ phương trình Maxwell. Rất chính xác cho bức xạ, truyền sóng, hiệu ứng bề mặt nhưng toán học phức tạp.
+              <strong>Mô hình trường (Lý thuyết trường điện từ):</strong> Khảo sát <a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vectơ</a> <strong>E(r,t)</strong>, <strong>H(r,t)</strong>, mật độ dòng <strong>J(r,t)</strong> theo hệ phương trình Maxwell. Rất chính xác cho bức xạ, truyền sóng, hiệu ứng bề mặt nhưng toán học phức tạp.
             </li>
             <li class="concept-item">
               <strong>Mô hình mạch (Lý thuyết mạch điện):</strong> Khi <strong>kích thước hình học ℓ rất nhỏ so với bước sóng điện từ λ (ℓ ≪ λ)</strong>, thời gian truyền sóng trong linh kiện không đáng kể.
@@ -918,7 +970,7 @@
             </li>
           </ul>
           <div class="note-banner">
-            <strong>Lưu ý ký hiệu môn học:</strong> Ở Chương 1, chữ <em>j(t)</em> ký hiệu cường độ nguồn dòng (Ampe). Sang Chương 2 (số phức), chữ <em>j</em> dùng làm đơn vị ảo (<em>j</em> = &radic;&minus;1) cho <strong>U&#775;, I&#775;, Z</strong>.
+            <strong>Lưu ý ký hiệu môn học:</strong> Ở Chương 1, chữ <em>j(t)</em> ký hiệu cường độ nguồn dòng (Ampe). Sang Chương 2 (<a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a>), chữ <em>j</em> dùng làm đơn vị ảo (<em>j</em> = &radic;&minus;1) cho <strong>U&#775;, I&#775;, Z</strong>.
           </div>
         </div>
 
@@ -999,7 +1051,7 @@
           </div>
 
           <div class="readout-bar" id="s4Readout">
-            <span>Với R = 10 &Omega;, điện áp u(t) và dòng i(t) luôn <strong>cùng pha</strong> và tỉ lệ tuyến tính u = R&middot;i.</span>
+            <span>Với R = 10 &Omega;, điện áp u(t) và dòng i(t) luôn <strong>cùng pha</strong> và tỉ lệ <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> u = R&middot;i.</span>
           </div>
         </div>
       </div>
@@ -1191,7 +1243,7 @@
               <td>Nguồn áp giữ áp cố định; nguồn dòng giữ dòng cố định.</td>
             </tr>
             <tr>
-              <td><strong>Chuẩn bị Chương 2 (Số phức)</strong></td>
+              <td><strong>Chuẩn bị Chương 2 (<a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a>)</strong></td>
               <td class="mono">U&#775;, I&#775;, Z, j = &radic;&minus;1</td>
               <td class="mono">U&#775; = Z &middot; I&#775;</td>
               <td>Phân biệt ký hiệu <em>j(t)</em> (nguồn dòng Ch.1) với đơn vị ảo <em>j</em> (Ch.2).</td>

@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bổ trợ Toán–Lý 3: Đại số tuyến tính &amp; Ma trận | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid #bfdbfe;
+    }
+
+    .back-link:hover { background: #dbeafe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .back-link.home:hover { background: #e2e8f0; }
+
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.6rem; }
+
+    .chapter-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .lesson-title-bar h1 { font-size: 0.98rem; font-weight: 700; }
+
+    .hub-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+    .hub-tab {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 0.36rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .hub-tab:hover { border-color: var(--border); color: var(--text); }
+    .hub-tab.active { background: var(--text); color: #ffffff; }
+
+    .stage {
+      max-width: var(--max-w);
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 60%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-banner h2 {
+      font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-banner p { font-size: 0.94rem; color: #dbeafe; max-width: 78ch; }
+
+    .quick-anchors { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .anchor-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #eff6ff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .anchor-pill:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .lab-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .lab-title { font-size: 1.05rem; font-weight: 800; }
+
+    .lab-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      border: 1px solid #1e293b;
+      overflow: hidden;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .player-controls {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-action:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-soft); }
+    .btn-action.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-action.active-pill { background: var(--text); border-color: var(--text); color: #ffffff; }
+
+    .slider-grid {
+      margin-top: 0.85rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface-soft);
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .slider-item input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .readout-bar {
+      margin-top: 0.85rem;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      justify-content: space-between;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tag-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+
+    .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .concept-item {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 0.72rem 0.92rem;
+      font-size: 0.89rem;
+    }
+
+    .concept-item.teal { border-left-color: var(--teal); }
+    .concept-item.amber { border-left-color: var(--amber); }
+    .concept-item.violet { border-left-color: var(--violet); }
+
+    .formula-box {
+      margin-top: 0.75rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      justify-content: space-between;
+    }
+
+    .formula-chip { font-family: "JetBrains Mono", Consolas, monospace; color: #38bdf8; font-weight: 700; }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .quiz-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .quiz-card p { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.55rem; }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.48rem 0.7rem;
+      margin-bottom: 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .cross-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.6rem; }
+
+    .cross-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);" title="Quay lại bài giảng trước đó">
+          <span>&larr;</span> Quay lại bài học
+        </a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Bổ trợ Toán–Lý</span>
+          <h1>Đại số tuyến tính &amp; Ma trận mạch</h1>
+        </div>
+      </div>
+
+      <nav class="hub-tabs" aria-label="Kho bài giảng bổ trợ">
+        <a href="bo_tro_luong_giac.html" class="hub-tab">1. Lượng giác</a>
+        <a href="bo_tro_so_phuc.html" class="hub-tab">2. Số phức &amp; j</a>
+        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab active">3. Đại số TT</a>
+        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">4. Vi tích phân</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Kho Bài giảng Bổ trợ Trực quan Động &bull; Nền tảng #3</div>
+      <h2>Từ Sơ đồ Mạch điện nhiều vòng đến Ma trận [Z]&middot;[I] = [U] và Định thức Cramer</h2>
+      <p>
+        Mạch điện chứa toàn phần tử tuyến tính luôn tuân theo hai quy tắc vàng: <strong>Tỷ lệ (tăng nguồn k lần &rarr; dòng tăng k lần)</strong> và <strong>Xếp chồng</strong>. Chính điều đó giúp ta nén toàn bộ mạng lưới hàng chục nhánh dây thành một phương trình ma trận gọn gàng <span class="mono">[Z]&middot;[I] = [E]</span> để máy tính giải trong tích tắc.
+      </p>
+      <div class="quick-anchors">
+        <a href="#mo-phong-matran" class="anchor-pill">Mô phỏng Mạch &harr; Ma trận sống</a>
+        <a href="#phan-tuyen-tinh" class="anchor-pill">Tính chất Tuyến tính</a>
+        <a href="#phan-ma-tran" class="anchor-pill">Ma trận tổng trở [Z] &amp; Hạng</a>
+        <a href="#phan-dinh-thuc" class="anchor-pill">Định thức &amp; Quy tắc Cramer</a>
+      </div>
+    </section>
+
+    <!-- ANIMATED CIRCUIT + MATRIX + CRAMER VISUALIZER -->
+    <section class="lab-panel" id="mo-phong-matran">
+      <div class="lab-header">
+        <div class="lab-title">Mô phỏng Dòng chảy Mạch 2 Mắt lưới &harr; Ma trận [R]&middot;[I<sub>v</sub>] = [E]</div>
+        <span class="lab-badge">HTML5 Canvas &bull; Hoạt hình hạt điện tích</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="matrixCanvas" width="960" height="390" aria-label="Hoạt hình mạch điện 2 vòng nối thẳng với ma trận tổng trở và định thức Cramer"></canvas>
+      </div>
+
+      <div class="player-controls">
+        <div class="btn-row">
+          <button class="btn-action primary" id="mPlayBtn">Tạm dừng dòng hạt</button>
+          <button class="btn-action" id="doubleSourceBtn">Nhân đôi E₁ &amp; E₂ (Kiểm tra tính Tuyến tính)</button>
+          <button class="btn-action" id="mResetBtn">Đặt lại mặc định</button>
+        </div>
+        <div class="btn-row">
+          <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">Đổi R để xem ma trận &amp; tốc độ hạt dòng thay đổi tức thì!</span>
+        </div>
+      </div>
+
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="mE1Slider"><span>Nguồn E₁</span><span class="mono" id="mE1Val">12 V</span></label>
+          <input type="range" id="mE1Slider" min="0" max="24" step="2" value="12" />
+        </div>
+        <div class="slider-item">
+          <label for="mE2Slider"><span>Nguồn E₂</span><span class="mono" id="mE2Val">6 V</span></label>
+          <input type="range" id="mE2Slider" min="0" max="24" step="2" value="6" />
+        </div>
+        <div class="slider-item">
+          <label for="mR1Slider"><span>Điện trở R₁</span><span class="mono" id="mR1Val">4 &Omega;</span></label>
+          <input type="range" id="mR1Slider" min="1" max="10" step="1" value="4" />
+        </div>
+        <div class="slider-item">
+          <label for="mR2Slider"><span>Nhánh chung R₂</span><span class="mono" id="mR2Val">2 &Omega;</span></label>
+          <input type="range" id="mR2Slider" min="1" max="10" step="1" value="2" />
+        </div>
+        <div class="slider-item">
+          <label for="mR3Slider"><span>Điện trở R₃</span><span class="mono" id="mR3Val">4 &Omega;</span></label>
+          <input type="range" id="mR3Slider" min="1" max="10" step="1" value="4" />
+        </div>
+      </div>
+
+      <div class="readout-bar" id="mReadout">
+        <span>Đang tính toán ma trận...</span>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <article class="card" id="phan-tuyen-tinh">
+        <h3><span class="tag-dot"></span> 1. Bản chất "Tuyến tính" &amp; Hệ phương trình tuyến tính</h3>
+        <ul class="concept-list">
+          <li class="concept-item">
+            <strong>Hàm bậc nhất thuần:</strong> Điện trở <span class="mono">u = R&middot;i</span>, cuộn cảm <span class="mono">u = L&middot;di/dt</span>, tụ điện <span class="mono">i = C&middot;du/dt</span> đều chỉ chứa <strong>bậc 1</strong> của dòng và áp (không có <span class="mono">i&sup2;</span> hay <span class="mono">sin(u)</span>).
+          </li>
+          <li class="concept-item teal">
+            <strong>Hai tính chất vàng của mạch tuyến tính:</strong>
+            <br />&bull; <strong>Tỷ lệ (Đồng nhất):</strong> Tăng tất cả nguồn lên <span class="mono">k</span> lần &rArr; Mọi dòng, áp tăng đúng <span class="mono">k</span> lần (hãy thử bấm nút <em>"Nhân đôi E₁ &amp; E₂"</em> ở trên!).
+            <br />&bull; <strong>Xếp chồng (Cộng tính):</strong> Tác động riêng từng nguồn rồi cộng đại số các nghiệm lại bằng kết quả khi đóng đồng thời mọi nguồn.
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" id="phan-ma-tran">
+        <h3><span class="tag-dot" style="background:var(--teal);"></span> 2. Ma trận tổng trở [Z], Hạng ma trận &amp; Định thức</h3>
+        <ul class="concept-list">
+          <li class="concept-item teal">
+            <strong>Ý nghĩa từng ô trong Ma trận mắt lưới:</strong>
+            <br />&bull; <strong>Đường chéo chính (Z<sub>11</sub>, Z<sub>22</sub>):</strong> Tổng tất cả điện trở nằm dọc theo chu vi vòng 1, vòng 2 (<em>luôn dương</em>).
+            <br />&bull; <strong>Ô ngoài đường chéo (Z<sub>12</sub> = Z<sub>21</sub> = &minus;R<sub>chung</sub>):</strong> Phần tử chung giữa 2 mắt lưới — ma trận có tính <strong>đối xứng</strong> nếu mạch chỉ chứa R, L, C thụ động!
+          </li>
+          <li class="concept-item amber" id="phan-dinh-thuc">
+            <strong>Định thức &Delta; = det([Z]) và Quy tắc Cramer:</strong>
+            <br />Nghiệm dòng vòng là <span class="mono">I<sub>1</sub> = &Delta;<sub>1</sub> / &Delta;</span> và <span class="mono">I<sub>2</sub> = &Delta;<sub>2</sub> / &Delta;</span>. Khi mạch có nguồn phụ thuộc gây triệt tiêu <span class="mono">&Delta; = 0</span>, ma trận bị <em>suy biến</em> (mất khả nghịch) &mdash; mạch xảy ra cộng hưởng lý tưởng hoặc vô nghiệm!
+          </li>
+        </ul>
+        <div class="formula-box">
+          <span class="formula-chip">rank(A<sub>KCL</sub>) = d &minus; 1</span>
+          <span class="formula-chip">[Z]&middot;[I] = [E]</span>
+          <span class="formula-chip">I<sub>k</sub> = &Delta;<sub>k</sub> / &Delta;</span>
+        </div>
+      </article>
+    </div>
+
+    <section class="card">
+      <h3><span class="tag-dot" style="background:var(--violet);"></span> 3. Tự kiểm tra nhanh về Ma trận &amp; Tuyến tính</h3>
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <p>Câu 1: Một mạch điện tuyến tính gồm nguồn E = 10 V tạo ra dòng qua tải là I = 2 A. Nếu nâng nguồn lên E' = 30 V và giữ nguyên mọi điện trở, dòng I' bằng bao nhiêu?</p>
+          <button class="quiz-opt" data-correct="false">A. 2 A (không đổi)</button>
+          <button class="quiz-opt" data-correct="true">B. 6 A (vì tính chất tỷ lệ: E tăng 3 lần &rArr; I tăng 3 lần)</button>
+          <button class="quiz-opt" data-correct="false">C. 18 A (tăng 9 lần)</button>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 2: Trong mạch có d = 4 nút và n = 6 nhánh, vì sao ma trận liên kết nút đầy đủ 4&times;6 chỉ có hạng rank = 3?</p>
+          <button class="quiz-opt" data-correct="true">A. Vì tổng cả 4 phương trình KCL triệt tiêu về 0 = 0 (nút thứ 4 phụ thuộc 3 nút kia)</button>
+          <button class="quiz-opt" data-correct="false">B. Vì có 2 nhánh bị hở mạch</button>
+          <button class="quiz-opt" data-correct="false">C. Vì dòng điện không bảo toàn</button>
+        </div>
+      </div>
+      <div class="cross-links">
+        <a href="bo_tro_so_phuc.html" class="cross-btn">&larr; Xem lại: Số phức &amp; Phasor (khi [Z] có cả +j&omega;L)</a>
+        <a href="bo_tro_vi_tich_phan.html" class="cross-btn" style="background:var(--teal-soft);color:var(--teal);border-color:#99f6e4;">Tiếp theo: Đạo hàm, Tích phân &amp; Vi phân trong Mạch &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goBackLesson(e) {
+      if (document.referrer && document.referrer.indexOf("chuong") !== -1) {
+        e.preventDefault();
+        history.back();
+        return false;
+      }
+      return true;
+    }
+
+    const canvas = document.getElementById("matrixCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const st = {
+      playing: true,
+      phase: 0,
+      E1: 12,
+      E2: 6,
+      R1: 4,
+      R2: 2,
+      R3: 4
+    };
+
+    const mE1 = document.getElementById("mE1Slider");
+    const mE2 = document.getElementById("mE2Slider");
+    const mR1 = document.getElementById("mR1Slider");
+    const mR2 = document.getElementById("mR2Slider");
+    const mR3 = document.getElementById("mR3Slider");
+    const mPlayBtn = document.getElementById("mPlayBtn");
+    const mReadout = document.getElementById("mReadout");
+
+    function updateVals() {
+      st.E1 = parseFloat(mE1.value);
+      st.E2 = parseFloat(mE2.value);
+      st.R1 = parseFloat(mR1.value);
+      st.R2 = parseFloat(mR2.value);
+      st.R3 = parseFloat(mR3.value);
+
+      document.getElementById("mE1Val").textContent = st.E1 + " V";
+      document.getElementById("mE2Val").textContent = st.E2 + " V";
+      document.getElementById("mR1Val").textContent = st.R1 + " Ω";
+      document.getElementById("mR2Val").textContent = st.R2 + " Ω";
+      document.getElementById("mR3Val").textContent = st.R3 + " Ω";
+    }
+
+    [mE1, mE2, mR1, mR2, mR3].forEach(s => s.addEventListener("input", updateVals));
+
+    mPlayBtn.addEventListener("click", () => {
+      st.playing = !st.playing;
+      mPlayBtn.textContent = st.playing ? "Tạm dừng dòng hạt" : "Phát dòng hạt";
+    });
+
+    document.getElementById("doubleSourceBtn").addEventListener("click", () => {
+      mE1.value = Math.min(24, parseFloat(mE1.value) * 2 || 4);
+      mE2.value = Math.min(24, parseFloat(mE2.value) * 2 || 2);
+      updateVals();
+    });
+
+    document.getElementById("mResetBtn").addEventListener("click", () => {
+      mE1.value = 12; mE2.value = 6; mR1.value = 4; mR2.value = 2; mR3.value = 4;
+      updateVals();
+    });
+
+    function drawResistor(x, y, horizontal, label) {
+      ctx.save();
+      ctx.fillStyle = "#1e293b";
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      if (horizontal) {
+        ctx.fillRect(x - 24, y - 10, 48, 20);
+        ctx.strokeRect(x - 24, y - 10, 48, 20);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "700 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(label, x, y + 4);
+      } else {
+        ctx.fillRect(x - 14, y - 24, 28, 48);
+        ctx.strokeRect(x - 14, y - 24, 28, 48);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "700 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(label, x, y + 4);
+      }
+      ctx.restore();
+    }
+
+    function drawParticles(points, current, color) {
+      if (Math.abs(current) < 0.03) return;
+      const dir = current >= 0 ? 1 : -1;
+      const spd = Math.min(3.5, Math.abs(current) * 0.45);
+      // Compute total length
+      let total = 0;
+      const segs = [];
+      for (let i = 0; i < points.length - 1; i++) {
+        const dx = points[i + 1][0] - points[i][0];
+        const dy = points[i + 1][1] - points[i][1];
+        const len = Math.hypot(dx, dy);
+        segs.push({ x1: points[i][0], y1: points[i][1], dx, dy, len, start: total });
+        total += len;
+      }
+      const numDots = 7;
+      ctx.fillStyle = color;
+      for (let d = 0; d < numDots; d++) {
+        let s = (((d / numDots) + (dir * st.phase * spd * 0.08)) % 1 + 1) % 1;
+        let dist = s * total;
+        for (const sg of segs) {
+          if (dist >= sg.start && dist <= sg.start + sg.len) {
+            const t = (dist - sg.start) / sg.len;
+            const px = sg.x1 + sg.dx * t;
+            const py = sg.y1 + sg.dy * t;
+            ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+            break;
+          }
+        }
+      }
+    }
+
+    let last = performance.now();
+
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (st.playing) st.phase += dt * 2.2;
+
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, W, H);
+
+      // Solve 2-mesh linear matrix:
+      // [ R1+R2   -R2  ] [ Ia ] = [  E1 ]
+      // [  -R2   R2+R3 ] [ Ib ] = [ -E2 ] (E2 pushes up on right branch so Ib clockwise opposes E2)
+      // Wait: keep intuitive: E1 + on top left, E2 + on top right -> mesh Ia clockwise, mesh Ib counter-clockwise OR E2 pushes clockwise? Let's make E1 push right into node, E2 push left into node:
+      // Let I1 = Ia (clockwise in left mesh), I2 = Ib (counter-clockwise in right mesh) -> I_mid down = I1 + I2!
+      // Actually standard clockwise Ia, Ib with E2 pointing UP (+ on top):
+      // Loop 1 (CW): (R1+R2)*Ia - R2*Ib = E1
+      // Loop 2 (CW): -R2*Ia + (R2+R3)*Ib = -E2
+      const z11 = st.R1 + st.R2;
+      const z12 = -st.R2;
+      const z22 = st.R2 + st.R3;
+      const det = z11 * z22 - z12 * z12;
+      const det1 = st.E1 * z22 - (-st.E2) * z12;
+      const det2 = z11 * (-st.E2) - z12 * st.E1;
+      const Ia = det1 / det;
+      const Ib = det2 / det;
+      const Imid = Ia - Ib; // downward through R2
+
+      // LEFT: 2-mesh circuit diagram
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("SƠ ĐỒ MẠCH 2 MẮT LƯỚI", 145, 28);
+
+      const xL = 70, xM = 240, xR = 410, yT = 85, yB = 305;
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(xL, yT, xR - xL, yB - yT);
+      ctx.beginPath(); ctx.moveTo(xM, yT); ctx.lineTo(xM, yB); ctx.stroke();
+
+      // Particle streams on 3 branches
+      drawParticles([[xL, yB], [xL, yT], [xM, yT]], Ia, "#38bdf8");
+      drawParticles([[xM, yT], [xM, yB]], Imid, "#fbbf24");
+      drawParticles([[xM, yT], [xR, yT], [xR, yB], [xM, yB]], Ib, "#2dd4bf");
+
+      // Source E1 on left vertical leg
+      ctx.fillStyle = "#451a03";
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(xL, (yT + yB) / 2, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "700 11px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("+" + st.E1 + "V", xL, (yT + yB) / 2 + 4);
+
+      // Source E2 on right vertical leg
+      ctx.fillStyle = "#451a03";
+      ctx.beginPath(); ctx.arc(xR, (yT + yB) / 2, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText("+" + st.E2 + "V", xR, (yT + yB) / 2 + 4);
+
+      // Resistors
+      drawResistor((xL + xM) / 2, yT, true, "R₁=" + st.R1 + "Ω");
+      drawResistor(xM, (yT + yB) / 2, false, "R₂=" + st.R2);
+      drawResistor((xM + xR) / 2, yT, true, "R₃=" + st.R3 + "Ω");
+
+      // Mesh loop arrows in centers
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc((xL + xM) / 2, (yT + yB) / 2, 32, 0.4, Math.PI * 1.85); ctx.stroke();
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText("Iₐ=" + Ia.toFixed(2) + "A", (xL + xM) / 2, (yT + yB) / 2 + 4);
+
+      ctx.strokeStyle = "rgba(45, 212, 191, 0.55)";
+      ctx.beginPath(); ctx.arc((xM + xR) / 2, (yT + yB) / 2, 32, 0.4, Math.PI * 1.85); ctx.stroke();
+      ctx.fillStyle = "#2dd4bf";
+      ctx.fillText("I_b=" + Ib.toFixed(2) + "A", (xM + xR) / 2, (yT + yB) / 2 + 4);
+
+      // Divider
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(475, 22); ctx.lineTo(475, H - 22); ctx.stroke();
+
+      // RIGHT: Live Matrix [Z] * [I] = [E] + Cramer calculation
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("HỆ PHƯƠNG TRÌNH MA TRẬN TỔNG TRỞ [Z]·[I] = [E]", 515, 28);
+
+      // Draw Matrix [Z]
+      const mx = 515, my = 80;
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.4;
+      // Left bracket
+      ctx.beginPath();
+      ctx.moveTo(mx + 10, my); ctx.lineTo(mx, my); ctx.lineTo(mx, my + 86); ctx.lineTo(mx + 10, my + 86);
+      // Right bracket
+      ctx.moveTo(mx + 140, my); ctx.lineTo(mx + 150, my); ctx.lineTo(mx + 150, my + 86); ctx.lineTo(mx + 140, my + 86);
+      ctx.stroke();
+
+      ctx.font = "700 16px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText(z11.toFixed(0), mx + 40, my + 30);
+      ctx.fillText(z22.toFixed(0), mx + 110, my + 68);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText(z12.toFixed(0), mx + 110, my + 30);
+      ctx.fillText(z12.toFixed(0), mx + 40, my + 68);
+
+      // Multiply dot
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillText("×", mx + 170, my + 48);
+
+      // Vector [I]
+      const ix = mx + 190;
+      ctx.strokeStyle = "#2dd4bf";
+      ctx.beginPath();
+      ctx.moveTo(ix + 8, my); ctx.lineTo(ix, my); ctx.lineTo(ix, my + 86); ctx.lineTo(ix + 8, my + 86);
+      ctx.moveTo(ix + 74, my); ctx.lineTo(ix + 82, my); ctx.lineTo(ix + 82, my + 86); ctx.lineTo(ix + 74, my + 86);
+      ctx.stroke();
+      ctx.fillStyle = "#2dd4bf";
+      ctx.font = "700 14px 'JetBrains Mono', monospace";
+      ctx.fillText("Iₐ", ix + 41, my + 30);
+      ctx.fillText("I_b", ix + 41, my + 68);
+
+      // Equals
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "700 16px 'JetBrains Mono', monospace";
+      ctx.fillText("=", mx + 292, my + 48);
+
+      // Vector [E]
+      const ex = mx + 312;
+      ctx.strokeStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.moveTo(ex + 8, my); ctx.lineTo(ex, my); ctx.lineTo(ex, my + 86); ctx.lineTo(ex + 8, my + 86);
+      ctx.moveTo(ex + 74, my); ctx.lineTo(ex + 82, my); ctx.lineTo(ex + 82, my + 86); ctx.lineTo(ex + 74, my + 86);
+      ctx.stroke();
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText("+" + st.E1, ex + 41, my + 30);
+      ctx.fillText("-" + st.E2, ex + 41, my + 68);
+
+      // Cramer Box
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#1e293b";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(515, 198, 395, 145);
+      ctx.strokeRect(515, 198, 395, 145);
+
+      ctx.fillStyle = "#c4b5fd";
+      ctx.font = "700 13px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("GIẢI BẰNG ĐỊNH THỨC CRAMER:", 532, 224);
+
+      ctx.font = "600 13.5px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillText(`Δ = det[Z] = ${z11}·${z22} − (${z12})² = ${det.toFixed(0)} Ω²`, 532, 252);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText(`Iₐ = Δ₁ / Δ = ${det1.toFixed(1)} / ${det.toFixed(0)} = ${Ia.toFixed(3)} A`, 532, 280);
+      ctx.fillStyle = "#2dd4bf";
+      ctx.fillText(`I_b = Δ₂ / Δ = ${det2.toFixed(1)} / ${det.toFixed(0)} = ${Ib.toFixed(3)} A`, 532, 306);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText(`Dòng nhánh chung R₂ = Iₐ − I_b = ${Imid.toFixed(3)} A`, 532, 331);
+
+      mReadout.innerHTML =
+        `<span><strong>Δ = det[Z]:</strong> <span class="mono">${det} &Omega;&sup2;</span> (khả nghịch &ne; 0)</span>` +
+        `<span><strong>Nghiệm mắt lưới:</strong> <span class="mono">Iₐ = ${Ia.toFixed(2)} A</span>, <span class="mono">I_b = ${Ib.toFixed(2)} A</span></span>` +
+        `<span><strong>Dòng qua R₂:</strong> <span class="mono">${Imid.toFixed(2)} A</span></span>`;
+
+      requestAnimationFrame(render);
+    }
+
+    updateVals();
+    requestAnimationFrame(render);
+
+    document.querySelectorAll(".quiz-card").forEach(card => {
+      const opts = card.querySelectorAll(".quiz-opt");
+      opts.forEach(btn => {
+        btn.addEventListener("click", () => {
+          opts.forEach(b => b.classList.remove("correct", "wrong"));
+          btn.classList.add(btn.dataset.correct === "true" ? "correct" : "wrong");
+          if (btn.dataset.correct !== "true") {
+            const c = card.querySelector('.quiz-opt[data-correct="true"]');
+            if (c) c.classList.add("correct");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

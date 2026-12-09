@@ -725,7 +725,59 @@
       .player-caption { display: none; }
       .player-inner { justify-content: center; }
     }
-  </style>
+  
+    /* Smart Math-Physics Links */
+    a.math-ref {
+      position: relative;
+      color: var(--primary-dark, #1d4ed8);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--violet, #7c3aed);
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease, border-bottom-color 0.15s ease;
+    }
+    a.math-ref:hover {
+      color: var(--violet, #7c3aed);
+      background-color: rgba(124, 58, 237, 0.1);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary, #2563eb);
+    }
+    .formula-box a.math-ref {
+      color: #7dd3fc;
+      border-bottom-color: #c4b5fd;
+    }
+    .formula-box a.math-ref:hover {
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.math-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+    }
+    a.math-ref:hover::after,
+    a.math-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }  </style>
 </head>
 <body>
   <header class="topbar">
@@ -766,10 +818,10 @@
           <div class="card-title">Đặc tuyến Vôn–Ampe (V-A) &amp; Định luật Ohm</div>
           <ul class="concept-list">
             <li class="concept-item red">
-              <strong>Tổng quát (Phi tuyến vs. Tuyến tính):</strong> Điện trở được đặc trưng bởi hàm liên tục <span class="mono">u = f<sub>R</sub>(i)</span> hoặc <span class="mono">i = &varphi;<sub>R</sub>(u)</span>. Nếu đồ thị cong (như đi-ốt bán dẫn), ta có <strong>điện trở phi tuyến</strong>. Nếu đồ thị là đường thẳng qua gốc tọa độ, ta có <strong>điện trở tuyến tính</strong>.
+              <strong>Tổng quát (Phi tuyến vs. <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a>):</strong> Điện trở được đặc trưng bởi hàm liên tục <span class="mono">u = f<sub>R</sub>(i)</span> hoặc <span class="mono">i = &varphi;<sub>R</sub>(u)</span>. Nếu đồ thị cong (như đi-ốt bán dẫn), ta có <strong>điện trở phi tuyến</strong>. Nếu đồ thị là đường thẳng qua gốc tọa độ, ta có <strong>điện trở <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a></strong>.
             </li>
             <li class="concept-item">
-              <strong>Định luật Ohm &amp; Điện dẫn:</strong> Với điện trở tuyến tính (R &ge; 0):
+              <strong>Định luật Ohm &amp; Điện dẫn:</strong> Với điện trở <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> (R &ge; 0):
               <br /><span class="mono">u = R &middot; i</span> (R tính bằng Ohm &Omega;) &nbsp;|&nbsp; <span class="mono">i = G &middot; u</span> với <span class="mono">G = 1/R</span> gọi là <strong>điện dẫn</strong>, đơn vị Siemens (S) hay mho (&mho;).
             </li>
             <li class="concept-item teal">
@@ -779,7 +831,7 @@
             </li>
           </ul>
           <div class="formula-box">
-            <span>Quan hệ tuyến tính:</span>
+            <span>Quan hệ <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>:</span>
             <span class="formula-chip">u = R&middot;i &nbsp;|&nbsp; i = G&middot;u &nbsp;|&nbsp; G = 1/R</span>
           </div>
         </div>
@@ -877,17 +929,17 @@
           <div class="card-title">Cặp phần tử đối ngẫu có "Bộ nhớ" trạng thái đầu</div>
           <ul class="concept-list">
             <li class="concept-item teal">
-              <strong>Phần tử Điện dung C (đơn vị Farad - F):</strong> Tích phóng năng lượng <strong>trường điện</strong> qua điện tích <span class="mono">q = C&middot;u</span> (tuyến tính).
-              <br />&bull; Vi phân: <span class="mono">i(t) = dq/dt = C&middot;du(t)/dt</span>
-              <br />&bull; Tích phân: <span class="mono">u(t) = (1/C)&int;<sub>t₀</sub><sup>t</sup> i(&tau;)d&tau; + u(t₀)</span>, với <span class="mono">u(t₀) = q(t₀)/C</span>.
+              <strong>Phần tử Điện dung C (đơn vị Farad - F):</strong> Tích phóng năng lượng <strong>trường điện</strong> qua điện tích <span class="mono">q = C&middot;u</span> (<a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>).
+              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vi phân</a>: <span class="mono">i(t) = dq/dt = C&middot;du(t)/dt</span>
+              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a>: <span class="mono">u(t) = (1/C)&int;<sub>t₀</sub><sup>t</sup> i(&tau;)d&tau; + u(t₀)</span>, với <span class="mono">u(t₀) = q(t₀)/C</span>.
             </li>
             <li class="concept-item">
-              <strong>Phần tử Điện cảm L (đơn vị Henry - H):</strong> Tích phóng năng lượng <strong>trường từ</strong> qua từ thông móc vòng <span class="mono">&psi; = L&middot;i</span> (tuyến tính).
-              <br />&bull; Vi phân: <span class="mono">u(t) = d&psi;/dt = &minus;e<sub>L</sub>(t) = L&middot;di(t)/dt</span>
-              <br />&bull; Tích phân: <span class="mono">i(t) = (1/L)&int;<sub>t₀</sub><sup>t</sup> u(&tau;)d&tau; + i(t₀)</span>, với <span class="mono">i(t₀) = &psi;(t₀)/L</span>.
+              <strong>Phần tử Điện cảm L (đơn vị Henry - H):</strong> Tích phóng năng lượng <strong>trường từ</strong> qua <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> móc vòng <span class="mono">&psi; = L&middot;i</span> (<a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>).
+              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vi phân</a>: <span class="mono">u(t) = d&psi;/dt = &minus;e<sub>L</sub>(t) = L&middot;di(t)/dt</span>
+              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a>: <span class="mono">i(t) = (1/L)&int;<sub>t₀</sub><sup>t</sup> u(&tau;)d&tau; + i(t₀)</span>, với <span class="mono">i(t₀) = &psi;(t₀)/L</span>.
             </li>
             <li class="concept-item amber">
-              <strong>Vì sao không thể nhảy vọt?</strong> Nếu <em>u<sub>C</sub>(t)</em> hoặc <em>i<sub>L</sub>(t)</em> nhảy vọt tức thời, đạo hàm tiến ra vô cùng &rArr; đòi hỏi dòng nạp hoặc áp cảm ứng vô hạn (vô lý về năng lượng). Do đó, tụ nhớ áp đầu <em>u(t₀)</em>, cuộn dây nhớ dòng đầu <em>i(t₀)</em>!
+              <strong>Vì sao không thể nhảy vọt?</strong> Nếu <em>u<sub>C</sub>(t)</em> hoặc <em>i<sub>L</sub>(t)</em> nhảy vọt tức thời, <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm</a> tiến ra vô cùng &rArr; đòi hỏi dòng nạp hoặc áp cảm ứng vô hạn (vô lý về năng lượng). Do đó, tụ nhớ áp đầu <em>u(t₀)</em>, cuộn dây nhớ dòng đầu <em>i(t₀)</em>!
             </li>
           </ul>
           <div class="formula-box">
@@ -898,7 +950,7 @@
 
         <div class="lab-panel">
           <div class="lab-header">
-            <span class="card-title" style="margin:0;">Mô phỏng Đạo hàm &amp; Tích phân trên Tụ C / Cuộn L</span>
+            <span class="card-title" style="margin:0;">Mô phỏng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm</a> &amp; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a> trên Tụ C / Cuộn L</span>
             <span class="lab-badge">Đáp ứng dạng sóng</span>
           </div>
 
@@ -947,7 +999,7 @@
           </div>
 
           <div class="readout-bar" id="s2Readout">
-            <span>Khi dòng <strong>i(t)</strong> nhảy bậc dạng xung vuông, điện áp tụ <strong>u(t)</strong> biến thiên tuyến tính (hình tam giác) bắt đầu từ <em>u(0) = 0 V</em>.</span>
+            <span>Khi dòng <strong>i(t)</strong> nhảy bậc dạng xung vuông, điện áp tụ <strong>u(t)</strong> biến thiên <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> (hình tam giác) bắt đầu từ <em>u(0) = 0 V</em>.</span>
           </div>
         </div>
       </div>
@@ -1136,11 +1188,11 @@
           <div class="card-title">Bản chất hỗ cảm &amp; Mẹo nhớ dấu +M / &minus;M không bao giờ sai</div>
           <ul class="concept-list">
             <li class="concept-item">
-              <strong>Từ thông &amp; Điện áp hỗ cảm:</strong> Hai cuộn dây đặt gần nhau có hệ số tự cảm <span class="mono">L₁, L₂</span> và hệ số hỗ cảm <span class="mono">M &gt; 0</span>. Hệ số ghép <span class="mono">k = M / &radic;(L₁L₂) &le; 1</span>.
+              <strong><a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Từ thông</a> &amp; Điện áp hỗ cảm:</strong> Hai cuộn dây đặt gần nhau có hệ số tự cảm <span class="mono">L₁, L₂</span> và hệ số hỗ cảm <span class="mono">M &gt; 0</span>. Hệ số ghép <span class="mono">k = M / &radic;(L₁L₂) &le; 1</span>.
               <br /><span class="mono">u₁ = L₁(di₁/dt) &plusmn; M(di₂/dt)</span> &nbsp;|&nbsp; <span class="mono">u₂ = L₂(di₂/dt) &plusmn; M(di₁/dt)</span>
             </li>
             <li class="concept-item amber">
-              <strong>Quy ước 2 dấu chấm (&bullet;):</strong> Hai cực đánh dấu chấm là hai cực cùng tên: nếu dòng <span class="mono">i₁, i₂</span> <strong>cùng đi vào</strong> (hoặc cùng đi ra) hai cực có chấm thì từ thông do chúng sinh ra <strong>cùng chiều</strong>.
+              <strong>Quy ước 2 dấu chấm (&bullet;):</strong> Hai cực đánh dấu chấm là hai cực cùng tên: nếu dòng <span class="mono">i₁, i₂</span> <strong>cùng đi vào</strong> (hoặc cùng đi ra) hai cực có chấm thì <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> do chúng sinh ra <strong>cùng chiều</strong>.
               <br /><strong>Mẹo lấy dấu &plusmn;M:</strong> Nếu dòng gây ra đi vào (hoặc ra) cực <strong>có chấm</strong>, và cực (+) của áp xét cũng nằm ở cực <strong>có chấm</strong> của cuộn kia (tương ứng cặp không chấm) &rArr; lấy dấu <strong>+M</strong>. Ngược lại (1 vào chấm, + ở không chấm) &rArr; lấy dấu <strong>&minus;M</strong>!
             </li>
             <li class="concept-item teal">
@@ -1193,7 +1245,7 @@
           </div>
 
           <div class="readout-bar" id="s5Readout">
-            <span>Hai dòng i₁, i₂ cùng vào cực có chấm &rArr; từ thông cùng chiều &rArr; cả hai phương trình đều mang dấu <strong>+M</strong>.</span>
+            <span>Hai dòng i₁, i₂ cùng vào cực có chấm &rArr; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> cùng chiều &rArr; cả hai phương trình đều mang dấu <strong>+M</strong>.</span>
           </div>
         </div>
       </div>
@@ -1231,7 +1283,7 @@
             </div>
           </div>
           <div class="note-banner teal" style="margin-top:0.85rem;">
-            <strong>Góc Toán học dễ nhớ:</strong> <strong>Đạo hàm</strong> (<em>du/dt, di/dt</em>) chính là <em>"tốc độ dâng nước / độ gắt khi phanh xe"</em>, còn <strong>Tích phân</strong> là <em>"lượng nước đã chảy vào bồn từ sáng tới giờ"</em>!
+            <strong>Góc Toán học dễ nhớ:</strong> <strong><a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm</a></strong> (<em>du/dt, di/dt</em>) chính là <em>"tốc độ dâng nước / độ gắt khi phanh xe"</em>, còn <strong><a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a></strong> là <em>"lượng nước đã chảy vào bồn từ sáng tới giờ"</em>!
           </div>
         </div>
 
@@ -1296,7 +1348,7 @@
             <tr>
               <th>Phần tử</th>
               <th>Phân loại</th>
-              <th>Phương trình đặc trưng (Tuyến tính)</th>
+              <th>Phương trình đặc trưng (<a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a>)</th>
               <th>Đặc điểm &amp; Trường hợp giới hạn</th>
             </tr>
           </thead>
@@ -1431,7 +1483,7 @@
         <!-- Exercise 2 -->
         <article class="exercise-card">
           <div class="exercise-head">
-            <span class="exercise-badge">Bài 2 &bull; Tụ điện &amp; Tích phân</span>
+            <span class="exercise-badge">Bài 2 &bull; Tụ điện &amp; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a></span>
             <span class="exercise-diff">Xung nạp siêu tụ điện</span>
           </div>
           <p class="exercise-prompt">
@@ -1455,7 +1507,7 @@
           </div>
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
-            <p>Áp dụng công thức tích phân cho phần tử điện dung <span class="mono">u(t) = (1/C)&int;<sub>t₀</sub><sup>t</sup> i(&tau;)d&tau; + u(t₀)</span> với <span class="mono">1/C = 1 / 0.25 = 4 F⁻¹</span>:</p>
+            <p>Áp dụng công thức <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> cho phần tử điện dung <span class="mono">u(t) = (1/C)&int;<sub>t₀</sub><sup>t</sup> i(&tau;)d&tau; + u(t₀)</span> với <span class="mono">1/C = 1 / 0.25 = 4 F⁻¹</span>:</p>
             <p>&bull; <strong>Đoạn 1 (0 &le; t &le; 2 s):</strong> <span class="mono">u(t) = 4 &int;<sub>0</sub><sup>t</sup> 1.5 d&tau; + 2 = 6t + 2 (V)</span>.</p>
             <p>Tại thời điểm chuyển tiếp <span class="mono">t = 2 s</span> (áp tụ liên tục): <span class="mono">u(2) = 6(2) + 2 = 14 V</span>.</p>
             <p>&bull; <strong>Đoạn 2 (2 &le; t &le; 5 s):</strong> Lấy mốc mới <span class="mono">t₀ = 2 s</span> với <span class="mono">u(2) = 14 V</span>:

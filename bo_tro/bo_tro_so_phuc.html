@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bổ trợ Toán–Lý 2: Số phức, Số ảo j &amp; Phasor | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid #bfdbfe;
+      transition: background-color 0.2s;
+    }
+
+    .back-link:hover { background: #dbeafe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .back-link.home:hover { background: #e2e8f0; }
+
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.6rem; }
+
+    .chapter-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--violet);
+      color: #ffffff;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .lesson-title-bar h1 { font-size: 0.98rem; font-weight: 700; }
+
+    .hub-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+    .hub-tab {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 0.36rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s;
+    }
+
+    .hub-tab:hover { border-color: var(--border); color: var(--text); }
+    .hub-tab.active { background: var(--text); color: #ffffff; }
+
+    .stage {
+      max-width: var(--max-w);
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ddd6fe;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-banner h2 {
+      font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-banner p { font-size: 0.94rem; color: #e2e8f0; max-width: 78ch; }
+
+    .quick-anchors { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .anchor-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #f5f3ff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .anchor-pill:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .lab-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .lab-title { font-size: 1.05rem; font-weight: 800; }
+
+    .lab-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--violet);
+      background: var(--violet-soft);
+      border: 1px solid #ddd6fe;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      border: 1px solid #1e293b;
+      overflow: hidden;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .player-controls {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-action:hover { border-color: var(--violet); color: var(--violet); background: var(--violet-soft); }
+    .btn-action.primary { background: var(--violet); border-color: var(--violet); color: #ffffff; }
+    .btn-action.primary:hover { background: #6d28d9; }
+    .btn-action.active-pill { background: var(--text); border-color: var(--text); color: #ffffff; }
+
+    .slider-grid {
+      margin-top: 0.85rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface-soft);
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .slider-item input[type="range"] { width: 100%; accent-color: var(--violet); cursor: pointer; }
+
+    .readout-bar {
+      margin-top: 0.85rem;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      background: var(--violet-soft);
+      border: 1px solid #ddd6fe;
+      font-size: 0.86rem;
+      color: #4c1d95;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      justify-content: space-between;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tag-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--violet); flex-shrink: 0; }
+
+    .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .concept-item {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--violet);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 0.72rem 0.92rem;
+      font-size: 0.89rem;
+    }
+
+    .concept-item.blue { border-left-color: var(--primary); }
+    .concept-item.teal { border-left-color: var(--teal); }
+    .concept-item.amber { border-left-color: var(--amber); }
+
+    .formula-box {
+      margin-top: 0.75rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      justify-content: space-between;
+    }
+
+    .formula-chip { font-family: "JetBrains Mono", Consolas, monospace; color: #c4b5fd; font-weight: 700; }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .quiz-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .quiz-card p { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.55rem; }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.48rem 0.7rem;
+      margin-bottom: 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .quiz-opt:hover { border-color: var(--violet); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .cross-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.6rem; }
+
+    .cross-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);" title="Quay lại bài giảng trước đó">
+          <span>&larr;</span> Quay lại bài học
+        </a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Bổ trợ Toán–Lý</span>
+          <h1>Số phức, Số ảo j &amp; Phasor</h1>
+        </div>
+      </div>
+
+      <nav class="hub-tabs" aria-label="Kho bài giảng bổ trợ">
+        <a href="bo_tro_luong_giac.html" class="hub-tab">1. Lượng giác</a>
+        <a href="bo_tro_so_phuc.html" class="hub-tab active">2. Số phức &amp; j</a>
+        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab">3. Đại số TT</a>
+        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">4. Vi tích phân</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Kho Bài giảng Bổ trợ Trực quan Động &bull; Nền tảng #2</div>
+      <h2>Số ảo j là Phép Xoay 90&deg; — Vũ khí biến Vi Tích Phân thành Đại số</h2>
+      <p>
+        Quên đi định nghĩa khô khan "số không có thật". Trên mặt phẳng phức, số ảo <strong>j</strong> thực chất là một <strong>toán tử xoay ngược chiều kim đồng hồ 90&deg;</strong>! Nhờ công thức Euler <span class="mono">e<sup>j&varphi;</sup> = cos&varphi; + j&middot;sin&varphi;</span>, mọi sóng xoay chiều và phép đạo hàm/tích phân phức tạp biến thành cộng trừ nhân chia vector quay (Phasor) cực kỳ gọn nhẹ.
+      </p>
+      <div class="quick-anchors">
+        <a href="#mo-phong-phuc" class="anchor-pill">Hoạt hình Xoay 90&deg; &amp; Phasor</a>
+        <a href="#phan-nhan-j" class="anchor-pill">Số ảo j = Xoay 90&deg;</a>
+        <a href="#phan-mat-phang-phuc" class="anchor-pill">Mặt phẳng phức (Re, Im)</a>
+        <a href="#phan-euler" class="anchor-pill">Công thức Euler &amp; Phasor</a>
+      </div>
+    </section>
+
+    <!-- ANIMATED COMPLEX PLANE + PHASOR ROTATION -->
+    <section class="lab-panel" id="mo-phong-phuc">
+      <div class="lab-header">
+        <div class="lab-title">Hoạt hình Mặt phẳng Phức: Phép xoay &times;j (+90&deg;) &amp; Cộng Phasor</div>
+        <span class="lab-badge">HTML5 Canvas &bull; Hoạt hình mượt</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="complexCanvas" width="960" height="390" aria-label="Hoạt hình nhân số ảo j xoay 90 độ và cộng vector quay phasor trên mặt phẳng phức"></canvas>
+      </div>
+
+      <div class="player-controls">
+        <div class="btn-row">
+          <button class="btn-action primary" id="cPlayBtn">Đang dừng xoay (Bật quay &omega;t)</button>
+          <button class="btn-action" id="mulJBtn">&times; j (Xoay +90&deg;)</button>
+          <button class="btn-action" id="divJBtn">&divide; j (Xoay &minus;90&deg;)</button>
+          <button class="btn-action" id="cResetBtn">Đặt lại (0&deg;)</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-action active-pill" id="togglePhasorAddBtn">Hiện tổng vector U<sub>R</sub> + U<sub>L</sub> = U</button>
+        </div>
+      </div>
+
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="cMagSlider"><span>Độ dài |Z| (Biên độ)</span><span class="mono" id="cMagVal">100</span></label>
+          <input type="range" id="cMagSlider" min="50" max="135" step="5" value="100" />
+        </div>
+        <div class="slider-item">
+          <label for="cAngSlider"><span>Góc pha cơ sở &varphi;</span><span class="mono" id="cAngVal">30&deg;</span></label>
+          <input type="range" id="cAngSlider" min="-180" max="180" step="5" value="30" />
+        </div>
+        <div class="slider-item">
+          <label for="cSpeedSlider"><span>Tốc độ quay &omega;</span><span class="mono" id="cSpeedSliderVal">1.0x</span></label>
+          <input type="range" id="cSpeedSlider" min="0.25" max="2.0" step="0.25" value="1.0" />
+        </div>
+      </div>
+
+      <div class="readout-bar" id="cReadout">
+        <span>Nhấn <strong>&times; j (Xoay +90&deg;)</strong> để quan sát mũi tên quay mượt thêm đúng một góc vuông!</span>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <article class="card" id="phan-nhan-j">
+        <h3><span class="tag-dot"></span> 1. Tại sao nhân với j lại xoay đúng 90&deg;?</h3>
+        <ul class="concept-list">
+          <li class="concept-item">
+            <strong>Ký hiệu riêng của Kỹ thuật Điện:</strong> Toán học dùng chữ <span class="mono">i</span> cho <span class="mono">&radic;-1</span>, nhưng Kỹ thuật Điện đã dùng <span class="mono">i</span> cho <strong>dòng điện tức thời</strong> nên dùng chữ <span class="mono">j</span> (<span class="mono">j&sup2; = &minus;1</span>).
+          </li>
+          <li class="concept-item blue" id="phan-mat-phang-phuc">
+            <strong>Bản chất hình học:</strong> Nhân số thực dương với <span class="mono">&minus;1</span> là quay <span class="mono">180&deg;</span> sang phía đối diện trên trục số. Vì <span class="mono">j &middot; j = &minus;1</span>, phép nhân với <span class="mono">j</span> một lần phải là <strong>một nửa phép quay 180&deg;</strong> — tức là quay ngược chiều kim đồng hồ đúng <strong>+90&deg;</strong>!
+          </li>
+          <li class="concept-item teal">
+            <strong>Phân chia 2 trục vuông góc (Re, Im):</strong>
+            <br />&bull; <strong>+1</strong> (trục thực ngang): Thành phần sinh công thực <strong>R</strong>.
+            <br />&bull; <strong>+j</strong> (trục ảo đứng lên): Điện cảm <strong>+j&omega;L</strong> (áp sớm hơn dòng 90&deg;).
+            <br />&bull; <strong>&minus;j</strong> (trục ảo hướng xuống): Điện dung <strong>1/(j&omega;C) = &minus;j/(&omega;C)</strong> (áp trễ hơn dòng 90&deg;).
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" id="phan-euler">
+        <h3><span class="tag-dot" style="background:var(--primary);"></span> 2. Công thức Euler &amp; Phasor (Vector quay)</h3>
+        <ul class="concept-list">
+          <li class="concept-item blue">
+            <strong>Cầu nối thần kỳ của Euler:</strong> Mọi điểm nằm trên vòng tròn bán kính đơn vị ở góc <span class="mono">&varphi;</span> đều viết được gọn bằng hàm mũ:
+            <br /><span class="mono">e<sup>j&varphi;</sup> = cos(&varphi;) + j&middot;sin(&varphi;)</span>
+          </li>
+          <li class="concept-item amber" id="phan-phasor">
+            <strong>Tại sao Phasor biến Vi phân thành Nhân đại số?</strong>
+            <br />Vì <span class="mono">u(t) = Re{ U&#775;<sub>m</sub> &middot; e<sup>j&omega;t</sup> }</span>, khi lấy đạo hàm theo thời gian <span class="mono">d/dt</span> của <span class="mono">e<sup>j&omega;t</sup></span> ta rơi thẳng thừa số <span class="mono">j&omega;</span> xuống!
+            <br />&rArr; <strong>Đạo hàm <span class="mono">d/dt &harr; &times; j&omega;</span></strong> (xoay +90&deg;), còn <strong>Tích phân <span class="mono">&int; dt &harr; &divide; j&omega;</span></strong> (xoay &minus;90&deg;)!
+          </li>
+        </ul>
+        <div class="formula-box">
+          <span class="formula-chip">e<sup>j&varphi;</sup> = cos&varphi; + j sin&varphi;</span>
+          <span class="formula-chip">1/j = &minus;j</span>
+          <span class="formula-chip">d/dt &rarr; j&omega;</span>
+          <span class="formula-chip">Z = R + j(&omega;L &minus; 1/&omega;C)</span>
+        </div>
+      </article>
+    </div>
+
+    <section class="card">
+      <h3><span class="tag-dot" style="background:var(--teal);"></span> 3. Tự kiểm tra nhanh về Số ảo j &amp; Phasor</h3>
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <p>Câu 1: Một vector điện áp <span class="mono">U&#775; = 10&angle;0&deg;</span> (nằm ngang sang phải). Khi nhân với <span class="mono">j&sup3;</span> kết quả chỉ về hướng nào?</p>
+          <button class="quiz-opt" data-correct="false">A. Hướng lên trên (+90&deg;)</button>
+          <button class="quiz-opt" data-correct="false">B. Hướng sang trái (180&deg;)</button>
+          <button class="quiz-opt" data-correct="true">C. Hướng xuống dưới (&minus;90&deg; / 270&deg;), vì j&sup3; = &minus;j</button>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 2: Trong mạch RL nối tiếp, <span class="mono">U&#775;<sub>R</sub> = 3 V</span> (góc 0&deg;) và <span class="mono">U&#775;<sub>L</sub> = j4 V</span> (góc +90&deg;). Biên độ tổng <span class="mono">|U&#775;|</span> là bao nhiêu?</p>
+          <button class="quiz-opt" data-correct="false">A. 3 + 4 = 7 V</button>
+          <button class="quiz-opt" data-correct="true">B. &radic;(3&sup2; + 4&sup2;) = 5 V (định lý Pythagore trên mặt phẳng phức)</button>
+          <button class="quiz-opt" data-correct="false">C. 4 &minus; 3 = 1 V</button>
+        </div>
+      </div>
+      <div class="cross-links">
+        <a href="bo_tro_luong_giac.html" class="cross-btn">&larr; Xem lại: Vòng tròn Lượng giác &amp; Sóng sin</a>
+        <a href="bo_tro_dai_so_tuyen_tinh.html" class="cross-btn" style="background:var(--violet-soft);color:var(--violet);border-color:#ddd6fe;">Tiếp theo: Giải mạch nhiều vòng bằng Ma trận phức [Z]&middot;[I] = [U] &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goBackLesson(e) {
+      if (document.referrer && document.referrer.indexOf("chuong") !== -1) {
+        e.preventDefault();
+        history.back();
+        return false;
+      }
+      return true;
+    }
+
+    const canvas = document.getElementById("complexCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const st = {
+      spinning: false,
+      showAdd: true,
+      mag: 100,
+      baseAngleDeg: 30,
+      currentAngleDeg: 30,
+      targetAngleDeg: 30,
+      jSteps: 0,
+      spinOffsetDeg: 0,
+      speed: 1.0
+    };
+
+    const cMagSlider = document.getElementById("cMagSlider");
+    const cAngSlider = document.getElementById("cAngSlider");
+    const cSpeedSlider = document.getElementById("cSpeedSlider");
+    const cMagVal = document.getElementById("cMagVal");
+    const cAngVal = document.getElementById("cAngVal");
+    const cSpeedVal = document.getElementById("cSpeedSliderVal");
+    const cPlayBtn = document.getElementById("cPlayBtn");
+    const togglePhasorAddBtn = document.getElementById("togglePhasorAddBtn");
+    const cReadout = document.getElementById("cReadout");
+
+    function syncSliders() {
+      st.mag = parseFloat(cMagSlider.value);
+      st.baseAngleDeg = parseFloat(cAngSlider.value);
+      st.targetAngleDeg = st.baseAngleDeg + st.jSteps * 90;
+      st.speed = parseFloat(cSpeedSlider.value);
+
+      cMagVal.textContent = st.mag;
+      cAngVal.textContent = st.baseAngleDeg + "°";
+      cSpeedVal.textContent = st.speed.toFixed(2).replace(/\.00$/, ".0") + "x";
+    }
+
+    [cMagSlider, cAngSlider, cSpeedSlider].forEach(s => s.addEventListener("input", syncSliders));
+
+    document.getElementById("mulJBtn").addEventListener("click", () => {
+      st.jSteps += 1;
+      st.targetAngleDeg = st.baseAngleDeg + st.jSteps * 90;
+    });
+
+    document.getElementById("divJBtn").addEventListener("click", () => {
+      st.jSteps -= 1;
+      st.targetAngleDeg = st.baseAngleDeg + st.jSteps * 90;
+    });
+
+    document.getElementById("cResetBtn").addEventListener("click", () => {
+      st.jSteps = 0;
+      st.spinOffsetDeg = 0;
+      st.spinning = false;
+      cAngSlider.value = 30;
+      cPlayBtn.textContent = "Đang dừng xoay (Bật quay ωt)";
+      syncSliders();
+      st.currentAngleDeg = st.targetAngleDeg;
+    });
+
+    cPlayBtn.addEventListener("click", () => {
+      st.spinning = !st.spinning;
+      cPlayBtn.textContent = st.spinning ? "Tạm dừng quay ωt" : "Đang dừng xoay (Bật quay ωt)";
+    });
+
+    togglePhasorAddBtn.addEventListener("click", () => {
+      st.showAdd = !st.showAdd;
+      togglePhasorAddBtn.classList.toggle("active-pill", st.showAdd);
+      togglePhasorAddBtn.textContent = st.showAdd ? "Đang hiện tổng U_R + U_L = U" : "Hiện tổng U_R + U_L = U";
+    });
+
+    function drawArrow(x1, y1, x2, y2, color, width, dashed) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      if (dashed) ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const head = 10;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.38), y2 - head * Math.sin(ang - 0.38));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.38), y2 - head * Math.sin(ang + 0.38));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let last = performance.now();
+
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+
+      // Smoothly ease currentAngleDeg toward targetAngleDeg
+      st.currentAngleDeg += (st.targetAngleDeg - st.currentAngleDeg) * Math.min(1, dt * 8);
+      if (st.spinning) {
+        st.spinOffsetDeg = (st.spinOffsetDeg + dt * 72 * st.speed) % 360;
+      }
+
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, W, H);
+
+      // Grid
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.1)";
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = 40; gy < H; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+      // LEFT PANEL: Complex Plane & j rotation
+      const cx1 = 235;
+      const cy1 = H / 2 + 12;
+      const r1 = st.mag;
+
+      ctx.strokeStyle = "rgba(203, 213, 225, 0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx1 - 165, cy1); ctx.lineTo(cx1 + 165, cy1);
+      ctx.moveTo(cx1, cy1 - 155); ctx.lineTo(cx1, cy1 + 155);
+      ctx.stroke();
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("MẶT PHẲNG PHỨC: PHÉP XOAY ×j", 110, 26);
+      ctx.fillText("+1 (Re)", cx1 + 122, cy1 - 7);
+      ctx.fillText("-1", cx1 - 155, cy1 - 7);
+      ctx.fillText("+j (Im)", cx1 + 8, cy1 - 140);
+      ctx.fillText("-j", cx1 + 8, cy1 + 146);
+
+      ctx.strokeStyle = "rgba(196, 181, 253, 0.25)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.arc(cx1, cy1, r1, 0, Math.PI * 2); ctx.stroke();
+
+      const baseRad = ((st.baseAngleDeg + st.spinOffsetDeg) * Math.PI) / 180;
+      const rotRad = ((st.currentAngleDeg + st.spinOffsetDeg) * Math.PI) / 180;
+
+      // Base reference vector (faint dashed)
+      const bx = cx1 + r1 * Math.cos(baseRad);
+      const by = cy1 - r1 * Math.sin(baseRad);
+      if (st.jSteps !== 0) {
+        drawArrow(cx1, cy1, bx, by, "rgba(148, 163, 184, 0.55)", 2, true);
+        // Arc showing total j rotation
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        const steps = 32;
+        for (let i = 0; i <= steps; i++) {
+          const a = baseRad + ((rotRad - baseRad) * i) / steps;
+          const ax = cx1 + 42 * Math.cos(a);
+          const ay = cy1 - 42 * Math.sin(a);
+          if (i === 0) ctx.moveTo(ax, ay); else ctx.lineTo(ax, ay);
+        }
+        ctx.stroke();
+      }
+
+      // Active complex vector
+      const px = cx1 + r1 * Math.cos(rotRad);
+      const py = cy1 - r1 * Math.sin(rotRad);
+      // Projections onto Re and Im axes
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.5)";
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(px, py); ctx.lineTo(px, cy1);
+      ctx.moveTo(px, py); ctx.lineTo(cx1, py);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      drawArrow(cx1, cy1, px, py, "#a78bfa", 3.5, false);
+
+      // RIGHT PANEL: Phasor RL addition U = U_R + jU_L
+      const midX = 485;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+      ctx.beginPath(); ctx.moveTo(midX, 20); ctx.lineTo(midX, H - 20); ctx.stroke();
+
+      const cx2 = 665;
+      const cy2 = cy1 + 25;
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("PHASOR TRONG MẠCH RLC: U̇ = U̇_R + jωL·İ", midX + 55, 26);
+
+      ctx.strokeStyle = "rgba(203, 213, 225, 0.35)";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(cx2 - 150, cy2); ctx.lineTo(cx2 + 210, cy2);
+      ctx.moveTo(cx2, cy2 - 180); ctx.lineTo(cx2, cy2 + 100);
+      ctx.stroke();
+
+      const phaseSpin = (st.spinOffsetDeg * Math.PI) / 180;
+      const iLen = st.mag * 0.75;
+      const uRLen = st.mag * 1.1;
+      const uLLen = st.mag * 0.85;
+
+      // Current phasor I (teal) at phaseSpin
+      const ix = cx2 + iLen * Math.cos(phaseSpin);
+      const iy = cy2 - iLen * Math.sin(phaseSpin);
+      drawArrow(cx2, cy2, ix, iy, "#2dd4bf", 3, false);
+      ctx.fillStyle = "#2dd4bf";
+      ctx.fillText("İ", ix + 8, iy + 4);
+
+      // U_R phasor (in phase with I)
+      const urx = cx2 + uRLen * Math.cos(phaseSpin);
+      const ury = cy2 - uRLen * Math.sin(phaseSpin);
+      drawArrow(cx2, cy2, urx, ury, "#38bdf8", 3, false);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText("U̇_R", urx + 6, ury + 16);
+
+      if (st.showAdd) {
+        // j*U_L = rotated +90 deg from U_R, placed tip-to-tail at (urx, ury)
+        const ulAng = phaseSpin + Math.PI / 2;
+        const utx = urx + uLLen * Math.cos(ulAng);
+        const uty = ury - uLLen * Math.sin(ulAng);
+        drawArrow(urx, ury, utx, uty, "#fbbf24", 3, false);
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillText("U̇_L (×j = +90°)", urx + uLLen * 0.5 * Math.cos(ulAng) + 10, ury - uLLen * 0.5 * Math.sin(ulAng));
+
+        // Total voltage U
+        drawArrow(cx2, cy2, utx, uty, "#f472b6", 3.4, false);
+        ctx.fillStyle = "#f472b6";
+        ctx.fillText("U̇ tổng", utx + 8, uty - 6);
+      }
+
+      // Update readout
+      const reVal = st.mag * Math.cos(rotRad);
+      const imVal = st.mag * Math.sin(rotRad);
+      const effDeg = (((st.currentAngleDeg + st.spinOffsetDeg) % 360) + 360) % 360;
+      const jPrefix = st.jSteps === 0 ? "1" : (st.jSteps > 0 ? `j^${st.jSteps}` : `j^(${st.jSteps})`);
+
+      cReadout.innerHTML =
+        `<span><strong>Toán tử đang áp dụng:</strong> <span class="mono">${jPrefix}</span> (tổng xoay <span class="mono">${st.jSteps * 90}&deg;</span>)</span>` +
+        `<span><strong>Dạng Đề-các:</strong> <span class="mono">${reVal.toFixed(1)} ${imVal >= 0 ? "+" : "−"} j${Math.abs(imVal).toFixed(1)}</span></span>` +
+        `<span><strong>Dạng Cực (Euler):</strong> <span class="mono">${st.mag}·e^(j·${effDeg.toFixed(0)}°)</span></span>`;
+
+      requestAnimationFrame(render);
+    }
+
+    syncSliders();
+    requestAnimationFrame(render);
+
+    document.querySelectorAll(".quiz-card").forEach(card => {
+      const opts = card.querySelectorAll(".quiz-opt");
+      opts.forEach(btn => {
+        btn.addEventListener("click", () => {
+          opts.forEach(b => b.classList.remove("correct", "wrong"));
+          btn.classList.add(btn.dataset.correct === "true" ? "correct" : "wrong");
+          if (btn.dataset.correct !== "true") {
+            const c = card.querySelector('.quiz-opt[data-correct="true"]');
+            if (c) c.classList.add("correct");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

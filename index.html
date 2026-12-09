@@ -479,6 +479,73 @@
       margin-top: 1rem;
     }
 
+    /* Kho Bài giảng Bổ trợ Toán - Lý */
+    .bo-tro-section {
+      margin-top: 2.75rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .bo-tro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.15rem;
+    }
+
+    .bo-tro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      text-decoration: none;
+    }
+
+    .bo-tro-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .bo-tro-pill {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+    }
+
+    .bo-tro-pill.teal { background: var(--teal-soft); color: var(--teal); border: 1px solid #99f6e4; }
+    .bo-tro-pill.violet { background: var(--violet-soft); color: var(--violet); border: 1px solid #ddd6fe; }
+    .bo-tro-pill.blue { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #bfdbfe; }
+    .bo-tro-pill.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+
+    .bo-tro-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bo-tro-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-grow: 1;
+    }
+
+    .bo-tro-cta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 0.2rem;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -544,6 +611,7 @@
         <a href="#chuong-2">Chương 2</a>
         <a href="#chuong-3">Chương 3</a>
         <a href="#chuong-4">Chương 4</a>
+        <a href="#bo-tro" style="background:var(--violet-soft);color:var(--violet);font-weight:700;">Bổ trợ Toán–Lý</a>
       </nav>
     </div>
   </header>
@@ -777,6 +845,46 @@
     <div class="empty-state" id="emptyState">
       Không tìm thấy chương hoặc chuyên đề phù hợp với từ khóa bạn nhập.
     </div>
+
+    <!-- KHO BÀI GIẢNG BỔ TRỢ TOÁN - LÝ -->
+    <section class="bo-tro-section" id="bo-tro" aria-labelledby="bo-tro-heading">
+      <div class="section-head" style="margin-bottom:0.25rem;">
+        <div>
+          <h2 id="bo-tro-heading">Kho Bài giảng Bổ trợ Toán &ndash; Lý (Trực quan Động)</h2>
+          <p>Mô phỏng chuyển động Canvas 60 FPS giúp hiểu tận gốc công cụ toán học đứng sau Mạch điện — gắn liên kết trực tiếp trong từng bài học.</p>
+        </div>
+      </div>
+
+      <div class="bo-tro-grid">
+        <a href="bo_tro/bo_tro_luong_giac.html" class="bo-tro-card">
+          <span class="bo-tro-pill teal">Nền tảng #1 &bull; Canvas 60FPS</span>
+          <h3>Lượng giác &amp; Sóng hình sin</h3>
+          <p>Hoạt hình quay điểm trên vòng tròn lượng giác chiếu trực tiếp thành sóng sin, trực quan hóa &omega;, chu kỳ T và sớm/trễ pha.</p>
+          <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
+        </a>
+
+        <a href="bo_tro/bo_tro_so_phuc.html" class="bo-tro-card">
+          <span class="bo-tro-pill violet">Nền tảng #2 &bull; Canvas 60FPS</span>
+          <h3>Số phức, Số ảo j &amp; Phasor</h3>
+          <p>Hoạt hình phép nhân &times;j xoay vector +90&deg; trên mặt phẳng phức, công thức Euler e<sup>j&varphi;</sup> và cộng vector quay RL/RC.</p>
+          <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
+        </a>
+
+        <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html" class="bo-tro-card">
+          <span class="bo-tro-pill blue">Nền tảng #3 &bull; Canvas 60FPS</span>
+          <h3>Đại số tuyến tính &amp; Ma trận</h3>
+          <p>Mô phỏng dòng hạt mạch 2 mắt lưới đồng bộ với ma trận [Z]&middot;[I] = [E], định thức Cramer và tính chất tỷ lệ – xếp chồng.</p>
+          <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
+        </a>
+
+        <a href="bo_tro/bo_tro_vi_tich_phan.html" class="bo-tro-card">
+          <span class="bo-tro-pill amber">Nền tảng #4 &bull; Canvas 60FPS</span>
+          <h3>Đạo hàm, Tích phân &amp; Vi phân</h3>
+          <p>Hoạt hình quét tiếp tuyến (đạo hàm i<sub>C</sub> = C&middot;du/dt, từ thông d&Phi;/dt) và tô diện tích tích lũy (tích phân tụ C, năng lượng W).</p>
+          <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer>
