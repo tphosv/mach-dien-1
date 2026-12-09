@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gốc rễ Nhân loại #3: Định luật Ohm nguyên thủy &amp; Điện trở vật liệu | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
+      --text: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+      --teal: #0d9488; --teal-soft: #f0fdfa;
+      --amber: #d97706; --amber-soft: #fffbeb;
+      --red: #dc2626; --violet: #7c3aed; --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px; --radius-md: 12px; --max-w: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 4rem; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.72rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); padding: 0.4rem 0.85rem; border-radius: 999px; text-decoration: none; border: 1px solid #bfdbfe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .chapter-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: var(--amber); color: #fff; padding: 0.24rem 0.6rem; border-radius: 6px; }
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.55rem; }
+    .lesson-title-bar h1 { font-size: 0.96rem; font-weight: 700; }
+    .hub-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .hub-tab { font-size: 0.74rem; font-weight: 600; text-decoration: none; color: var(--text-muted); background: var(--surface-soft); padding: 0.32rem 0.62rem; border-radius: 999px; }
+    .hub-tab.active { background: var(--amber); color: #fff; }
+    .stage { max-width: var(--max-w); margin: 1.5rem auto 0; padding: 0 1.25rem; display: flex; flex-direction: column; gap: 1.35rem; }
+    .hero-banner { background: linear-gradient(135deg, #0f172a 0%, #92400e 58%, #d97706 100%); color: #fff; border-radius: var(--radius-lg); padding: 1.65rem 1.75rem; box-shadow: var(--shadow-md); }
+    .hero-kicker { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fde68a; margin-bottom: 0.35rem; }
+    .hero-banner h2 { font-size: clamp(1.38rem, 2.8vw, 1.92rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .hero-banner p { font-size: 0.94rem; color: #fef3c7; max-width: 82ch; }
+    .lab-panel, .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; box-shadow: var(--shadow-sm); }
+    .lab-panel { box-shadow: var(--shadow-md); }
+    .lab-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .lab-title, .card h3 { font-size: 1.04rem; font-weight: 800; }
+    .card h3 { margin-bottom: 0.75rem; }
+    .lab-badge { font-size: 0.74rem; font-weight: 700; color: var(--amber); background: var(--amber-soft); border: 1px solid #fde68a; padding: 0.25rem 0.65rem; border-radius: 999px; }
+    .canvas-wrap, .svg-tree-wrap { width: 100%; background: #0f172a; border-radius: var(--radius-md); border: 1px solid #1e293b; overflow: hidden; }
+    .svg-tree-wrap { background: #f8fafc; border-color: var(--border); }
+    canvas, .svg-tree-wrap svg { display: block; width: 100%; height: auto; }
+    .slider-grid { margin-top: 0.85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; background: var(--surface-soft); padding: 0.9rem; border-radius: var(--radius-md); }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .slider-item input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
+    .readout-bar { margin-top: 0.85rem; padding: 0.78rem 1rem; border-radius: 10px; background: var(--amber-soft); border: 1px solid #fde68a; font-size: 0.86rem; color: #78350f; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: space-between; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .concept-item { background: var(--surface-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 0.75rem 0.95rem; font-size: 0.89rem; }
+    .std-box { margin-top: 0.85rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-md); background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--violet); color: #4c1d95; font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);"><span>&larr;</span> Quay lại bài học</a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Gốc rễ Nhân loại #3</span>
+          <h1>Định luật Ohm Nguyên thủy &amp; R = &rho;·l/S</h1>
+        </div>
+      </div>
+      <nav class="hub-tabs" aria-label="Kho Gốc rễ Nhân loại">
+        <a href="goc_dien_ap_dong_dien.html" class="hub-tab">1. U &amp; I</a>
+        <a href="goc_cong_suat_nang_luong.html" class="hub-tab">2. P &amp; W</a>
+        <a href="goc_dinh_luat_ohm.html" class="hub-tab active">3. Ohm &amp; R</a>
+        <a href="goc_bao_toan_nang_luong.html" class="hub-tab">4. Bảo toàn</a>
+        <a href="goc_tu_truong_faraday.html" class="hub-tab">5. Faraday &amp; L</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab">Quy chuẩn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Tầng 1: Gốc Rễ Tri thức Nhân loại (First Principles) &bull; Georg Simon Ohm (1827) &ndash; Paul Drude (1900)</div>
+      <h2>Vì sao u = R&middot;i và Điện trở phụ thuộc Chiều dài l, Tiết diện S (R = &rho;&middot;l/S)?</h2>
+      <p>
+        Năm 1827, Georg Ohm đo dòng chảy qua các thanh kim loại dài ngắn khác nhau và phát hiện mối liên hệ tuyến tính kỳ diệu giữa "lực đẩy" điện áp và "lưu lượng" dòng điện. Sau đó, mô hình electron tự do va chạm vào ion mạng tinh thể giải thích trọn vẹn vì sao dây càng dài cản càng mạnh, dây càng to đi càng thoáng!
+      </p>
+    </section>
+
+    <section class="lab-panel" id="mo-phong-goc-ohm">
+      <div class="lab-header">
+        <div class="lab-title">Hoạt hình Mô hình Drude: Electron va chạm Ion mạng Tinh thể &rarr; R = &rho;&middot;l/S</div>
+        <span class="lab-badge">HTML5 Canvas &bull; 60 FPS</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="ohmCanvas" width="960" height="330" aria-label="Mô phỏng electron va chạm mạng tinh thể tạo nên điện trở và định luật Ohm"></canvas>
+      </div>
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="ohmUSlider"><span>Điện áp đặt hai đầu U</span><span class="mono" id="ohmUVal">12 V</span></label>
+          <input type="range" id="ohmUSlider" min="0" max="24" step="2" value="12" />
+        </div>
+        <div class="slider-item">
+          <label for="ohmLSlider"><span>Chiều dài dây l</span><span class="mono" id="ohmLVal">2.0 m</span></label>
+          <input type="range" id="ohmLSlider" min="1.0" max="4.0" step="0.5" value="2.0" />
+        </div>
+        <div class="slider-item">
+          <label for="ohmSSlider"><span>Tiết diện dây S</span><span class="mono" id="ohmSVal">1.0 mm&sup2;</span></label>
+          <input type="range" id="ohmSSlider" min="0.5" max="2.5" step="0.5" value="1.0" />
+        </div>
+      </div>
+      <div class="readout-bar" id="ohmReadout"><span>Đang tính...</span></div>
+    </section>
+
+    <section class="card" id="pha-he-ohm">
+      <h3>Sơ đồ Phả hệ Công thức: Từ Va chạm Electron đến u = R&middot;i, Z &amp; Ma trận [Z]</h3>
+      <div class="svg-tree-wrap">
+        <svg viewBox="0 0 920 250" aria-label="Phả hệ công thức định luật Ohm">
+          <rect width="920" height="250" fill="#f8fafc" />
+          <rect x="14" y="14" width="250" height="222" rx="12" fill="#fffbeb" stroke="#fde68a" />
+          <text x="139" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">TẦNG 1: GỐC RỄ NHÂN LOẠI</text>
+          <rect x="294" y="14" width="290" height="222" rx="12" fill="#eff6ff" stroke="#bfdbfe" />
+          <text x="439" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">TẦNG 2: ĐỊNH LUẬT OHM</text>
+          <rect x="614" y="14" width="292" height="222" rx="12" fill="#f5f3ff" stroke="#ddd6fe" />
+          <text x="760" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">TẦNG 3: MỞ RỘNG TRONG MẠCH</text>
+
+          <rect x="30" y="56" width="218" height="58" rx="8" fill="#fff" stroke="#d97706" stroke-width="1.6" />
+          <text x="139" y="78" text-anchor="middle" font-size="11.2" font-weight="800">Va chạm mạng tinh thể (Drude)</text>
+          <text x="139" y="98" text-anchor="middle" font-size="11" font-family="monospace" fill="#b45309">J = σ·E  (σ = độ dẫn vật liệu)</text>
+
+          <rect x="30" y="142" width="218" height="58" rx="8" fill="#fff" stroke="#d97706" stroke-width="1.6" />
+          <text x="139" y="164" text-anchor="middle" font-size="11.2" font-weight="800">Hình học dây dẫn (ρ = 1/σ)</text>
+          <text x="139" y="184" text-anchor="middle" font-size="11" font-family="monospace" fill="#b45309">R = ρ · l / S  (Ohm - Ω)</text>
+
+          <line x1="248" y1="85" x2="310" y2="112" stroke="#64748b" stroke-width="2" />
+          <line x1="248" y1="171" x2="310" y2="132" stroke="#64748b" stroke-width="2" />
+
+          <rect x="316" y="88" width="246" height="72" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.8" />
+          <text x="439" y="114" text-anchor="middle" font-size="12" font-weight="800">Định luật Ohm nguyên thủy (1827)</text>
+          <text x="439" y="138" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#1d4ed8">I = U / R   ⇔   u(t) = R · i(t)</text>
+
+          <line x1="562" y1="124" x2="628" y2="75" stroke="#64748b" stroke-width="2" />
+          <line x1="562" y1="124" x2="628" y2="135" stroke="#64748b" stroke-width="2" />
+          <line x1="562" y1="124" x2="628" y2="195" stroke="#64748b" stroke-width="2" />
+
+          <rect x="634" y="48" width="254" height="50" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="70" text-anchor="middle" font-size="11" font-weight="800">Dạng dẫn nạp G = 1/R (Siemens)</text>
+          <text x="761" y="88" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">i(t) = G · u(t)</text>
+
+          <rect x="634" y="108" width="254" height="54" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="130" text-anchor="middle" font-size="11" font-weight="800">Ohm dạng số phức AC (Chương 2)</text>
+          <text x="761" y="148" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">U̇ = Z · İ  (Z = R + jX)</text>
+
+          <rect x="634" y="172" width="254" height="50" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="194" text-anchor="middle" font-size="11" font-weight="800">Tổng quát hóa Ma trận nhiều vòng</text>
+          <text x="761" y="212" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">[U] = [Z] · [I]</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <article class="card">
+        <h3>1. Thí nghiệm lịch sử của Georg Simon Ohm</h3>
+        <ul class="concept-list">
+          <li class="concept-item">
+            Năm 1827, Ohm dùng cặp nhiệt điện (ổn định hơn pin hóa học thời đó) đo độ lệch kim nam châm qua các đoạn dây đồng dài ngắn khác nhau và chứng minh độ cản trở tỉ lệ thuận với chiều dài <em>l</em> và tỉ lệ nghịch với tiết diện <em>S</em>.
+          </li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>2. Chuẩn hóa Ký hiệu Ohm (IEEE / IEC)</h3>
+        <div class="std-box" style="margin-top:0;">
+          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong định luật Ohm chuẩn <span class="mono">u = +R&middot;i</span>, dấu <strong>(+)</strong> chỉ đúng khi mũi tên dòng <span class="mono">i</span> đi từ cực <strong>(+)</strong> sang cực <strong>(&minus;)</strong> của <span class="mono">u</span> (quy ước thụ động IEEE / IEC). Nếu chọn ngược chiều, phải viết <span class="mono">u = &minus;R&middot;i</span>!
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    function goBackLesson(e) { if (document.referrer) { e.preventDefault(); history.back(); return false; } return true; }
+    const canvas = document.getElementById("ohmCanvas");
+    const ctx = canvas.getContext("2d");
+    const st = { U: 12, l: 2.0, S: 1.0, electrons: [] };
+    for (let i = 0; i < 36; i++) {
+      st.electrons.push({ x: Math.random(), y: Math.random() * 2 - 1 });
+    }
+    function sync() {
+      st.U = parseFloat(document.getElementById("ohmUSlider").value);
+      st.l = parseFloat(document.getElementById("ohmLSlider").value);
+      st.S = parseFloat(document.getElementById("ohmSSlider").value);
+      document.getElementById("ohmUVal").textContent = st.U + " V";
+      document.getElementById("ohmLVal").textContent = st.l.toFixed(1) + " m";
+      document.getElementById("ohmSVal").textContent = st.S.toFixed(1) + " mm²";
+    }
+    ["ohmUSlider","ohmLSlider","ohmSSlider"].forEach(id => document.getElementById(id).addEventListener("input", sync));
+
+    let last = performance.now();
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H);
+
+      const rho = 2.0; // scaled resistivity
+      const R = rho * st.l / st.S;
+      const I = st.U / R;
+
+      // Wire rectangle proportional to l and S
+      const wireW = 160 + st.l * 165;
+      const wireH = 44 + st.S * 48;
+      const wx = (W - wireW) / 2;
+      const wy = H / 2 - wireH / 2;
+
+      ctx.fillStyle = `rgba(239, 68, 68, ${Math.min(0.45, I * 0.05)})`;
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.4;
+      ctx.fillRect(wx, wy, wireW, wireH);
+      ctx.strokeRect(wx, wy, wireW, wireH);
+
+      // Crystal lattice ions (+)
+      const cols = Math.floor(wireW / 44);
+      const rows = Math.max(1, Math.floor(wireH / 34));
+      ctx.fillStyle = "rgba(251, 191, 36, 0.45)";
+      for (let c = 1; c <= cols; c++) {
+        for (let r = 1; r <= rows; r++) {
+          const ix = wx + (c / (cols + 1)) * wireW;
+          const iy = wy + (r / (rows + 1)) * wireH;
+          ctx.beginPath(); ctx.arc(ix, iy, 5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Drifting electrons proportional to drift velocity (~ I / S)
+      const drift = (I / st.S) * 0.045;
+      ctx.fillStyle = "#38bdf8";
+      st.electrons.forEach((el, k) => {
+        el.x = (el.x + dt * drift) % 1;
+        const ex = wx + 8 + el.x * (wireW - 16);
+        const ey = wy + wireH / 2 + el.y * (wireH * 0.36) + Math.sin(now * 0.015 + k) * 3;
+        ctx.beginPath(); ctx.arc(ex, ey, 4, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = "#f8fafc"; ctx.font = "700 13px 'Be Vietnam Pro', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`Thanh dây dẫn dài l = ${st.l.toFixed(1)} m, tiết diện S = ${st.S.toFixed(1)} mm²`, W / 2, 30);
+      ctx.fillStyle = "#38bdf8"; ctx.font = "700 12.5px 'JetBrains Mono', monospace";
+      ctx.fillText(`R = ρ·l/S = ${R.toFixed(2)} Ω   |   I = U/R = ${I.toFixed(2)} A`, W / 2, H - 20);
+
+      document.getElementById("ohmReadout").innerHTML =
+        `<span><strong>Điện trở dây:</strong> <span class="mono">R = ${R.toFixed(2)} &Omega;</span></span>` +
+        `<span><strong>Dòng điện qua dây:</strong> <span class="mono">I = U/R = ${I.toFixed(2)} A</span></span>` +
+        `<span><strong>Nhiệt tỏa Joule:</strong> <span class="mono">P = R·I² = ${(R*I*I).toFixed(2)} W</span></span>`;
+
+      requestAnimationFrame(render);
+    }
+    sync(); requestAnimationFrame(render);
+  </script>
+</body>
+</html>

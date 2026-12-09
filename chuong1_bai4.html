@@ -783,7 +783,134 @@
     a.math-ref:focus-visible::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }  </style>
+    }  
+    /* Knowledge Graph Origin Back-Links */
+    a.origin-ref {
+      position: relative;
+      color: #0f766e;
+      text-decoration: none;
+      border-bottom: 1.5px solid #14b8a6;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    a.origin-ref:hover {
+      color: #115e59;
+      background-color: rgba(20, 184, 166, 0.14);
+    }
+    .formula-box a.origin-ref {
+      color: #5eead4;
+      border-bottom-color: #2dd4bf;
+    }
+    .formula-box a.origin-ref:hover {
+      color: #fef08a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.origin-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f766e;
+      color: #f0fdfa;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #14b8a6;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 85;
+    }
+    a.origin-ref:hover::after,
+    a.origin-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .goc-highlight {
+      animation: gocPulse 2.4s ease;
+    }
+    @keyframes gocPulse {
+      0%, 100% { box-shadow: none; }
+      20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
+    }    /* First Principles Symbol Links & Proof Chains */
+    a.fp-sym {
+      position: relative;
+      color: #b45309;
+      background: rgba(251, 191, 36, 0.14);
+      border-bottom: 1.5px dotted #d97706;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+    a.fp-sym:hover { background: rgba(251, 191, 36, 0.28); color: #78350f; }
+    .formula-box a.fp-sym {
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border-bottom-color: #fbbf24;
+    }
+    .formula-box a.fp-sym:hover { color: #ffffff; background: rgba(251, 191, 36, 0.28); }
+    a.fp-sym::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #78350f;
+      color: #fffbeb;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #f59e0b;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 90;
+    }
+    a.fp-sym:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+    details.proof-chain {
+      margin-top: 0.78rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 12px;
+      padding: 0.62rem 0.9rem;
+      font-size: 0.84rem;
+      color: #78350f;
+    }
+    details.proof-chain summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #92400e;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    details.proof-chain summary::-webkit-details-marker { display: none; }
+    details.proof-chain .proof-steps {
+      margin-top: 0.55rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed #fcd34d;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      line-height: 1.55;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -821,22 +948,30 @@
         <div class="card">
           <div class="card-title">Khi nào được coi dây dẫn là một điểm? Khi nào là đường dây dài?</div>
           <ul class="concept-list">
-            <li class="concept-item">
-              <strong>1. Mạch thông số tập trung:</strong> Các phần tử lý tưởng <em>R, L, C, M</em> được xem như gom gọn vào từng vùng riêng biệt. Dòng và áp <strong>chỉ phụ thuộc thời gian <em>t</em></strong>, sóng điện từ truyền đi gần như tức thời trong mạch.
+            <li class="concept-item" id="goc-thong-so-tap-trung">
+              <strong>1. Mạch thông số tập trung:</strong> Các <a href="chuong1_bai1.html#goc-phan-tu-ly-tuong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">phần tử lý tưởng</a> <em>R, L, C, M</em> được xem như gom gọn vào từng vùng riêng biệt. Dòng và áp <strong>chỉ phụ thuộc thời gian <em>t</em></strong>, sóng điện từ truyền đi gần như tức thời trong mạch.
               <br /><strong>Điều kiện áp dụng thực tế:</strong> <span class="mono">l<sub>max</sub> &le; 0.01 &lambda;</span>, trong đó <span class="mono">&lambda; = v / f</span> (<span class="mono">v &approx; c = 3&times;10<sup>8</sup> m/s</span>).
             </li>
-            <li class="concept-item violet">
+            <li class="concept-item violet" id="goc-thong-so-rai">
               <strong>2. Mạch thông số rải (Đường dây dài):</strong> Khi chiều dài dây so được với bước sóng (như đường dây tải điện 50 Hz dài hàng trăm km với <span class="mono">&lambda; = 6000 km</span>, hoặc dây dẫn tín hiệu cao tần dài vài chục mét), dòng và áp biến thiên theo <strong>cả không gian <em>x</em> lẫn thời gian <em>t</em></strong>: <span class="mono">i(x, t), u(x, t)</span>.
             </li>
             <li class="concept-item teal">
               <strong>Phương trình đường dây dài (<a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm riêng</a>):</strong>
-              <br /><span class="mono">&minus;&part;u/&part;x = L₀(&part;i/&part;t) + R₀&middot;i</span> &nbsp;|&nbsp; <span class="mono">&minus;&part;i/&part;x = C₀(&part;u/&part;t) + G₀&middot;u</span>
-              <br />Đây là "mô hình mạch biến tướng" nằm giữa mô hình trường và mô hình mạch.
+              <br /><span class="mono">&minus;<a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Điện áp &amp; Trường thế">&part;u</a>/&part;x = <a href="bo_tro/goc_tu_truong_faraday.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Faraday e = −dΦ/dt">L₀(&part;i/&part;t)</a> + <a href="bo_tro/goc_dinh_luat_ohm.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Định luật Ohm R = ρl/S">R₀&middot;i</a></span> &nbsp;|&nbsp; <span class="mono">&minus;&part;i/&part;x = C₀(&part;u/&part;t) + G₀&middot;u</span>
+              <br />Đây là "<a href="chuong1_bai1.html#goc-mo-hinh-mach" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mô hình mạch</a> biến tướng" nằm giữa <a href="chuong1_bai1.html#goc-mo-hinh-mach" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mô hình trường</a> và <a href="chuong1_bai1.html#goc-mo-hinh-mach" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mô hình mạch</a>.
             </li>
           </ul>
           <div class="std-box">
             <strong>Lưu ý chuẩn hóa kiến thức (<a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Transmission Line):</strong> Trong phương trình điện báo của đường dây thông số rải, các tham số <span class="mono">R₀, L₀, C₀, G₀</span> là <strong>thông số phân bố trên một đơn vị chiều dài</strong> (<span class="mono">&Omega;/m, H/m, F/m, S/m</span>), khác với thông số tổng tập trung <span class="mono">R, L, C</span>!
           </div>
+          <details class="proof-chain">
+            <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại (Maxwell + Ohm + Faraday &rarr; Đường dây dài)</summary>
+            <div class="proof-steps">
+              <span><strong>Tầng 1 (Gốc rễ):</strong> Chia đường dây thành từng lát mỏng <span class="mono">&Delta;x</span>; áp dụng định luật Ohm <span class="mono">u = (R₀&Delta;x)i</span>, Faraday <span class="mono">u<sub>L</sub> = (L₀&Delta;x)&part;i/&part;t</span> và tụ điện <span class="mono">i<sub>C</sub> = (C₀&Delta;x)&part;u/&part;t</span>.</span>
+              <span><strong>Tầng 2 (Cầu nối Giới hạn Vi phân):</strong> Chia hai vế KVL/KCL trên đoạn <span class="mono">&Delta;x</span> cho <span class="mono">&Delta;x &rarr; 0</span>.</span>
+              <span><strong>Tầng 3 (Kết quả):</strong> Hệ Phương trình Điện báo đạo hàm riêng mô tả sóng truyền dọc dây dài!</span>
+            </div>
+          </details>
         </div>
 
         <div class="lab-panel">
@@ -868,7 +1003,7 @@
     </section>
 
     <!-- ==================== SLIDE 2: LINEAR & SUPERPOSITION ==================== -->
-    <section class="slide" data-title="1.5.2 Mạch tuyến tính, Nguyên lý Xếp chồng & Tỉ lệ">
+    <section class="slide" id="goc-mach-tuyen-tinh" data-title="1.5.2 Mạch tuyến tính, Nguyên lý Xếp chồng & Tỉ lệ">
       <div class="slide-header">
         <div class="slide-kicker">Phân cảnh 2 / 5 &bull; Chia để trị bằng Nguyên lý Xếp chồng</div>
         <h2>Mạch Tuyến tính, Nguyên lý Tỉ lệ &amp; Nguyên lý Xếp chồng</h2>
@@ -878,7 +1013,7 @@
         <div class="card">
           <div class="card-title">2 Điều kiện vàng của <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Mạch Tuyến tính</a></div>
           <ul class="concept-list">
-            <li class="concept-item">
+            <li class="concept-item" id="goc-xep-chong">
               <strong>Nguyên lý Xếp chồng (Superposition):</strong> Khi nhiều kích thích <span class="mono">f₁, f₂, ..., fₙ</span> tác động đồng thời, đáp ứng tổng bằng tổng các đáp ứng khi từng kích thích tác động riêng rẽ: <span class="mono">y = y₁ + y₂ + ... + yₙ</span>.
             </li>
             <li class="concept-item teal">
@@ -886,8 +1021,8 @@
             </li>
             <li class="concept-item amber">
               <strong>Quy tắc "triệt tiêu nguồn" khi xếp chồng:</strong>
-              <br />&bull; Triệt tiêu <strong><a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn áp</a> (E = 0)</strong> &rArr; thay bằng <strong>Ngắn mạch</strong> (nối dây thẳng).
-              <br />&bull; Triệt tiêu <strong><a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> (J = 0)</strong> &rArr; thay bằng <strong>Hở mạch</strong> (cắt hở nhánh).
+              <br />&bull; Triệt tiêu <strong><a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> (E = 0)</strong> &rArr; thay bằng <strong>Ngắn mạch</strong> (nối dây thẳng).
+              <br />&bull; Triệt tiêu <strong><a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> (J = 0)</strong> &rArr; thay bằng <strong>Hở mạch</strong> (cắt hở nhánh).
             </li>
           </ul>
           <div class="note-banner">
@@ -926,14 +1061,14 @@
           </div>
 
           <div class="readout-bar" id="s2Readout">
-            <span>Dòng tổng trên <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> giữa: <strong>i = i' + i''</strong>. Hãy bấm từng chế độ bên trên để kiểm chứng trực tiếp!</span>
+            <span>Dòng tổng trên <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> giữa: <strong>i = i' + i''</strong>. Hãy bấm từng chế độ bên trên để kiểm chứng trực tiếp!</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== SLIDE 3: TIME-INVARIANT VS TIME-VARYING ==================== -->
-    <section class="slide" data-title="1.5.3 Mạch điện dừng & Không dừng; Mô hình TTD">
+    <section class="slide" id="goc-mach-dung" data-title="1.5.3 Mạch điện dừng & Không dừng; Mô hình TTD">
       <div class="slide-header">
         <div class="slide-kicker">Phân cảnh 3 / 5 &bull; Tính bất biến theo thời gian</div>
         <h2>Mạch Dừng vs. Mạch Không dừng &amp; Khái niệm Mạch TTD</h2>
@@ -948,7 +1083,7 @@
               <br />&rArr; Xảy ra khi các thông số <em>R, L, C</em> là <strong>hằng số</strong> không đổi theo thời gian.
             </li>
             <li class="concept-item red">
-              <strong>Mạch không dừng (Time-Varying):</strong> Chứa ít nhất 1 phần tử có thông số biến thiên theo thời gian (ví dụ <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> trong micro rung theo sóng âm <span class="mono">C(t)</span>, hoặc <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> biến thiên theo nhiệt độ theo thời gian <span class="mono">R(t)</span>). Khi đó trễ kích thích đi <span class="mono">&tau;</span> sẽ tạo ra đáp ứng <em>khác hình dạng</em>!
+              <strong>Mạch không dừng (Time-Varying):</strong> Chứa ít nhất 1 phần tử có thông số biến thiên theo thời gian (ví dụ <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> trong micro rung theo sóng âm <span class="mono">C(t)</span>, hoặc <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> biến thiên theo nhiệt độ theo thời gian <span class="mono">R(t)</span>). Khi đó trễ kích thích đi <span class="mono">&tau;</span> sẽ tạo ra đáp ứng <em>khác hình dạng</em>!
             </li>
             <li class="concept-item">
               <strong>Mô hình trọng tâm — Mạch TTD:</strong> Là mạch hội tụ cả 3 tính chất: <strong><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a> &ndash; Dừng &ndash; Thông số tập trung</strong>. Đây là lớp mạch phổ biến nhất, giải được bằng phương trình đại số hoặc <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vi phân</a> <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> hệ số hằng.
@@ -1131,7 +1266,7 @@
 
       <div class="quiz-box">
         <div class="quiz-card">
-          <p>Câu 1: Để triệt tiêu một <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> độc lập J khi áp dụng Nguyên lý Xếp chồng, ta phải xử lý nhánh <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> đó thế nào?</p>
+          <p>Câu 1: Để triệt tiêu một <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> độc lập J khi áp dụng Nguyên lý Xếp chồng, ta phải xử lý nhánh <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> đó thế nào?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="false">A. Nối tắt (ngắn mạch) hai đầu nguồn dòng</button>
             <button class="quiz-opt" data-correct="true">B. Cắt bỏ (hở mạch) nhánh nguồn dòng để J = 0</button>
@@ -1139,7 +1274,7 @@
           </div>
         </div>
         <div class="quiz-card">
-          <p>Câu 2: Một mạch điện chỉ gồm <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> R = 10 &Omega;, <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> có C(t) thay đổi theo thời gian và một <a href="bo_tro/bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cuộn cảm</a> L = 2 H. Mạch này thuộc loại nào?</p>
+          <p>Câu 2: Một mạch điện chỉ gồm <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> R = 10 &Omega;, <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> có C(t) thay đổi theo thời gian và một <a href="chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cuộn cảm</a> L = 2 H. Mạch này thuộc loại nào?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="false">A. Tuyến tính và dừng (TTD)</button>
             <button class="quiz-opt" data-correct="true">B. Tuyến tính nhưng KHÔNG DỪNG</button>
@@ -1204,9 +1339,9 @@
             <span class="exercise-diff">Hệ thống 2 nguồn độc lập</span>
           </div>
           <p class="exercise-prompt">
-            Một mạch điện <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> hộp đen có hai nguồn kích thích độc lập là <a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn áp</a> <span class="mono">E₁</span> và <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> <span class="mono">J₂</span>. Người ta thực hiện 2 phép đo dòng điện <span class="mono">I<sub>tải</sub></span> qua một nhánh cố định:
-            <br />&bull; Khi <span class="mono">E₁ = 24 V</span> và <span class="mono">J₂ = 0</span> (hở mạch <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a>): đo được <span class="mono">I<sub>tải</sub> = +6 A</span>.
-            <br />&bull; Khi <span class="mono">E₁ = 0</span> (ngắn mạch <a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn áp</a>) và <span class="mono">J₂ = 4 A</span>: đo được <span class="mono">I<sub>tải</sub> = &minus;2 A</span>.
+            Một mạch điện <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> hộp đen có hai nguồn kích thích độc lập là <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> <span class="mono">E₁</span> và <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> <span class="mono">J₂</span>. Người ta thực hiện 2 phép đo <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> <span class="mono">I<sub>tải</sub></span> qua một nhánh cố định:
+            <br />&bull; Khi <span class="mono">E₁ = 24 V</span> và <span class="mono">J₂ = 0</span> (hở mạch <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a>): đo được <span class="mono">I<sub>tải</sub> = +6 A</span>.
+            <br />&bull; Khi <span class="mono">E₁ = 0</span> (ngắn mạch <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a>) và <span class="mono">J₂ = 4 A</span>: đo được <span class="mono">I<sub>tải</sub> = &minus;2 A</span>.
             <br />a) Tính <span class="mono">I<sub>tải</sub></span> khi cấp đồng thời <span class="mono">E₁ = 36 V</span> và <span class="mono">J₂ = 10 A</span>.
             <br />b) Giữ nguyên <span class="mono">J₂ = 10 A</span>, muốn triệt tiêu hoàn toàn dòng qua tải (<span class="mono">I<sub>tải</sub> = 0 A</span>) thì phải chỉnh <span class="mono">E₁</span> bằng bao nhiêu Vôn?
           </p>
@@ -1305,7 +1440,7 @@
             <p>&bull; Số <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a> bước sóng dọc theo cáp dài 30 m: <span class="mono">N = l / &lambda; = 30 / 2 = <strong>15 bước sóng</strong></span>!</p>
             <p><strong>b) Thời gian trễ &amp; Kết luận mô hình:</strong></p>
             <p>&bull; Thời gian truyền từ đầu tới cuối cáp: <span class="mono">&Delta;t = l / v = 30 / (2&times;10<sup>8</sup>) = <strong>150 ns</strong></span> (trong khi 1 <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a> sóng chỉ dài <span class="mono">T = 1/f = 10 ns</span>, tức trễ tới 15 <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a>!).</p>
-            <p>&bull; Tại cùng một thời điểm <em>t</em>, điện áp ở các vị trí <em>x</em> khác nhau dọc theo dây có độ lớn và dấu khác nhau hoàn toàn. Vì vậy không thể coi cả sợi dây là 1 điểm, mà bắt buộc phải dùng <strong>mô hình thông số rải (đường dây dài)</strong> với <span class="mono">u(x, t)</span> và <span class="mono">i(x, t)</span>.</p>
+            <p>&bull; Tại cùng một thời điểm <em>t</em>, <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ở các vị trí <em>x</em> khác nhau dọc theo dây có độ lớn và dấu khác nhau hoàn toàn. Vì vậy không thể coi cả sợi dây là 1 điểm, mà bắt buộc phải dùng <strong>mô hình thông số rải (đường dây dài)</strong> với <span class="mono">u(x, t)</span> và <span class="mono">i(x, t)</span>.</p>
           </div>
         </article>
       </div>
@@ -1783,6 +1918,24 @@
       const open = box.classList.toggle("open");
       btn.textContent = open ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết";
     }
+
+    function activateHashTarget() {
+      if (!window.location.hash) return;
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (!target) return;
+      const slideEl = target.closest(".slide");
+      if (slideEl) {
+        const slideIdx = Array.from(document.querySelectorAll(".slide")).indexOf(slideEl);
+        if (slideIdx >= 0 && typeof goToSlide === "function") goToSlide(slideIdx);
+      }
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("goc-highlight");
+        setTimeout(() => target.classList.remove("goc-highlight"), 2500);
+      }, 90);
+    }
+    window.addEventListener("hashchange", activateHashTarget);
+    activateHashTarget();
 
     if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
   </script>

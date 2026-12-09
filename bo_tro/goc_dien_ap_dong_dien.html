@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gốc rễ Nhân loại #1: Điện tích q, Công A, Điện áp U &amp; Dòng điện I | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
+      --text: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+      --teal: #0d9488; --teal-soft: #f0fdfa;
+      --amber: #d97706; --amber-soft: #fffbeb;
+      --red: #dc2626; --violet: #7c3aed; --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px; --radius-md: 12px; --max-w: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 4rem; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.72rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); padding: 0.4rem 0.85rem; border-radius: 999px; text-decoration: none; border: 1px solid #bfdbfe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .chapter-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: #0f766e; color: #fff; padding: 0.24rem 0.6rem; border-radius: 6px; }
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.55rem; }
+    .lesson-title-bar h1 { font-size: 0.96rem; font-weight: 700; }
+    .hub-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .hub-tab { font-size: 0.74rem; font-weight: 600; text-decoration: none; color: var(--text-muted); background: var(--surface-soft); padding: 0.32rem 0.62rem; border-radius: 999px; }
+    .hub-tab.active { background: #0f766e; color: #fff; }
+    .stage { max-width: var(--max-w); margin: 1.5rem auto 0; padding: 0 1.25rem; display: flex; flex-direction: column; gap: 1.35rem; }
+    .hero-banner { background: linear-gradient(135deg, #0f172a 0%, #0f766e 55%, #1d4ed8 100%); color: #fff; border-radius: var(--radius-lg); padding: 1.65rem 1.75rem; box-shadow: var(--shadow-md); }
+    .hero-kicker { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #99f6e4; margin-bottom: 0.35rem; }
+    .hero-banner h2 { font-size: clamp(1.38rem, 2.8vw, 1.92rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .hero-banner p { font-size: 0.94rem; color: #e2e8f0; max-width: 82ch; }
+    .lab-panel, .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; box-shadow: var(--shadow-sm); }
+    .lab-panel { box-shadow: var(--shadow-md); }
+    .lab-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .lab-title, .card h3 { font-size: 1.04rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
+    .card h3 { margin-bottom: 0.75rem; }
+    .lab-badge { font-size: 0.74rem; font-weight: 700; color: var(--teal); background: var(--teal-soft); border: 1px solid #99f6e4; padding: 0.25rem 0.65rem; border-radius: 999px; }
+    .canvas-wrap, .svg-tree-wrap { width: 100%; background: #0f172a; border-radius: var(--radius-md); border: 1px solid #1e293b; overflow: hidden; }
+    .svg-tree-wrap { background: #f8fafc; border-color: var(--border); }
+    canvas, .svg-tree-wrap svg { display: block; width: 100%; height: auto; }
+    .player-controls { margin-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; justify-content: space-between; background: var(--surface-soft); padding: 0.75rem 0.95rem; border-radius: var(--radius-md); }
+    .btn-action { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 0.45rem 0.85rem; border-radius: 10px; cursor: pointer; }
+    .btn-action.primary { background: #0f766e; border-color: #0f766e; color: #fff; }
+    .slider-grid { margin-top: 0.85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; background: var(--surface-soft); padding: 0.9rem; border-radius: var(--radius-md); }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .slider-item input[type="range"] { width: 100%; accent-color: #0f766e; cursor: pointer; }
+    .readout-bar { margin-top: 0.85rem; padding: 0.78rem 1rem; border-radius: 10px; background: var(--teal-soft); border: 1px solid #99f6e4; font-size: 0.86rem; color: #115e59; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: space-between; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .concept-item { background: var(--surface-soft); border-left: 4px solid var(--teal); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 0.75rem 0.95rem; font-size: 0.89rem; }
+    .concept-item.blue { border-left-color: var(--primary); }
+    .concept-item.amber { border-left-color: var(--amber); }
+    .std-box { margin-top: 0.85rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-md); background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--violet); color: #4c1d95; font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);"><span>&larr;</span> Quay lại bài học</a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Gốc rễ Nhân loại #1</span>
+          <h1>Điện tích q &bull; Công A &bull; Điện áp U &bull; Dòng I</h1>
+        </div>
+      </div>
+      <nav class="hub-tabs" aria-label="Kho Gốc rễ Nhân loại">
+        <a href="goc_dien_ap_dong_dien.html" class="hub-tab active">1. U &amp; I</a>
+        <a href="goc_cong_suat_nang_luong.html" class="hub-tab">2. P &amp; W</a>
+        <a href="goc_dinh_luat_ohm.html" class="hub-tab">3. Ohm &amp; R</a>
+        <a href="goc_bao_toan_nang_luong.html" class="hub-tab">4. Bảo toàn</a>
+        <a href="goc_tu_truong_faraday.html" class="hub-tab">5. Faraday &amp; L</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab">Quy chuẩn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Tầng 1: Gốc Rễ Tri thức Nhân loại (First Principles) &bull; Coulomb (1785) &ndash; Volta (1800) &ndash; Amp&egrave;re (1820)</div>
+      <h2>Vì sao Điện áp đo bằng Công trên một Điện tích (U = A/q) và Dòng điện là Tốc độ dòng chảy (I = dq/dt)?</h2>
+      <p>
+        Trước khi có bất kỳ mạch điện nào, nhân loại bắt đầu từ Cơ học: đẩy một vật đi quãng đường <span class="mono">s</span> bằng lực <span class="mono">F</span> sinh ra <strong>Công cơ học <span class="mono">A = F&middot;s</span></strong>. Khi đặt một hạt điện tích <span class="mono">q</span> vào điện trường, lực Coulomb đẩy nó đi tạo ra công &mdash; chia công đó cho lượng điện tích ta được <strong>Hiệu điện thế (Điện áp) U</strong>!
+      </p>
+    </section>
+
+    <!-- ANIMATION: COULOMB FORCE, WORK A = qEd, AND CHARGE FLOW I = dq/dt -->
+    <section class="lab-panel" id="mo-phong-goc-ui">
+      <div class="lab-header">
+        <div class="lab-title">Hoạt hình Nguyên thủy: Điện trường đẩy Điện tích +q Sinh công A &amp; Lưu lượng I = dq/dt</div>
+        <span class="lab-badge">HTML5 Canvas &bull; 60 FPS</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="uiCanvas" width="960" height="340" aria-label="Mô phỏng điện tích dịch chuyển trong điện trường sinh công cơ học và tạo dòng điện"></canvas>
+      </div>
+      <div class="player-controls">
+        <div>
+          <button class="btn-action primary" id="uiPlayBtn">Tạm dừng dòng điện tích</button>
+          <button class="btn-action" id="uiResetBtn">Đếm lại điện tích Q = 0</button>
+        </div>
+        <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">Kéo cường độ điện trường E hoặc điện tích q để thấy Công A &amp; Dòng I biến đổi!</span>
+      </div>
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="uiFieldSlider"><span>Cường độ điện trường E</span><span class="mono" id="uiFieldVal">12 V/m</span></label>
+          <input type="range" id="uiFieldSlider" min="3" max="24" step="3" value="12" />
+        </div>
+        <div class="slider-item">
+          <label for="uiDistSlider"><span>Khoảng cách d giữa A và B</span><span class="mono" id="uiDistVal">1.0 m</span></label>
+          <input type="range" id="uiDistSlider" min="0.5" max="2.0" step="0.25" value="1.0" />
+        </div>
+        <div class="slider-item">
+          <label for="uiQSlider"><span>Điện tích mỗi hạt q</span><span class="mono" id="uiQVal">2.0 C</span></label>
+          <input type="range" id="uiQSlider" min="0.5" max="4.0" step="0.5" value="2.0" />
+        </div>
+      </div>
+      <div class="readout-bar" id="uiReadout"><span>Đang mô phỏng...</span></div>
+    </section>
+
+    <!-- FORMULA GENEALOGY TREE SVG -->
+    <section class="card" id="pha-he-ui">
+      <h3>Sơ đồ Phả hệ Công thức: Từ Lực &amp; Công Cơ học đến Điện áp, Dòng điện &amp; Tụ điện</h3>
+      <div class="svg-tree-wrap">
+        <svg viewBox="0 0 920 270" aria-label="Sơ đồ phả hệ công thức của Điện áp và Dòng điện">
+          <rect width="920" height="270" fill="#f8fafc" />
+          <!-- Tier bands -->
+          <rect x="14" y="14" width="250" height="242" rx="12" fill="#f0fdfa" stroke="#99f6e4" />
+          <text x="139" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">TẦNG 1: GỐC RỄ NHÂN LOẠI</text>
+          <rect x="294" y="14" width="290" height="242" rx="12" fill="#eff6ff" stroke="#bfdbfe" />
+          <text x="439" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">TẦNG 2: CẦU NỐI TOÁN – LÝ</text>
+          <rect x="614" y="14" width="292" height="242" rx="12" fill="#f5f3ff" stroke="#ddd6fe" />
+          <text x="760" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">TẦNG 3: CÔNG THỨC MẠCH ĐIỆN</text>
+
+          <!-- Tier 1 boxes -->
+          <rect x="30" y="54" width="218" height="54" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" />
+          <text x="139" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Công cơ học &amp; Lực Coulomb</text>
+          <text x="139" y="96" text-anchor="middle" font-size="11" font-family="monospace" fill="#0f766e">A = F·s = q·E·d (Joule)</text>
+
+          <rect x="30" y="156" width="218" height="54" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" />
+          <text x="139" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Bảo toàn Điện tích q</text>
+          <text x="139" y="198" text-anchor="middle" font-size="11" font-family="monospace" fill="#0f766e">q = N·e (Coulomb - C)</text>
+
+          <!-- Arrows T1 -> T2 -->
+          <line x1="248" y1="81" x2="310" y2="81" stroke="#64748b" stroke-width="2" />
+          <polygon points="316,81 307,76.5 307,85.5" fill="#64748b" />
+          <line x1="248" y1="183" x2="310" y2="183" stroke="#64748b" stroke-width="2" />
+          <polygon points="316,183 307,178.5 307,187.5" fill="#64748b" />
+
+          <!-- Tier 2 boxes -->
+          <rect x="316" y="54" width="246" height="56" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+          <text x="439" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Chia cho điện tích (+1 C)</text>
+          <text x="439" y="96" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="#1d4ed8">u_AB = dA/dq = −∫ E·dl (V)</text>
+
+          <rect x="316" y="156" width="246" height="56" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+          <text x="439" y="178" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Lấy đạo hàm theo thời gian</text>
+          <text x="439" y="198" text-anchor="middle" font-size="11.5" font-family="monospace" font-weight="700" fill="#1d4ed8">i(t) = dq(t)/dt (Ampere)</text>
+
+          <!-- Arrows T2 -> T3 -->
+          <line x1="562" y1="81" x2="628" y2="81" stroke="#64748b" stroke-width="2" />
+          <polygon points="634,81 625,76.5 625,85.5" fill="#64748b" />
+          <line x1="562" y1="183" x2="628" y2="183" stroke="#64748b" stroke-width="2" />
+          <polygon points="634,183 625,178.5 625,187.5" fill="#64748b" />
+          <line x1="562" y1="100" x2="632" y2="128" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+
+          <!-- Tier 3 boxes -->
+          <rect x="634" y="48" width="254" height="58" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Tính đối xứng &amp; Thế điện áp</text>
+          <text x="761" y="90" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">u_AB = φ_A − φ_B = −u_BA</text>
+
+          <rect x="634" y="116" width="254" height="58" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Tích hợp q = C·u với i = dq/dt</text>
+          <text x="761" y="158" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">i_C(t) = C · du_C(t)/dt</text>
+
+          <rect x="634" y="184" width="254" height="58" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="206" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Tích phân lịch sử dòng chảy</text>
+          <text x="761" y="226" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">q(t) = q(t₀) + ∫ i(τ)dτ</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <article class="card">
+        <h3>1. Lịch sử &amp; Bản chất Sơ khai của Điện áp (U)</h3>
+        <ul class="concept-list">
+          <li class="concept-item">
+            <strong>Từ lực tĩnh điện đến Vôn (Volta, 1800):</strong> Alessandro Volta chế tạo pin điện hóa đầu tiên và nhận ra hai cực kim loại khác nhau tạo ra một "áp lực đẩy điện tích". Sau này người ta định nghĩa chuẩn hóa: <strong>1 Vôn</strong> là hiệu điện thế giữa hai điểm nếu dịch chuyển <strong>+1 Coulomb</strong> điện tích giữa chúng thực hiện đúng <strong>1 Joule</strong> công cơ học (<span class="mono">1 V = 1 J/C</span>).
+          </li>
+        </ul>
+        <div class="std-box">
+          <strong>Lưu ý chuẩn hóa kiến thức (IEEE &amp; IEC):</strong> Dấu hiệu điện thế trong trường tĩnh điện là tích phân đường công: <span class="mono">u<sub>AB</sub> = &phi;<sub>A</sub> &minus; &phi;<sub>B</sub> = &int;<sub>A</sub><sup>B</sup> E&middot;dl</span>. Vì lực điện trường là lực thế (giống trọng lực khi leo núi), công dịch chuyển không phụ thuộc đường đi mà chỉ phụ thuộc điểm đầu A và điểm cuối B!
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>2. Bản chất Sơ khai của Dòng điện (I)</h3>
+        <ul class="concept-list">
+          <li class="concept-item blue">
+            <strong>Từ dòng chảy thủy lực đến Ampe (Amp&egrave;re, 1820):</strong> Giống như đo lưu lượng nước bằng số lít chảy qua tiết diện ống mỗi giây, Andr&eacute;-Marie Amp&egrave;re định nghĩa cường độ dòng điện là lượng điện tích xuyên qua tiết diện dây dẫn trong một giây (<span class="mono">1 A = 1 C/s</span>). Với dòng thay đổi theo thời gian, lấy giới hạn cực nhỏ <span class="mono">&Delta;t &rarr; 0</span> ta thu được đạo hàm <span class="mono">i(t) = dq/dt</span>.
+          </li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    function goBackLesson(e) {
+      if (document.referrer) { e.preventDefault(); history.back(); return false; }
+      return true;
+    }
+    const canvas = document.getElementById("uiCanvas");
+    const ctx = canvas.getContext("2d");
+    const st = { playing: true, E: 12, d: 1.0, q: 2.0, totalQ: 0, particles: [] };
+
+    for (let i = 0; i < 12; i++) {
+      st.particles.push({ x: 140 + (i * 58), y: 120 + ((i % 3) - 1) * 44 });
+    }
+
+    document.getElementById("uiPlayBtn").addEventListener("click", function() {
+      st.playing = !st.playing;
+      this.textContent = st.playing ? "Tạm dừng dòng điện tích" : "Phát tiếp";
+    });
+    document.getElementById("uiResetBtn").addEventListener("click", () => { st.totalQ = 0; });
+
+    function sync() {
+      st.E = parseFloat(document.getElementById("uiFieldSlider").value);
+      st.d = parseFloat(document.getElementById("uiDistSlider").value);
+      st.q = parseFloat(document.getElementById("uiQSlider").value);
+      document.getElementById("uiFieldVal").textContent = st.E + " V/m";
+      document.getElementById("uiDistVal").textContent = st.d.toFixed(2) + " m";
+      document.getElementById("uiQVal").textContent = st.q.toFixed(1) + " C";
+    }
+    ["uiFieldSlider","uiDistSlider","uiQSlider"].forEach(id => document.getElementById(id).addEventListener("input", sync));
+
+    let last = performance.now();
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+
+      const U = st.E * st.d;
+      const F = st.q * st.E;
+      const A = F * st.d;
+      const spd = 28 + st.E * 7.5;
+      const gateX = 560;
+
+      if (st.playing) {
+        st.particles.forEach(p => {
+          const prevX = p.x;
+          p.x += dt * spd;
+          if (prevX < gateX && p.x >= gateX) st.totalQ += st.q;
+          if (p.x > 820) p.x = 130;
+        });
+      }
+
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H);
+
+      // Plates A (+) left, B (-) right
+      ctx.fillStyle = "#ef4444"; ctx.fillRect(90, 48, 20, 224);
+      ctx.fillStyle = "#3b82f6"; ctx.fillRect(830, 48, 20, 224);
+      ctx.fillStyle = "#fca5a5"; ctx.font = "800 13px 'Be Vietnam Pro', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Cực A (+)", 100, 36);
+      ctx.fillStyle = "#93c5fd";
+      ctx.fillText("Cực B (−)", 840, 36);
+
+      // Electric field lines
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.22)"; ctx.lineWidth = 2;
+      for (let ry = 76; ry <= 244; ry += 42) {
+        ctx.beginPath(); ctx.moveTo(120, ry); ctx.lineTo(820, ry); ctx.stroke();
+        ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
+        ctx.beginPath(); ctx.moveTo(475, ry); ctx.lineTo(463, ry - 5); ctx.lineTo(463, ry + 5); ctx.fill();
+      }
+      ctx.fillStyle = "#38bdf8"; ctx.font = "600 12px 'JetBrains Mono', monospace";
+      ctx.fillText(`Điện trường E = ${st.E} V/m  |  Quãng đường d = ${st.d.toFixed(2)} m`, 470, 294);
+
+      // Cross-section gate for dq/dt
+      ctx.strokeStyle = "#2dd4bf"; ctx.setLineDash([6, 4]); ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(gateX, 46); ctx.lineTo(gateX, 272); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#5eead4"; ctx.font = "700 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText(`Mặt cắt đếm I = dq/dt`, gateX, 36);
+
+      // Positive charges +q moving right
+      st.particles.forEach(p => {
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath(); ctx.arc(p.x, p.y + 40, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.font = "800 11px 'JetBrains Mono', monospace";
+        ctx.fillText("+", p.x, p.y + 44);
+      });
+
+      const currentEst = (st.q * 12 * spd) / (820 - 130);
+      document.getElementById("uiReadout").innerHTML =
+        `<span><strong>Lực điện Coulomb:</strong> <span class="mono">F = q·E = ${F.toFixed(1)} N</span></span>` +
+        `<span><strong>Công đẩy +q:</strong> <span class="mono">A = F·d = ${A.toFixed(1)} J</span></span>` +
+        `<span><strong>Điện áp U = A/q:</strong> <span class="mono">${U.toFixed(1)} V</span></span>` +
+        `<span><strong>Đã qua mặt cắt:</strong> <span class="mono">${st.totalQ.toFixed(1)} C</span> (I &approx; <span class="mono">${currentEst.toFixed(1)} A</span>)</span>`;
+
+      requestAnimationFrame(render);
+    }
+
+    sync();
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

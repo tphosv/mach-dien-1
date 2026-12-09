@@ -1,0 +1,215 @@
+{
+  "version": "1.0",
+  "description": "Danh mục truy nguyên kiến thức gốc rễ (Knowledge Graph Back-Linking) cho khóa học Mạch điện 1",
+  "tooltip": "Nhấn để quay về bài học gốc giảng giải khái niệm này",
+  "entries": [
+    {
+      "id": "goc-mo-hinh-mach",
+      "concept": "Mô hình mạch điện & Điều kiện bước sóng",
+      "file": "chuong1_bai1.html",
+      "anchor": "#goc-mo-hinh-mach",
+      "keywords": ["mô hình mạch điện", "mô hình mạch", "mô hình trường"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-dien-ap",
+      "concept": "Điện áp u(t) & Quy ước dấu uAB",
+      "file": "chuong1_bai1.html",
+      "anchor": "#goc-dien-ap",
+      "keywords": ["điện áp hiệu dụng", "điện áp tức thời", "hiệu điện thế", "điện áp"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-dong-dien",
+      "concept": "Dòng điện i(t) & Chiều dương tùy chọn",
+      "file": "chuong1_bai1.html",
+      "anchor": "#goc-dong-dien",
+      "keywords": ["cường độ dòng điện", "dòng điện tức thời", "dòng điện hiệu dụng", "dòng điện"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-phan-tu-ly-tuong",
+      "concept": "Phần tử mạch lý tưởng (R, L, C, e, j)",
+      "file": "chuong1_bai1.html",
+      "anchor": "#goc-phan-tu-ly-tuong",
+      "keywords": ["phần tử mạch lý tưởng", "phần tử lý tưởng"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-so-do-thay-the",
+      "concept": "Sơ đồ thay thế & Sơ đồ mạch",
+      "file": "chuong1_bai1.html",
+      "anchor": "#goc-so-do-thay-the",
+      "keywords": ["sơ đồ thay thế"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-dien-tro",
+      "concept": "Điện trở R, Điện dẫn G & Đặc tuyến V-A",
+      "file": "chuong1_bai2.html",
+      "anchor": "#goc-dien-tro",
+      "keywords": ["điện trở", "điện dẫn", "đặc tuyến V-A"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-dinh-luat-ohm",
+      "concept": "Định luật Ohm (u = R·i)",
+      "file": "chuong1_bai2.html",
+      "anchor": "#goc-dinh-luat-ohm",
+      "keywords": ["định luật Ohm"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-tu-dien",
+      "concept": "Tụ điện / Phần tử Điện dung C",
+      "file": "chuong1_bai2.html",
+      "anchor": "#goc-tu-dien",
+      "keywords": ["tụ điện", "điện dung", "dung kháng"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-cuon-cam",
+      "concept": "Cuộn cảm / Phần tử Điện cảm L",
+      "file": "chuong1_bai2.html",
+      "anchor": "#goc-cuon-cam",
+      "keywords": ["cuộn cảm", "cuộn dây", "điện cảm", "cảm kháng"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-nguon-ap",
+      "concept": "Nguồn áp độc lập & Nguồn áp thực",
+      "file": "chuong1_bai2.html",
+      "anchor": "#goc-nguon-ap",
+      "keywords": ["nguồn điện áp", "nguồn áp"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-nguon-dong",
+      "concept": "Nguồn dòng độc lập & Nguồn dòng thực",
+      "file": "chuong1_bai2.html",
+      "anchor": "#goc-nguon-dong",
+      "keywords": ["nguồn dòng điện", "nguồn dòng"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-nguon-phu-thuoc",
+      "concept": "4 loại Nguồn phụ thuộc (VCVS, VCCS, CCVS, CCCS)",
+      "file": "chuong1_bai2.html",
+      "anchor": "#goc-nguon-phu-thuoc",
+      "keywords": ["nguồn phụ thuộc", "Transistor", "Op-Amp", "MOSFET", "BJT"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-ho-cam",
+      "concept": "Ghép Hỗ cảm M, Quy ước dấu chấm & Biến áp lý tưởng",
+      "file": "chuong1_bai2.html",
+      "anchor": "#goc-ho-cam",
+      "keywords": ["hệ số hỗ cảm", "biến áp lý tưởng", "ghép hỗ cảm", "hỗ cảm"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-cong-suat",
+      "concept": "Công suất tức thời p(t) & Năng lượng W",
+      "file": "chuong1_bai3.html",
+      "anchor": "#goc-cong-suat",
+      "keywords": ["công suất tức thời", "công suất tác dụng", "công suất hấp thu", "công suất phát", "công suất"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-quy-uoc-thu-dong",
+      "concept": "Quy ước Thụ động (Passive Sign Convention)",
+      "file": "chuong1_bai3.html",
+      "anchor": "#goc-quy-uoc-thu-dong",
+      "keywords": ["quy ước thụ động"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-nang-luong-rlc",
+      "concept": "Năng lượng trên R, C, L",
+      "file": "chuong1_bai3.html",
+      "anchor": "#goc-nang-luong-rlc",
+      "keywords": ["năng lượng từ trường", "năng lượng điện trường"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-thu-dong-tich-cuc",
+      "concept": "Phần tử Thụ động vs Phần tử Tích cực",
+      "file": "chuong1_bai3.html",
+      "anchor": "#goc-thu-dong-tich-cuc",
+      "keywords": ["phần tử thụ động", "phần tử tích cực"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-thong-so-tap-trung",
+      "concept": "Mạch thông số tập trung",
+      "file": "chuong1_bai4.html",
+      "anchor": "#goc-thong-so-tap-trung",
+      "keywords": ["mạch thông số tập trung", "thông số tập trung"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-thong-so-rai",
+      "concept": "Mạch thông số rải (Đường dây dài)",
+      "file": "chuong1_bai4.html",
+      "anchor": "#goc-thong-so-rai",
+      "keywords": ["mạch thông số rải", "thông số rải", "đường dây dài"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-mach-tuyen-tinh",
+      "concept": "Mạch tuyến tính & Nguyên lý Tỉ lệ",
+      "file": "chuong1_bai4.html",
+      "anchor": "#goc-mach-tuyen-tinh",
+      "keywords": ["mạch tuyến tính", "nguyên lý tỉ lệ", "tính chất tỷ lệ"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-xep-chong",
+      "concept": "Nguyên lý Xếp chồng (Superposition)",
+      "file": "chuong1_bai4.html",
+      "anchor": "#goc-xep-chong",
+      "keywords": ["nguyên lý xếp chồng", "xếp chồng"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-mach-dung",
+      "concept": "Mạch dừng (Time-Invariant) & Mạch TTD",
+      "file": "chuong1_bai4.html",
+      "anchor": "#goc-mach-dung",
+      "keywords": ["mạch không dừng", "mạch dừng", "mạch TTD"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-nhanh-nut",
+      "concept": "Cấu trúc Nhánh & Nút trong đồ thị mạch",
+      "file": "chuong1_bai5.html",
+      "anchor": "#goc-nhanh-nut",
+      "keywords": ["nút và nhánh", "mặt kín S"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-vong-mat-luoi",
+      "concept": "Vòng & Mắt lưới (Mesh) của mạch phẳng",
+      "file": "chuong1_bai5.html",
+      "anchor": "#goc-vong-mat-luoi",
+      "keywords": ["dòng mắt lưới", "mắt lưới", "mạch phẳng"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-kcl",
+      "concept": "Định luật Kirchhoff 1 (KCL)",
+      "file": "chuong1_bai5.html",
+      "anchor": "#goc-kcl",
+      "keywords": ["KCL", "Kirchhoff 1", "Định luật Kirchhoff"],
+      "caseSensitive": false
+    },
+    {
+      "id": "goc-kvl",
+      "concept": "Định luật Kirchhoff 2 (KVL)",
+      "file": "chuong1_bai5.html",
+      "anchor": "#goc-kvl",
+      "keywords": ["KVL", "Kirchhoff 2"],
+      "caseSensitive": false
+    }
+  ]
+}

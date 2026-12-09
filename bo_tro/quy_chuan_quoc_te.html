@@ -400,6 +400,63 @@
     a.math-ref:focus-visible::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }  
+    /* Knowledge Graph Origin Back-Links */
+    a.origin-ref {
+      position: relative;
+      color: #0f766e;
+      text-decoration: none;
+      border-bottom: 1.5px solid #14b8a6;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    a.origin-ref:hover {
+      color: #115e59;
+      background-color: rgba(20, 184, 166, 0.14);
+    }
+    .formula-box a.origin-ref {
+      color: #5eead4;
+      border-bottom-color: #2dd4bf;
+    }
+    .formula-box a.origin-ref:hover {
+      color: #fef08a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.origin-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f766e;
+      color: #f0fdfa;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #14b8a6;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 85;
+    }
+    a.origin-ref:hover::after,
+    a.origin-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .goc-highlight {
+      animation: gocPulse 2.4s ease;
+    }
+    @keyframes gocPulse {
+      0%, 100% { box-shadow: none; }
+      20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
     }  </style>
 </head>
 <body>
@@ -435,7 +492,7 @@
       <div class="hero-kicker">Kho Bách khoa Bổ trợ &bull; Hệ thống Quy chuẩn Kỹ thuật Điện Toàn cầu</div>
       <h2>Vì sao Điện trở lúc vẽ hình chữ nhật, lúc vẽ đường ziczac?</h2>
       <p>
-        Khi đọc tài liệu Việt Nam, Nga, Châu Âu hay Mỹ, bạn sẽ bắt gặp ký hiệu linh kiện, chữ cái chỉ số nút/nhánh và thậm chí chiều mũi tên điện áp hơi khác nhau. Đó là do sự tồn tại song song của hai hệ quy chuẩn lớn nhất thế giới: <strong>IEC (Châu Âu &amp; Quốc tế)</strong> và <strong>IEEE/ANSI (Bắc Mỹ)</strong>, cùng chuẩn <strong>GOST (Nga)</strong> và <strong>TCVN (Việt Nam)</strong>.
+        Khi đọc tài liệu Việt Nam, Nga, Châu Âu hay Mỹ, bạn sẽ bắt gặp ký hiệu linh kiện, chữ cái chỉ số nút/nhánh và thậm chí chiều mũi tên <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> hơi khác nhau. Đó là do sự tồn tại song song của hai hệ quy chuẩn lớn nhất thế giới: <strong>IEC (Châu Âu &amp; Quốc tế)</strong> và <strong>IEEE/ANSI (Bắc Mỹ)</strong>, cùng chuẩn <strong>GOST (Nga)</strong> và <strong>TCVN (Việt Nam)</strong>.
       </p>
       <div class="quick-anchors">
         <a href="#so-sanh-dong" class="anchor-pill">Đối chiếu Ký hiệu Trực quan</a>
@@ -469,7 +526,7 @@
       </div>
 
       <div class="readout-bar" id="stdReadout">
-        <span><strong>Mẹo nhận diện nhanh:</strong> <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a> chữ nhật + mũi tên điện áp &rArr; Chuẩn <strong>IEC/TCVN/GOST</strong>; <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a> ziczac + dấu (+)/(&minus;) &rArr; Chuẩn <strong>IEEE/ANSI</strong>!</span>
+        <span><strong>Mẹo nhận diện nhanh:</strong> <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> chữ nhật + mũi tên <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> &rArr; Chuẩn <strong>IEC/TCVN/GOST</strong>; <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> ziczac + dấu (+)/(&minus;) &rArr; Chuẩn <strong>IEEE/ANSI</strong>!</span>
       </div>
     </section>
 
@@ -494,17 +551,17 @@
         <h3><span class="tag-dot" style="background:var(--primary);"></span> 2. Hệ Bắc Mỹ &amp; Hệ Nga / Liên Xô cũ</h3>
         <ul class="concept-list">
           <li class="concept-item" id="ieee">
-            <strong>IEEE (Institute of Electrical and Electronics Engineers &ndash; Viện Kỹ sư Điện &amp; Điện tử Mỹ):</strong> Chuẩn chi phối tài liệu kỹ thuật Mỹ, Anh ngữ quốc tế và các bài báo khoa học. Quy chuẩn <strong>IEEE Std 315</strong> (hợp tác với ANSI Y32.2) dùng <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> đường <strong>ziczac</strong>, <a href="bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cuộn cảm</a> vòng cung, <a href="bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> một bản cong/thẳng, <span class="mono">n</span> nút (nodes) và <span class="mono">b</span> nhánh (branches).
+            <strong>IEEE (Institute of Electrical and Electronics Engineers &ndash; Viện Kỹ sư Điện &amp; Điện tử Mỹ):</strong> Chuẩn chi phối tài liệu kỹ thuật Mỹ, Anh ngữ quốc tế và các bài báo khoa học. Quy chuẩn <strong>IEEE Std 315</strong> (hợp tác với ANSI Y32.2) dùng <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> đường <strong>ziczac</strong>, <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cuộn cảm</a> vòng cung, <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> một bản cong/thẳng, <span class="mono">n</span> nút (nodes) và <span class="mono">b</span> nhánh (branches).
           </li>
           <li class="concept-item violet" id="ansi">
-            <strong>ANSI (American National Standards Institute) &amp; <span id="nema">NEMA</span> (Hiệp hội Các nhà Sản xuất Điện Quốc gia Mỹ):</strong> Quy chuẩn bản vẽ công nghiệp Bắc Mỹ, điện áp lưới 120V/60Hz và cấp bảo vệ vỏ tủ điện NEMA.
+            <strong>ANSI (American National Standards Institute) &amp; <span id="nema">NEMA</span> (Hiệp hội Các nhà Sản xuất Điện Quốc gia Mỹ):</strong> Quy chuẩn bản vẽ công nghiệp Bắc Mỹ, <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> lưới 120V/60Hz và cấp bảo vệ vỏ tủ điện NEMA.
           </li>
           <li class="concept-item red" id="gost">
-            <strong>GOST (ГОСТ &ndash; Государственный стандарт, Nga / Liên Xô cũ):</strong> Hệ tiêu chuẩn kỹ thuật Nga (như <span class="mono">ГОСТ 2.721–2.755</span>). Rất gần với IEC (cũng vẽ <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> chữ nhật dài chuẩn <span class="mono">4&times;10 mm</span>), nhưng dùng chữ cái bảng chữ cái Kirin/Latin đặc thù cho tên phần tử (<span class="mono">R</span>, <span class="mono">L</span>, <span class="mono">C</span>, <span class="mono">U</span>, <span class="mono">E</span>) và hay dùng mũi tên <a href="bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> hai vòng tròn lồng nhau.
+            <strong>GOST (ГОСТ &ndash; Государственный стандарт, Nga / Liên Xô cũ):</strong> Hệ tiêu chuẩn kỹ thuật Nga (như <span class="mono">ГОСТ 2.721–2.755</span>). Rất gần với IEC (cũng vẽ <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> chữ nhật dài chuẩn <span class="mono">4&times;10 mm</span>), nhưng dùng chữ cái bảng chữ cái Kirin/Latin đặc thù cho tên phần tử (<span class="mono">R</span>, <span class="mono">L</span>, <span class="mono">C</span>, <span class="mono">U</span>, <span class="mono">E</span>) và hay dùng mũi tên <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> hai vòng tròn lồng nhau.
           </li>
         </ul>
         <div class="std-box">
-          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong bộ bài giảng Mạch điện 1 này, mọi công thức và quy ước dấu đều tuân theo <strong>Quy ước Thụ động (Passive Sign Convention &ndash; PSC)</strong> được cả <strong>IEEE</strong> và <strong>IEC</strong> công nhận làm chuẩn chung quốc tế: dòng <span class="mono">i</span> đi vào cực dương <span class="mono">(+)</span> của <span class="mono">u</span> thì <span class="mono">u = +R&middot;i</span>, <span class="mono">u_L = +L&middot;di/dt</span>, <span class="mono">i_C = +C&middot;du/dt</span>, và <span class="mono">p = +u&middot;i &gt; 0</span> là hấp thu.
+          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong bộ bài giảng Mạch điện 1 này, mọi công thức và quy ước dấu đều tuân theo <strong><a href="../chuong1_bai3.html#goc-quy-uoc-thu-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Quy ước Thụ động</a> (Passive Sign Convention &ndash; PSC)</strong> được cả <strong>IEEE</strong> và <strong>IEC</strong> công nhận làm chuẩn chung quốc tế: dòng <span class="mono">i</span> đi vào cực dương <span class="mono">(+)</span> của <span class="mono">u</span> thì <span class="mono">u = +R&middot;i</span>, <span class="mono">u_L = +L&middot;di/dt</span>, <span class="mono">i_C = +C&middot;du/dt</span>, và <span class="mono">p = +u&middot;i &gt; 0</span> là hấp thu.
         </div>
       </article>
     </div>
@@ -524,13 +581,13 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Ký hiệu <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a></strong></td>
+              <td><strong>Ký hiệu <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a></strong></td>
               <td>Hình chữ nhật trơn (IEC 60617)</td>
               <td>Đường gấp khúc Ziczac (IEEE 315)</td>
               <td>Hình chữ nhật kích thước chuẩn 4&times;10 mm</td>
             </tr>
             <tr>
-              <td><strong>Ký hiệu <a href="bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Nguồn phụ thuộc</a></strong></td>
+              <td><strong>Ký hiệu <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn phụ thuộc</a></strong></td>
               <td>Hình thoi (Diamond) có dấu +, &minus; hoặc mũi tên</td>
               <td>Hình thoi (Diamond) thống nhất toàn cầu</td>
               <td>Đôi khi vẽ hình tròn như nguồn độc lập hoặc hình thoi</td>
@@ -542,7 +599,7 @@
               <td class="mono">Đỉnh (d) / Nhánh (n) &rArr; n &minus; d + 1</td>
             </tr>
             <tr>
-              <td><strong>Quy ước chiều Điện áp u</strong></td>
+              <td><strong>Quy ước chiều <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> u</strong></td>
               <td>Mũi tên đi từ cực (+) về cực (&minus;) hoặc ngược lại tùy ký hiệu áp rơi</td>
               <td>Đặt rõ dấu <strong>(+)</strong> và <strong>(&minus;)</strong> hai đầu phần tử</td>
               <td>Mũi tên đặt dọc phần tử chỉ chiều giảm điện thế</td>
@@ -568,13 +625,13 @@
       <h3><span class="tag-dot" style="background:var(--violet);"></span> 4. Tự kiểm tra nhanh về Quy chuẩn Quốc tế</h3>
       <div class="quiz-grid">
         <div class="quiz-card">
-          <p>Câu 1: Khi đọc một sơ đồ mạch dùng <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> hình chữ nhật trơn trên bản vẽ tủ điện châu Âu hoặc Việt Nam, sơ đồ đó tuân theo chuẩn nào?</p>
+          <p>Câu 1: Khi đọc một sơ đồ mạch dùng <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> hình chữ nhật trơn trên bản vẽ tủ điện châu Âu hoặc Việt Nam, sơ đồ đó tuân theo chuẩn nào?</p>
           <button class="quiz-opt" data-correct="true">A. IEC 60617 / TCVN / DIN</button>
           <button class="quiz-opt" data-correct="false">B. IEEE Std 315 / ANSI</button>
           <button class="quiz-opt" data-correct="false">C. NEMA cơ khí</button>
         </div>
         <div class="quiz-card">
-          <p>Câu 2: Công thức số <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> độc lập <span class="mono">(n &minus; d + 1)</span> trong tài liệu tiếng Việt tương đương biểu thức nào trong tài liệu chuẩn IEEE tiếng Anh?</p>
+          <p>Câu 2: Công thức số <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mắt lưới</a> độc lập <span class="mono">(n &minus; d + 1)</span> trong tài liệu tiếng Việt tương đương biểu thức nào trong tài liệu chuẩn IEEE tiếng Anh?</p>
           <button class="quiz-opt" data-correct="false">A. d &minus; n + 1</button>
           <button class="quiz-opt" data-correct="true">B. b &minus; n + 1 (với b là branches = số nhánh, n là nodes = số nút)</button>
           <button class="quiz-opt" data-correct="false">C. b + n &minus; 1</button>

@@ -87,15 +87,37 @@ Trang `bo_tro/quy_chuan_quoc_te.html` phải duy trì **bảng so sánh & sơ đ
 
 ---
 
-## 5. Chuẩn Kỹ thuật Gắn Link `.math-ref`
-- Cấu trúc thẻ chuẩn trong `chuong*.html` (dùng prefix `bo_tro/...`) và trong `bo_tro/*.html` (dùng đường dẫn ngang cấp `...html`):
-  ```html
-  <a href="bo_tro/quy_chuan_quoc_te.html#ieee"
-     class="math-ref"
-     data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan"
-     title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>
-  ```
+## 5. Chuẩn Kỹ thuật Gắn Link `.math-ref`, `.origin-ref` &amp; `.fp-sym`
+- Thẻ bổ trợ Toán–Lý / Quy chuẩn (`.math-ref`): trỏ sang `bo_tro/bo_tro_*.html` hoặc `bo_tro/quy_chuan_quoc_te.html`.
+- Thẻ truy nguyên bài học gốc (`.origin-ref`): trỏ ngược về `chuongX_baiY.html#goc-...` (tooltip: *"Nhấn để quay về bài học gốc giảng giải khái niệm này"*).
+- Thẻ ký hiệu Gốc rễ Nhân loại trong công thức (`.fp-sym`): gắn trực tiếp lên từng ký hiệu thành phần ($P, U, I, R, C, L, M, q, \Phi, \cos\varphi$...) để dẫn thẳng về `bo_tro/goc_*.html` (tooltip: *"Truy nguyên Gốc rễ Nhân loại (First Principles)"*).
+- Khung chứng minh từng bước dưới công thức quan trọng (`<details class="proof-chain">`):
+  - Tiêu đề nút mở: **`🔍 Xem chuỗi chứng minh từ gốc rễ nhân loại`**
+  - Cấu trúc 3 tầng rõ ràng: **Tầng 1 (Gốc rễ Nhân loại)** $\rightarrow$ **Tầng 2 (Cầu nối Toán–Lý trung gian)** $\rightarrow$ **Tầng 3 (Công thức ứng dụng trong bài)**.
 - **Quy tắc an toàn HTML:**
   - Khớp cụm từ dài trước cụm từ ngắn (`hệ phương trình tuyến tính` trước `tuyến tính`; `nguồn phụ thuộc` trước `nguồn áp`).
   - Các mã quy chuẩn (`IEC`, `IEEE`, `ANSI`, `NEMA`, `GOST`, `TCVN`, `DIN`, `EN`) và viết tắt (`KCL`, `KVL`) khớp **phân biệt hoa/thường**.
   - Tuyệt đối không gắn link bên trong: `<head>`, `<title>`, `<style>`, `<script>`, `<svg>`, `<a>`, `<button>`, `<h1>`–`<h3>`, `<label>`, `<header>`, `<footer>`.
+
+---
+
+## 6. Quy tắc 4: Truy nguyên Gốc rễ Tri thức Nhân loại (First Principles) &amp; Truy ngược Khóa học
+
+Không phụ thuộc thứ tự bài học trong tài liệu in, mọi công thức và định lý phát triển trong khóa học đều phải truy nguyên được qua 3 tầng:
+
+1. **Phân tầng Tri thức (First Principles Architecture):**
+   - **Tầng Gốc rễ Nhân loại (`bo_tro/goc_*.html`):** Các định luật bảo toàn vũ trụ (Bảo toàn năng lượng, Bảo toàn điện tích) và khái niệm/định luật vật lý–toán học nguyên thủy ($F$, công cơ học $A=F\cdot s$, công suất $P=A/t$, điện tích $q$, $U=A/q$, $I=dq/dt$, Coulomb, Faraday–Lenz $e=-d\Phi/dt$, Ohm nguyên thủy $I=U/R$, tiên đề lượng giác).
+   - **Tầng Trung gian (`bo_tro/bo_tro_*.html`):** Công cụ toán học (Vi tích phân, Số phức Euler, Đại số tuyến tính, Lượng giác) chuyển hóa định luật gốc thành phương trình mạch.
+   - **Tầng Ứng dụng (`chuong*.html` + `tu_dien_goc.json`):** Công thức và khái niệm cụ thể trong từng bài giảng (có `id="goc-..."` + `activateHashTarget()`).
+2. **Kho "Gốc Rễ Nhân Loại" (`bo_tro/goc_*.html`) &amp; Tệp Danh mục `cay_tri_thuc_goc.json`:**
+   - Mỗi trang `bo_tro/goc_*.html` bắt buộc có đủ 3 phần:
+     1. *Nguồn gốc lịch sử &amp; bản chất vật lý sơ khai* (nhà khoa học, năm phát minh, thí nghiệm/hiện tượng gốc).
+     2. *Sơ đồ Phả hệ Công thức (Formula Genealogy Tree)* bằng SVG chỉ rõ nhánh phát triển từ gốc $\rightarrow$ ngọn.
+     3. *Mô phỏng hoạt hình HTML5 Canvas 60 FPS* minh họa hiện tượng vật lý nguyên thủy.
+   - Toàn bộ trang gốc, ký hiệu thành phần và nhánh phả hệ được đăng ký vào `D:\Mach_Dien_1\cay_tri_thuc_goc.json` (cùng `tu_dien_goc.json`) để mọi bài sau tự động tra cứu nối link, không tạo trùng lặp.
+3. **Liên kết Truy nguyên Xuyên suốt Mọi Công thức:**
+   - Dưới các công thức trọng tâm trong `chuong*.html` và `bo_tro/*.html`:
+     1. Gắn `.fp-sym` trực tiếp lên ký hiệu thành phần công thức dẫn tới trang `bo_tro/goc_*.html`.
+     2. Đặt khung `<details class="proof-chain">` có tiêu đề **`🔍 Xem chuỗi chứng minh từ gốc rễ nhân loại`** giải thích từng bước từ định luật sơ khai đi lên công thức hiện tại.
+
+

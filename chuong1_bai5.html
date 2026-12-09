@@ -797,7 +797,134 @@
     a.math-ref:focus-visible::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }  </style>
+    }  
+    /* Knowledge Graph Origin Back-Links */
+    a.origin-ref {
+      position: relative;
+      color: #0f766e;
+      text-decoration: none;
+      border-bottom: 1.5px solid #14b8a6;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    a.origin-ref:hover {
+      color: #115e59;
+      background-color: rgba(20, 184, 166, 0.14);
+    }
+    .formula-box a.origin-ref {
+      color: #5eead4;
+      border-bottom-color: #2dd4bf;
+    }
+    .formula-box a.origin-ref:hover {
+      color: #fef08a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.origin-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f766e;
+      color: #f0fdfa;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #14b8a6;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 85;
+    }
+    a.origin-ref:hover::after,
+    a.origin-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .goc-highlight {
+      animation: gocPulse 2.4s ease;
+    }
+    @keyframes gocPulse {
+      0%, 100% { box-shadow: none; }
+      20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
+    }    /* First Principles Symbol Links & Proof Chains */
+    a.fp-sym {
+      position: relative;
+      color: #b45309;
+      background: rgba(251, 191, 36, 0.14);
+      border-bottom: 1.5px dotted #d97706;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 0 3px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+    a.fp-sym:hover { background: rgba(251, 191, 36, 0.28); color: #78350f; }
+    .formula-box a.fp-sym {
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border-bottom-color: #fbbf24;
+    }
+    .formula-box a.fp-sym:hover { color: #ffffff; background: rgba(251, 191, 36, 0.28); }
+    a.fp-sym::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #78350f;
+      color: #fffbeb;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #f59e0b;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 90;
+    }
+    a.fp-sym:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+    details.proof-chain {
+      margin-top: 0.78rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 12px;
+      padding: 0.62rem 0.9rem;
+      font-size: 0.84rem;
+      color: #78350f;
+    }
+    details.proof-chain summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #92400e;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    details.proof-chain summary::-webkit-details-marker { display: none; }
+    details.proof-chain .proof-steps {
+      margin-top: 0.55rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed #fcd34d;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      line-height: 1.55;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -836,20 +963,20 @@
           <div class="card-title">4 Khái niệm nền tảng để không viết dư hay thiếu phương trình</div>
           <ul class="concept-list">
             <li class="concept-item">
-              <strong>Phân tích vs. Tổng hợp mạch:</strong> <em>Phân tích</em> là biết sẵn sơ đồ và thông số &rarr; tìm dòng, áp, <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a>. <em>Tổng hợp</em> là bài toán thiết kế ngược: từ yêu cầu đáp ứng &rarr; chế tạo ra sơ đồ mạch phù hợp.
+              <strong>Phân tích vs. Tổng hợp mạch:</strong> <em>Phân tích</em> là biết sẵn sơ đồ và thông số &rarr; tìm dòng, áp, <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a>. <em>Tổng hợp</em> là bài toán thiết kế ngược: từ yêu cầu đáp ứng &rarr; chế tạo ra sơ đồ mạch phù hợp.
             </li>
-            <li class="concept-item teal">
-              <strong>Nhánh (Branch) &amp; Nút (Node):</strong> <em>Nhánh</em> là một đoạn gồm một hoặc nhiều phần tử hai cực mắc nối tiếp có <strong>cùng một dòng điện</strong> chạy qua. <em>Nút</em> là điểm nối chung giữa các nhánh.
+            <li class="concept-item teal" id="goc-nhanh-nut">
+              <strong>Nhánh (Branch) &amp; Nút (Node):</strong> <em>Nhánh</em> là một đoạn gồm một hoặc nhiều phần tử hai cực mắc nối tiếp có <strong>cùng một <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a></strong> chạy qua. <em>Nút</em> là điểm nối chung giữa các nhánh.
             </li>
-            <li class="concept-item amber">
-              <strong>Vòng (Loop) &amp; <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Mắt lưới</a> (Mesh):</strong> <em>Vòng</em> là đường khép kín bất kỳ (bỏ 1 nhánh là hở). Với <strong>mạch phẳng</strong> (vẽ không cắt dây nhau), <em><a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a></em> là những ô vòng nhỏ nhất <strong>không chứa vòng nào bên trong nó</strong>.
+            <li class="concept-item amber" id="goc-vong-mat-luoi">
+              <strong>Vòng (Loop) &amp; Mắt lưới (Mesh):</strong> <em>Vòng</em> là đường khép kín bất kỳ (bỏ 1 nhánh là hở). Với <strong>mạch phẳng</strong> (vẽ không cắt dây nhau), <em>mắt lưới</em> là những ô vòng nhỏ nhất <strong>không chứa vòng nào bên trong nó</strong>.
             </li>
           </ul>
 
           <div class="std-box">
             <strong>Lưu ý chuẩn hóa kiến thức (Việt Nam &harr; <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>):</strong>
-            <br />&bull; Tài liệu tiếng Việt thường ký hiệu <strong>d</strong> là số nút (đỉnh) và <strong>n</strong> là số nhánh &rArr; số <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> độc lập là <span class="mono">(n &minus; d + 1)</span>. Trong chuẩn quốc tế <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>, <strong>n</strong> lại là số nút (<em>nodes</em>) và <strong>b</strong> là số nhánh (<em>branches</em>) &rArr; số <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> là <span class="mono">(b &minus; n + 1)</span>!
-            <br />&bull; Trong lý thuyết <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> tổng quát, một nhánh chuẩn chỉ chứa đúng <strong>1 phần tử hai cực đơn lẻ</strong>; còn khi giải tay bằng <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a>/<a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a>, ta gộp các phần tử nối tiếp thành 1 nhánh để giảm ẩn số.
+            <br />&bull; Tài liệu tiếng Việt thường ký hiệu <strong>d</strong> là số nút (đỉnh) và <strong>n</strong> là số nhánh &rArr; số mắt lưới độc lập là <span class="mono">(n &minus; d + 1)</span>. Trong chuẩn quốc tế <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>, <strong>n</strong> lại là số nút (<em>nodes</em>) và <strong>b</strong> là số nhánh (<em>branches</em>) &rArr; số mắt lưới là <span class="mono">(b &minus; n + 1)</span>!
+            <br />&bull; Trong lý thuyết <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> tổng quát, một nhánh chuẩn chỉ chứa đúng <strong>1 phần tử hai cực đơn lẻ</strong>; còn khi giải tay bằng KCL/KVL, ta gộp các phần tử nối tiếp thành 1 nhánh để giảm ẩn số.
           </div>
         </div>
 
@@ -875,7 +1002,7 @@
           </div>
 
           <div class="readout-bar" id="s1Readout">
-            <span>Mạch phẳng gồm <strong>d = 4 nút</strong> (A, B, C, D) và <strong>n = 6 nhánh</strong> &rArr; có 3 PT <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> độc lập và 6 &minus; 4 + 1 = 3 PT <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> độc lập (tổng = 6 PT cho 6 ẩn dòng!).</span>
+            <span>Mạch phẳng gồm <strong>d = 4 nút</strong> (A, B, C, D) và <strong>n = 6 nhánh</strong> &rArr; có 3 PT KCL độc lập và 6 &minus; 4 + 1 = 3 PT KVL độc lập (tổng = 6 PT cho 6 ẩn dòng!).</span>
           </div>
         </div>
       </div>
@@ -892,30 +1019,38 @@
         <div class="card">
           <div class="card-title">Bản chất vật lý &amp; Công thức chuẩn hóa</div>
           <ul class="concept-list">
-            <li class="concept-item">
-              <strong>Định luật <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Kirchhoff 1</a> (<a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> / K1 — Tính liên tục dòng điện):</strong>
-              <br />Tổng đại số dòng điện tại một nút (hoặc xuyên qua một mặt kín S bất kỳ) bằng 0:
-              <br /><span class="mono">&sum; i<sub>vào</sub> = &sum; i<sub>ra</sub></span> &nbsp;(hoặc <span class="mono">&sum;<sub>nút</sub> &plusmn;i<sub>k</sub> = 0</span>).
-              <br />Mạch đơn liên có <em>d</em> nút viết được đúng <strong>(d &minus; 1)</strong> phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> độc lập (nếu có <em>m</em> mảnh rời nhau thì viết <strong>d &minus; m</strong> PT).
+            <li class="concept-item" id="goc-kcl">
+              <strong>Định luật Kirchhoff 1 (KCL / K1 — Tính liên tục <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a>):</strong>
+              <br />Tổng đại số <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> tại một nút (hoặc xuyên qua một mặt kín S bất kỳ) bằng 0:
+              <br /><span class="mono"><a href="bo_tro/goc_bao_toan_nang_luong.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Bảo toàn Điện tích vũ trụ">&sum; i<sub>vào</sub> = &sum; i<sub>ra</sub></a></span> &nbsp;(hoặc <span class="mono">&sum;<sub>nút</sub> &plusmn;i<sub>k</sub> = 0</span>).
+              <br />Mạch đơn liên có <em>d</em> nút viết được đúng <strong>(d &minus; 1)</strong> phương trình KCL độc lập (nếu có <em>m</em> mảnh rời nhau thì viết <strong>d &minus; m</strong> PT).
             </li>
-            <li class="concept-item teal">
-              <strong>Định luật <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Kirchhoff 2</a> (<a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> / K2 — Tính chất thế điện áp):</strong>
-              <br />Đi trọn một vòng kín theo chiều chọn trước, tổng đại số điện áp trên các phần tử bằng 0:
-              <br /><span class="mono">&sum;<sub>vòng</sub> &plusmn;u<sub>k</sub> = 0</span> &nbsp;&hArr;&nbsp; <span class="mono">&sum;<sub>vòng</sub> &plusmn;u<sub>phần tử</sub> = &sum;<sub>vòng</sub> &plusmn;e<sub>k</sub></span>.
-              <br /><em>Quy tắc dấu khi đi theo chiều vòng:</em> Với phần tử thụ động, đi từ (+) sang (&minus;) lấy <strong>+</strong>; với nguồn sđđ <em>e</em>, đi từ (&minus;) sang (+) lấy <strong>+</strong> ở vế phải!
+            <li class="concept-item teal" id="goc-kvl">
+              <strong>Định luật Kirchhoff 2 (KVL / K2 — Tính chất thế <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a>):</strong>
+              <br />Đi trọn một vòng kín theo chiều chọn trước, tổng đại số <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> trên các phần tử bằng 0:
+              <br /><span class="mono"><a href="bo_tro/goc_bao_toan_nang_luong.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Trường thế Bảo toàn Năng lượng">&sum;<sub>vòng</sub> &plusmn;u<sub>k</sub> = 0</a></span> &nbsp;&hArr;&nbsp; <span class="mono">&sum;<sub>vòng</sub> &plusmn;u<sub>phần tử</sub> = &sum;<sub>vòng</sub> &plusmn;e<sub>k</sub></span>.
+              <br /><em>Quy tắc dấu khi đi theo chiều vòng:</em> Với <a href="chuong1_bai3.html#goc-thu-dong-tich-cuc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">phần tử thụ động</a>, đi từ (+) sang (&minus;) lấy <strong>+</strong>; với nguồn sđđ <em>e</em>, đi từ (&minus;) sang (+) lấy <strong>+</strong> ở vế phải!
             </li>
           </ul>
 
           <div class="std-box">
-            <strong>Lưu ý chuẩn hóa kiến thức (Hiệu đính <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vi tích phân</a>):</strong>
-            <br />Công thức <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> viết theo dòng nhánh chuẩn phải đầy đủ hai vế và chứa <strong>điện áp ban đầu u<sub>Ck</sub>(t₀)</strong> của <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> (một số bản in cũ dễ bị thiếu dấu <span class="mono">=</span> hoặc bỏ quên điều kiện đầu của <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a>):
-            <br /><span class="mono">&sum; (&plusmn;R<sub>k</sub>i<sub>k</sub> &plusmn; L<sub>k</sub>di<sub>k</sub>/dt &plusmn; [(1/C<sub>k</sub>)&int;<sub>t₀</sub><sup>t</sup> i<sub>k</sub>(&tau;)d&tau; + u<sub>Ck</sub>(t₀)]) = &sum; &plusmn;e<sub>k</sub></span>
+            <strong>Lưu ý chuẩn hóa kiến thức (Hiệu đính KVL dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vi tích phân</a>):</strong>
+            <br />Công thức KVL viết theo dòng nhánh chuẩn phải đầy đủ hai vế và chứa <strong><a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu u<sub>Ck</sub>(t₀)</strong> của <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> (một số bản in cũ dễ bị thiếu dấu <span class="mono">=</span> hoặc bỏ quên điều kiện đầu của <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a>):
+            <br /><span class="mono">&sum; (&plusmn;<a href="bo_tro/goc_dinh_luat_ohm.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Định luật Ohm R = ρl/S">R<sub>k</sub>i<sub>k</sub></a> &plusmn; <a href="bo_tro/goc_tu_truong_faraday.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Faraday e = −dΦ/dt">L<sub>k</sub>di<sub>k</sub>/dt</a> &plusmn; [<a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Tích hợp q = C·u &amp; i = dq/dt">(1/C<sub>k</sub>)&int;<sub>t₀</sub><sup>t</sup> i<sub>k</sub>(&tau;)d&tau; + u<sub>Ck</sub>(t₀)</a>]) = &sum; &plusmn;e<sub>k</sub></span>
           </div>
+          <details class="proof-chain">
+            <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại (Bảo toàn Vũ trụ &rarr; KCL, KVL &amp; Tellegen)</summary>
+            <div class="proof-steps">
+              <span><strong>Tầng 1 (Gốc rễ):</strong> Định luật Bảo toàn Điện tích (<span class="mono">dQ<sub>nút</sub>/dt = 0</span>) và Tính chất Trường thế tĩnh (<span class="mono">&oint; E&middot;dl = 0</span>).</span>
+              <span><strong>Tầng 2 (Cầu nối Toán–Lý):</strong> Áp dụng cho nút có <em>n</em> nhánh dẫn và thế phương trình phần tử gốc (<span class="mono">R·i, L·di/dt, (1/C)&int;i d&tau;</span>) vào vòng kín.</span>
+              <span><strong>Tầng 3 (Kết quả):</strong> Hệ độc lập gồm <span class="mono">(d&minus;1)</span> phương trình KCL + <span class="mono">(n&minus;d+1)</span> phương trình KVL giải trọn vẹn mọi mạch tuyến tính và bảo đảm Bảo toàn công suất <span class="mono">&sum; u<sub>k</sub>i<sub>k</sub> = 0</span>!</span>
+            </div>
+          </details>
         </div>
 
         <div class="lab-panel">
           <div class="lab-header">
-            <span class="card-title" style="margin:0;">Phòng thí nghiệm <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a>, <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> &amp; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Bảo toàn</a> <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a></span>
+            <span class="card-title" style="margin:0;">Phòng thí nghiệm KCL, KVL &amp; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Bảo toàn</a> <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a></span>
             <span class="lab-badge">Giải mạch trực tiếp</span>
           </div>
 
@@ -942,7 +1077,7 @@
           </div>
 
           <div class="readout-bar" id="s2Readout">
-            <span>Kiểm tra <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> nút A &amp; <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> 2 <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> theo thời gian thực!</span>
+            <span>Kiểm tra KCL nút A &amp; KVL 2 mắt lưới theo thời gian thực!</span>
           </div>
         </div>
       </div>
@@ -957,31 +1092,31 @@
 
       <div class="slide-grid">
         <div class="card">
-          <div class="card-title">4 Bước giải mọi bài toán mạch bằng <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> + <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a></div>
+          <div class="card-title">4 Bước giải mọi bài toán mạch bằng KCL + KVL</div>
           <ul class="concept-list">
             <li class="concept-item">
-              <strong>Bước 1:</strong> Chọn tùy ý chiều dương dòng điện trên đủ <em>n</em> nhánh (lưu ý nếu giải ra giá trị âm nghĩa là dòng thực chạy ngược chiều mũi tên đã chọn!).
+              <strong>Bước 1:</strong> Chọn tùy ý chiều dương <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> trên đủ <em>n</em> nhánh (lưu ý nếu giải ra giá trị âm nghĩa là dòng thực chạy ngược chiều mũi tên đã chọn!).
             </li>
             <li class="concept-item teal">
-              <strong>Bước 2:</strong> Viết <strong>(d &minus; 1)</strong> phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> độc lập cho (d &minus; 1) nút.
+              <strong>Bước 2:</strong> Viết <strong>(d &minus; 1)</strong> phương trình KCL độc lập cho (d &minus; 1) nút.
             </li>
             <li class="concept-item amber">
-              <strong>Bước 3:</strong> Viết <strong>(n &minus; d + 1)</strong> phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> độc lập (chọn ngay các <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> nếu là mạch phẳng).
+              <strong>Bước 3:</strong> Viết <strong>(n &minus; d + 1)</strong> phương trình KVL độc lập (chọn ngay các mắt lưới nếu là mạch phẳng).
             </li>
             <li class="concept-item violet">
-              <strong>Bước 4 (Nếu có <a href="bo_tro/bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn phụ thuộc</a>):</strong> Biểu diễn biến điều khiển (như <span class="mono">u₁, i₁</span>) theo các ẩn dòng nhánh vừa đặt, rồi giải <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hệ phương trình tuyến tính</a>!
+              <strong>Bước 4 (Nếu có <a href="chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a>):</strong> Biểu diễn biến điều khiển (như <span class="mono">u₁, i₁</span>) theo các ẩn dòng nhánh vừa đặt, rồi giải <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hệ phương trình tuyến tính</a>!
             </li>
           </ul>
 
           <div class="std-box">
             <strong>Lưu ý chuẩn hóa kiến thức (Cẩn trọng dấu âm khi giải tay):</strong>
-            <br />Trong một số tài liệu cũ, lỗi in ấn rất hay làm rơi mất dấu trừ ở nghiệm trung gian (ví dụ hệ 2 <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> cho <span class="mono">I₁ = 10 A, I₂ = &minus;2 A, I₃ = 12 A</span> nhưng lại in nhầm thành <span class="mono">I₂ = +2 A</span>). Mẹo tự kiểm tra ngay trong 5 giây: <strong>thay nghiệm vào <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> tại nút</strong> (<span class="mono">&minus;10 + (&minus;2) + 12 = 0</span>) và kiểm tra <strong>cân bằng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a></strong>!
+            <br />Trong một số tài liệu cũ, lỗi in ấn rất hay làm rơi mất dấu trừ ở nghiệm trung gian (ví dụ hệ 2 mắt lưới cho <span class="mono">I₁ = 10 A, I₂ = &minus;2 A, I₃ = 12 A</span> nhưng lại in nhầm thành <span class="mono">I₂ = +2 A</span>). Mẹo tự kiểm tra ngay trong 5 giây: <strong>thay nghiệm vào KCL tại nút</strong> (<span class="mono">&minus;10 + (&minus;2) + 12 = 0</span>) và kiểm tra <strong>cân bằng <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a></strong>!
           </div>
         </div>
 
         <div class="lab-panel">
           <div class="lab-header">
-            <span class="card-title" style="margin:0;">Giải tự động Mạch có <a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Nguồn áp</a> phụ thuộc r&middot;I₁</span>
+            <span class="card-title" style="margin:0;">Giải tự động Mạch có <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> phụ thuộc r&middot;I₁</span>
             <span class="lab-badge">Kiểm tra dấu âm</span>
           </div>
 
@@ -1019,12 +1154,12 @@
 
       <div class="slide-grid">
         <div class="card">
-          <div class="card-title">3 Trụ cột Toán – Lý – Đời sống đứng sau <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> &amp; <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a></div>
+          <div class="card-title">3 Trụ cột Toán – Lý – Đời sống đứng sau KCL &amp; KVL</div>
           <div class="analogy-grid">
             <div class="analogy-card">
               <span class="analogy-tag" style="background:var(--primary-soft);color:var(--primary-dark);">1. <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đại số tuyến tính</a> (<a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Hạng ma trận</a>)</span>
               <p style="font-size:0.84rem;">
-                Nếu viết <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> cho cả <em>d</em> nút, đem cộng vế theo vế sẽ triệt tiêu sạch thành <span class="mono">0 = 0</span>! Nghĩa là <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> liên kết nút có hạng <span class="mono">rank = d &minus; 1</span> (chỉ có <em>d &minus; 1</em> hàng <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">độc lập tuyến tính</a>). Ghép thêm <span class="mono">(n &minus; d + 1)</span> phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> độc lập ta có đúng <strong><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> vuông n&times;n <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">khả nghịch</a></strong> để giải duy nhất <em>n</em> dòng nhánh!
+                Nếu viết KCL cho cả <em>d</em> nút, đem cộng vế theo vế sẽ triệt tiêu sạch thành <span class="mono">0 = 0</span>! Nghĩa là <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> liên kết nút có hạng <span class="mono">rank = d &minus; 1</span> (chỉ có <em>d &minus; 1</em> hàng <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">độc lập tuyến tính</a>). Ghép thêm <span class="mono">(n &minus; d + 1)</span> phương trình KVL độc lập ta có đúng <strong><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> vuông n&times;n <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">khả nghịch</a></strong> để giải duy nhất <em>n</em> dòng nhánh!
               </p>
               <div class="analogy-svg">
                 <svg viewBox="0 0 420 124" aria-label="Sơ đồ ma trận hạng (d-1) KCL kết hợp (n-d+1) KVL tạo ma trận vuông n nhân n khả nghịch">
@@ -1068,8 +1203,8 @@
             <div class="analogy-card">
               <span class="analogy-tag" style="background:var(--teal-soft);color:var(--teal);">2. Vật lý &amp; Đời sống: Ngã tư &amp; Leo núi</span>
               <p style="font-size:0.84rem;">
-                &bull; <strong><a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> &harr; Ngã tư giao thông:</strong> Lượng xe (hay nước) chảy vào ngã tư bao nhiêu phải thoát ra hết bấy nhiêu (<a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn điện tích</a>).<br />
-                &bull; <strong><a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> &harr; Leo núi khép kín:</strong> Đi bộ từ chân núi leo lên đỉnh (+12 m), xuống dốc (&minus;4 m) rồi đi bộ tiếp về đúng điểm xuất phát (&minus;8 m) thì tổng độ cao thay đổi ròng <strong>luôn bằng 0</strong>!
+                &bull; <strong>KCL &harr; Ngã tư giao thông:</strong> Lượng xe (hay nước) chảy vào ngã tư bao nhiêu phải thoát ra hết bấy nhiêu (<a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn điện tích</a>).<br />
+                &bull; <strong>KVL &harr; Leo núi khép kín:</strong> Đi bộ từ chân núi leo lên đỉnh (+12 m), xuống dốc (&minus;4 m) rồi đi bộ tiếp về đúng điểm xuất phát (&minus;8 m) thì tổng độ cao thay đổi ròng <strong>luôn bằng 0</strong>!
               </p>
               <div class="analogy-svg">
                 <svg viewBox="0 0 420 126" aria-label="Hình ảnh hóa KCL như ngã tư giao thông và KVL như hành trình leo núi khép kín">
@@ -1127,7 +1262,7 @@
             <div class="analogy-card">
               <span class="analogy-tag" style="background:var(--violet-soft);color:var(--violet);">3. <a href="bo_tro/bo_tro_luong_giac.html#phan-vong-tron" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Lượng giác</a> &amp; <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a> (j)</span>
               <p style="font-size:0.84rem;">
-                Ở Chương 2 (mạch xoay chiều <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hình sin</a>), <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> và <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> vẫn giữ nguyên cấu trúc nhưng chuyển từ đại số thực sang <strong>tổng <a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector quay</a> / <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a></strong>: <span class="mono">&sum; I&#775; = 0</span> và <span class="mono">&sum; U&#775; = 0</span> (cộng các <a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector</a> trên <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mặt phẳng phức</a> tạo thành đa giác khép kín!).
+                Ở Chương 2 (mạch xoay chiều <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hình sin</a>), KCL và KVL vẫn giữ nguyên cấu trúc nhưng chuyển từ đại số thực sang <strong>tổng <a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector quay</a> / <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a></strong>: <span class="mono">&sum; I&#775; = 0</span> và <span class="mono">&sum; U&#775; = 0</span> (cộng các <a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector</a> trên <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mặt phẳng phức</a> tạo thành đa giác khép kín!).
               </p>
               <div class="analogy-svg">
                 <svg viewBox="0 0 420 126" aria-label="Đa giác khép kín vector số phức trên mặt phẳng phức và tổng sóng sin lượng giác">
@@ -1178,7 +1313,7 @@
 
         <div class="lab-panel">
           <div class="lab-header">
-            <span class="card-title" style="margin:0;">Mô phỏng "Hành trình Leo núi Điện thế" kiểm chứng <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> = 0</span>
+            <span class="card-title" style="margin:0;">Mô phỏng "Hành trình Leo núi Điện thế" kiểm chứng KVL = 0</span>
             <span class="lab-badge">Đồ thị bậc thang</span>
           </div>
 
@@ -1229,28 +1364,28 @@
               <td><strong>Cấu trúc mạch (đơn liên)</strong></td>
               <td class="mono">d nút (nodes n), n nhánh (branches b)</td>
               <td class="mono">(d &minus; 1) + (n &minus; d + 1) = n</td>
-              <td>Nếu có <em>m</em> phần rời nhau: <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> có <em>d &minus; m</em>, <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> có <em>n &minus; d + m</em>.</td>
+              <td>Nếu có <em>m</em> phần rời nhau: KCL có <em>d &minus; m</em>, KVL có <em>n &minus; d + m</em>.</td>
             </tr>
             <tr>
-              <td><strong>Định luật <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Kirchhoff 1</a> (<a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a>)</strong></td>
+              <td><strong>Định luật Kirchhoff 1 (KCL)</strong></td>
               <td class="mono">&sum; i<sub>vào</sub> = &sum; i<sub>ra</sub> &nbsp;|&nbsp; &sum;<sub>nút</sub> &plusmn;i<sub>k</sub> = 0</td>
               <td class="mono">d &minus; 1</td>
               <td>Áp dụng đúng cho cả <strong>mặt kín S (cut-set)</strong> bao quanh nhiều nút.</td>
             </tr>
             <tr>
-              <td><strong>Định luật <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Kirchhoff 2</a> (<a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a>)</strong></td>
+              <td><strong>Định luật Kirchhoff 2 (KVL)</strong></td>
               <td class="mono">&sum;<sub>vòng</sub> &plusmn;u<sub>k</sub> = 0 &nbsp;|&nbsp; &sum; &plusmn;u<sub>pt</sub> = &sum; &plusmn;e<sub>k</sub></td>
               <td class="mono">n &minus; d + 1</td>
-              <td>Với mạch phẳng, chọn ngay <strong>(n &minus; d + 1) <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a></strong> làm các vòng độc lập.</td>
+              <td>Với mạch phẳng, chọn ngay <strong>(n &minus; d + 1) mắt lưới</strong> làm các vòng độc lập.</td>
             </tr>
             <tr>
-              <td><strong><a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> cho R–L–C tổng quát</strong></td>
+              <td><strong>KVL cho R–L–C tổng quát</strong></td>
               <td class="mono">&sum; (&plusmn;Ri &plusmn; Ldi/dt &plusmn; [(1/C)&int;i d&tau; + u<sub>C</sub>(t₀)]) = &sum; &plusmn;e</td>
               <td>Theo vòng</td>
-              <td>Không được quên điện áp ban đầu <em>u<sub>C</sub>(t₀)</em> khi viết <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a>.</td>
+              <td>Không được quên <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu <em>u<sub>C</sub>(t₀)</em> khi viết <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a>.</td>
             </tr>
             <tr>
-              <td><strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Bảo toàn</a> <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a></strong></td>
+              <td><strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Bảo toàn</a> <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a></strong></td>
               <td class="mono">&sum; P<sub>phát (nguồn)</sub> = &sum; P<sub>tiêu thụ (tải)</sub></td>
               <td>Kiểm chứng</td>
               <td>Dùng để tự kiểm tra lại nghiệm dòng/áp vừa giải xong có đúng hay không.</td>
@@ -1261,7 +1396,7 @@
 
       <div class="quiz-box">
         <div class="quiz-card">
-          <p>Câu 1: Một mạch điện phẳng đơn liên có 5 nút và 8 nhánh. Để giải toàn bộ 8 dòng điện nhánh bằng <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> và <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a>, ta cần viết bao nhiêu phương trình mỗi loại?</p>
+          <p>Câu 1: Một mạch điện phẳng đơn liên có 5 nút và 8 nhánh. Để giải toàn bộ 8 <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> nhánh bằng KCL và KVL, ta cần viết bao nhiêu phương trình mỗi loại?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="true">A. 4 phương trình KCL và 4 phương trình KVL</button>
             <button class="quiz-opt" data-correct="false">B. 5 phương trình KCL và 3 phương trình KVL</button>
@@ -1269,7 +1404,7 @@
           </div>
         </div>
         <div class="quiz-card">
-          <p>Câu 2: Phát biểu nào sau đây đúng khi mở rộng Định luật <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Kirchhoff 1</a> cho một mặt kín S bao quanh 2 nút?</p>
+          <p>Câu 2: Phát biểu nào sau đây đúng khi mở rộng Định luật Kirchhoff 1 cho một mặt kín S bao quanh 2 nút?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="false">A. Tổng các dòng điện đi vào mặt S luôn lớn hơn đi ra</button>
             <button class="quiz-opt" data-correct="true">B. Tổng đại số các dòng xuyên qua mặt S bằng 0 (&sum; i_vào = &sum; i_ra)</button>
@@ -1277,7 +1412,7 @@
           </div>
         </div>
         <div class="quiz-card">
-          <p>Câu 3: Khi giải mạch 2 <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> thu được dòng I₂ = &minus;2.5 A (mũi tên ban đầu chọn đi từ trên xuống). Điều đó có ý nghĩa gì?</p>
+          <p>Câu 3: Khi giải mạch 2 mắt lưới thu được dòng I₂ = &minus;2.5 A (mũi tên ban đầu chọn đi từ trên xuống). Điều đó có ý nghĩa gì?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="false">A. Bắt buộc phải giải lại từ đầu vì ra số âm là sai</button>
             <button class="quiz-opt" data-correct="true">B. Dòng điện thực tế có độ lớn 2.5 A và chạy ngược lại (từ dưới lên)</button>
@@ -1300,9 +1435,9 @@
             <span class="exercise-diff">Cấu trúc mạch cầu</span>
           </div>
           <p class="exercise-prompt">
-            Cho sơ đồ mạch cầu gồm nguồn <span class="mono">E</span> và 5 <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> <span class="mono">R₁..R₅</span> như hình vẽ.
-            <br />a) Xác định số nút (<span class="mono">d</span>), số nhánh (<span class="mono">n</span>), số phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> độc lập và số <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> (<a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> độc lập) theo cả ký hiệu Việt Nam và chuẩn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>.
-            <br />b) Viết phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> tổng quát cho <strong>mặt kín S</strong> nét đứt bao quanh hai nút B và D (với chiều dòng các nhánh cho như hình).
+            Cho sơ đồ mạch cầu gồm nguồn <span class="mono">E</span> và 5 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> <span class="mono">R₁..R₅</span> như hình vẽ.
+            <br />a) Xác định số nút (<span class="mono">d</span>), số nhánh (<span class="mono">n</span>), số phương trình KCL độc lập và số mắt lưới (KVL độc lập) theo cả ký hiệu Việt Nam và chuẩn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>.
+            <br />b) Viết phương trình KCL tổng quát cho <strong>mặt kín S</strong> nét đứt bao quanh hai nút B và D (với chiều dòng các nhánh cho như hình).
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 124" aria-label="Mạch cầu 4 nút 6 nhánh với mặt kín S">
@@ -1341,23 +1476,23 @@
             <p><strong>a) Đếm cấu trúc mạch:</strong></p>
             <p>&bull; Số nút: <span class="mono">d = 4</span> (A, B, C, D) [Chuẩn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>: <span class="mono">n = 4 nodes</span>].</p>
             <p>&bull; Số nhánh: <span class="mono">n = 6</span> (nhánh nguồn E, và 5 nhánh R₁..R₅) [Chuẩn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>: <span class="mono">b = 6 branches</span>].</p>
-            <p>&bull; Số PT <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> độc lập: <span class="mono">d &minus; 1 = <strong>3 PT</strong></span>. Số <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> (<a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> độc lập): <span class="mono">n &minus; d + 1 = 6 &minus; 4 + 1 = <strong>3 PT</strong></span> (tổng = 6 PT).</p>
-            <p><strong>b) <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> cho mặt kín S:</strong></p>
+            <p>&bull; Số PT KCL độc lập: <span class="mono">d &minus; 1 = <strong>3 PT</strong></span>. Số mắt lưới (KVL độc lập): <span class="mono">n &minus; d + 1 = 6 &minus; 4 + 1 = <strong>3 PT</strong></span> (tổng = 6 PT).</p>
+            <p><strong>b) KCL cho mặt kín S:</strong></p>
             <p>&bull; Dòng đi vào mặt kín S: <span class="mono">I₁</span> (vào B) và <span class="mono">I₂</span> (vào D). Dòng đi ra khỏi mặt kín S: <span class="mono">I₃</span> (từ B ra C) và <span class="mono">I₄</span> (từ D ra C). Dòng <span class="mono">I₅</span> nằm hoàn toàn bên trong mặt S nên tự triệt tiêu!</p>
-            <p>&rArr; Phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> cho mặt S: <strong>I₁ + I₂ &minus; I₃ &minus; I₄ = 0</strong> (hay <span class="mono">I₁ + I₂ = I₃ + I₄</span>).</p>
+            <p>&rArr; Phương trình KCL cho mặt S: <strong>I₁ + I₂ &minus; I₃ &minus; I₄ = 0</strong> (hay <span class="mono">I₁ + I₂ = I₃ + I₄</span>).</p>
           </div>
         </article>
 
         <!-- Exercise 2 -->
         <article class="exercise-card">
           <div class="exercise-head">
-            <span class="exercise-badge">Bài 2 &bull; Giải mạch &amp; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất</a></span>
+            <span class="exercise-badge">Bài 2 &bull; Giải mạch &amp; <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Công suất</a></span>
             <span class="exercise-diff">Trạm sạc 2 nguồn</span>
           </div>
           <p class="exercise-prompt">
-            Cho mạch điện 2 <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> gồm <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> <span class="mono">J = 3 A</span>, <a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn áp</a> <span class="mono">E = 36 V</span> và 3 <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> <span class="mono">R₁ = 4 &Omega;</span>, <span class="mono">R₂ = 12 &Omega;</span>, <span class="mono">R₃ = 6 &Omega;</span> (chiều dòng chọn như hình).
-            <br />a) Lập hệ phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> tại nút A và <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> cho 2 <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> để tìm <span class="mono">I₁, I₂, I₃</span>.
-            <br />b) Tính tổng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> phát ra bởi 2 nguồn và đối chiếu với tổng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> tiêu thụ trên 3 <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a>.
+            Cho mạch điện 2 mắt lưới gồm <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> <span class="mono">J = 3 A</span>, <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> <span class="mono">E = 36 V</span> và 3 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> <span class="mono">R₁ = 4 &Omega;</span>, <span class="mono">R₂ = 12 &Omega;</span>, <span class="mono">R₃ = 6 &Omega;</span> (chiều dòng chọn như hình).
+            <br />a) Lập hệ phương trình KCL tại nút A và KVL cho 2 mắt lưới để tìm <span class="mono">I₁, I₂, I₃</span>.
+            <br />b) Tính tổng <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất phát</a> ra bởi 2 nguồn và đối chiếu với tổng <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a> tiêu thụ trên 3 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a>.
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 120" aria-label="Mạch 2 mắt lưới nguồn dòng 3A và nguồn áp 36V">
@@ -1394,27 +1529,27 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>a) Lập hệ và giải dòng nhánh:</strong></p>
-            <p>&bull; <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> tại nút trên (nút A): dòng vào là <span class="mono">3 A</span> và <span class="mono">I₃</span>; dòng ra là <span class="mono">I₁</span> và <span class="mono">I₂</span> &rArr; <span class="mono">I₁ + I₂ &minus; I₃ = 3</span> (1).</p>
-            <p>&bull; <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> trái (cùng chiều kim đồng hồ, chứa R₁ và R₂): <span class="mono">&minus;4I₁ + 12I₂ = 0 &rArr; I₁ = 3I₂</span> (2).</p>
-            <p>&bull; <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> <a href="bo_tro/bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> phải (cùng chiều kim đồng hồ, chứa R₂, R₃, 36V): <span class="mono">&minus;12I₂ &minus; 6I₃ = &minus;36 &rArr; 2I₂ + I₃ = 6</span> (3).</p>
+            <p>&bull; KCL tại nút trên (nút A): dòng vào là <span class="mono">3 A</span> và <span class="mono">I₃</span>; dòng ra là <span class="mono">I₁</span> và <span class="mono">I₂</span> &rArr; <span class="mono">I₁ + I₂ &minus; I₃ = 3</span> (1).</p>
+            <p>&bull; KVL mắt lưới trái (cùng chiều kim đồng hồ, chứa R₁ và R₂): <span class="mono">&minus;4I₁ + 12I₂ = 0 &rArr; I₁ = 3I₂</span> (2).</p>
+            <p>&bull; KVL mắt lưới phải (cùng chiều kim đồng hồ, chứa R₂, R₃, 36V): <span class="mono">&minus;12I₂ &minus; 6I₃ = &minus;36 &rArr; 2I₂ + I₃ = 6</span> (3).</p>
             <p>&bull; Thế (2) và <span class="mono">I₃ = 6 &minus; 2I₂</span> từ (3) vào (1): <span class="mono">3I₂ + I₂ &minus; (6 &minus; 2I₂) = 3 &rArr; 6I₂ = 9 &rArr; <strong>I₂ = 1.5 A</strong></span>.</p>
             <p>&rArr; Suy ra: <strong>I₁ = 4.5 A</strong>; <strong>I₃ = 3.0 A</strong>.</p>
-            <p><strong>b) Kiểm tra cân bằng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a>:</strong></p>
-            <p>&bull; Điện áp trên <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> 3 A chính bằng áp trên R₁: <span class="mono">U<sub>J</sub> = 4 &times; 4.5 = 18 V</span> (+ ở trên) &rArr; <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> phát <span class="mono">P<sub>J</sub> = 18 &times; 3 = 54 W</span>.</p>
-            <p>&bull; <a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Nguồn áp</a> 36 V có dòng I₃ = 3 A đi ra cực (+): <span class="mono">P<sub>E</sub> = 36 &times; 3 = 108 W</span>. Tổng phát = <span class="mono">54 + 108 = <strong>162 W</strong></span>.</p>
-            <p>&bull; Tổng tiêu thụ trên 3 <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a>: <span class="mono">4(4.5)&sup2; + 12(1.5)&sup2; + 6(3)&sup2; = 81 + 27 + 54 = <strong>162 W</strong></span> (Khớp 100%!).</p>
+            <p><strong>b) Kiểm tra cân bằng <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a>:</strong></p>
+            <p>&bull; <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> trên <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> 3 A chính bằng áp trên R₁: <span class="mono">U<sub>J</sub> = 4 &times; 4.5 = 18 V</span> (+ ở trên) &rArr; <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> phát <span class="mono">P<sub>J</sub> = 18 &times; 3 = 54 W</span>.</p>
+            <p>&bull; <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> 36 V có dòng I₃ = 3 A đi ra cực (+): <span class="mono">P<sub>E</sub> = 36 &times; 3 = 108 W</span>. Tổng phát = <span class="mono">54 + 108 = <strong>162 W</strong></span>.</p>
+            <p>&bull; Tổng tiêu thụ trên 3 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a>: <span class="mono">4(4.5)&sup2; + 12(1.5)&sup2; + 6(3)&sup2; = 81 + 27 + 54 = <strong>162 W</strong></span> (Khớp 100%!).</p>
           </div>
         </article>
 
         <!-- Exercise 3 -->
         <article class="exercise-card">
           <div class="exercise-head">
-            <span class="exercise-badge">Bài 3 &bull; <a href="bo_tro/bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Nguồn phụ thuộc</a> CCCS</span>
+            <span class="exercise-badge">Bài 3 &bull; <a href="chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn phụ thuộc</a> CCCS</span>
             <span class="exercise-diff">Tầng khuếch đại dòng</span>
           </div>
           <p class="exercise-prompt">
-            Một mạch khuếch đại dòng đơn giản gồm <a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn áp</a> đầu vào <span class="mono">E = 5 V</span> nối tiếp <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> <span class="mono">R₁ = 400 &Omega;</span> đưa dòng <span class="mono">I₁</span> vào nút <span class="mono">a</span>. Tại nút <span class="mono">a</span> có <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> phụ thuộc <span class="mono">19&middot;I₁</span> bơm lên cùng vào nút <span class="mono">a</span>, tổng dòng gộp thành <span class="mono">I₂</span> đi qua <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> tải <span class="mono">R<sub>L</sub> = 30 &Omega;</span> xuống đất.
-            <br />Hãy dùng <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> và <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> tính dòng <span class="mono">I₁</span>, dòng tải <span class="mono">I₂</span> và điện áp ra <span class="mono">U<sub>ra</sub></span> trên tải <span class="mono">R<sub>L</sub></span>.
+            Một mạch khuếch đại dòng đơn giản gồm <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> đầu vào <span class="mono">E = 5 V</span> nối tiếp <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> <span class="mono">R₁ = 400 &Omega;</span> đưa dòng <span class="mono">I₁</span> vào nút <span class="mono">a</span>. Tại nút <span class="mono">a</span> có <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> phụ thuộc <span class="mono">19&middot;I₁</span> bơm lên cùng vào nút <span class="mono">a</span>, tổng dòng gộp thành <span class="mono">I₂</span> đi qua <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> tải <span class="mono">R<sub>L</sub> = 30 &Omega;</span> xuống đất.
+            <br />Hãy dùng KCL và KVL tính dòng <span class="mono">I₁</span>, dòng tải <span class="mono">I₂</span> và <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ra <span class="mono">U<sub>ra</sub></span> trên tải <span class="mono">R<sub>L</sub></span>.
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 112" aria-label="Sơ đồ mạch khuếch đại CCCS bài tập 3">
@@ -1440,10 +1575,10 @@
           </div>
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
-            <p>1. <strong>Áp dụng <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a> tại nút a:</strong> <span class="mono">I₁ + 19I₁ &minus; I₂ = 0 &rArr; <strong>I₂ = 20I₁</strong></span>.</p>
-            <p>2. <strong>Áp dụng <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> cho vòng ngoài lớn (5 V &rarr; 400 &Omega; &rarr; 30 &Omega;):</strong></p>
+            <p>1. <strong>Áp dụng KCL tại nút a:</strong> <span class="mono">I₁ + 19I₁ &minus; I₂ = 0 &rArr; <strong>I₂ = 20I₁</strong></span>.</p>
+            <p>2. <strong>Áp dụng KVL cho vòng ngoài lớn (5 V &rarr; 400 &Omega; &rarr; 30 &Omega;):</strong></p>
             <p><span class="mono">400&middot;I₁ + 30&middot;I₂ = 5</span>.</p>
-            <p>3. <strong>Thế I₁ = I₂ / 20 vào PT <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a>:</strong> <span class="mono">400(I₂ / 20) + 30I₂ = 5 &rArr; 20I₂ + 30I₂ = 5 &rArr; 50I₂ = 5</span>.</p>
+            <p>3. <strong>Thế I₁ = I₂ / 20 vào PT KVL:</strong> <span class="mono">400(I₂ / 20) + 30I₂ = 5 &rArr; 20I₂ + 30I₂ = 5 &rArr; 50I₂ = 5</span>.</p>
             <p>&rArr; <strong>I₂ = 0.10 A (100 mA)</strong>; <strong>I₁ = 0.005 A (5 mA)</strong>; <strong>U<sub>ra</sub> = 30 &times; 0.10 = 3.0 V</strong>.</p>
           </div>
         </article>
@@ -1451,13 +1586,13 @@
         <!-- Exercise 4 -->
         <article class="exercise-card">
           <div class="exercise-head">
-            <span class="exercise-badge">Bài 4 &bull; <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> chuẩn hóa với Tụ C</span>
+            <span class="exercise-badge">Bài 4 &bull; KVL chuẩn hóa với Tụ C</span>
             <span class="exercise-diff">Lưu ý điều kiện đầu u<sub>C</sub>(0)</span>
           </div>
           <p class="exercise-prompt">
-            Đóng khóa K tại thời điểm <span class="mono">t = 0</span> vào một vòng kín mắc nối tiếp gồm nguồn <span class="mono">E = 24 V</span>, <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> <span class="mono">R = 6 &Omega;</span> và <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> <span class="mono">C = 0.25 F</span>. Biết trước khi đóng khóa, <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> đã tích sẵn điện áp ban đầu <span class="mono">u<sub>C</sub>(0) = 6 V</span> (cực + hướng về phía <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> R).
-            <br />a) Viết phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> chuẩn hóa dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> cho vòng mạch tại <span class="mono">t &ge; 0</span> (nhớ kèm hằng số <span class="mono">u<sub>C</sub>(0)</span>!).
-            <br />b) Tính ngay dòng điện ban đầu <span class="mono">i(0⁺)</span> vừa lúc đóng khóa và tốc độ dâng điện áp <span class="mono">du<sub>C</sub>/dt</span> tại <span class="mono">t = 0⁺</span>.
+            Đóng khóa K tại thời điểm <span class="mono">t = 0</span> vào một vòng kín mắc nối tiếp gồm nguồn <span class="mono">E = 24 V</span>, <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> <span class="mono">R = 6 &Omega;</span> và <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> <span class="mono">C = 0.25 F</span>. Biết trước khi đóng khóa, <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> đã tích sẵn <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu <span class="mono">u<sub>C</sub>(0) = 6 V</span> (cực + hướng về phía <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> R).
+            <br />a) Viết phương trình KVL chuẩn hóa dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> cho vòng mạch tại <span class="mono">t &ge; 0</span> (nhớ kèm hằng số <span class="mono">u<sub>C</sub>(0)</span>!).
+            <br />b) Tính ngay <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> ban đầu <span class="mono">i(0⁺)</span> vừa lúc đóng khóa và tốc độ dâng <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> <span class="mono">du<sub>C</sub>/dt</span> tại <span class="mono">t = 0⁺</span>.
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 108" aria-label="Vòng kín E, R, C có điện áp ban đầu uC(0)">
@@ -1475,12 +1610,12 @@
           </div>
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
-            <p><strong>a) Phương trình <a href="bo_tro/bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> chuẩn hóa dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a>:</strong></p>
+            <p><strong>a) Phương trình KVL chuẩn hóa dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a>:</strong></p>
             <p><span class="mono">R&middot;i(t) + (1/C)&int;<sub>0</sub><sup>t</sup> i(&tau;)d&tau; + u<sub>C</sub>(0) = E</span> &hArr; <span class="mono">6&middot;i(t) + 4&int;<sub>0</sub><sup>t</sup> i(&tau;)d&tau; + 6 = 24</span>.</p>
             <p>(Nếu quên hạng tử <span class="mono">u<sub>C</sub>(0) = 6 V</span> sẽ giải sai hoàn toàn!)</p>
             <p><strong>b) Tại ngay thời điểm đóng khóa t = 0⁺:</strong></p>
             <p>&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a> từ 0 đến 0⁺ bằng 0, nhưng <span class="mono">u<sub>C</sub>(0⁺) = u<sub>C</sub>(0) = 6 V</span> &rArr; <span class="mono">6&middot;i(0⁺) + 6 = 24 &rArr; <strong>i(0⁺) = 3 A</strong></span>.</p>
-            <p>&bull; Tốc độ dâng điện áp trên tụ tại <span class="mono">t = 0⁺</span>: <span class="mono">du<sub>C</sub>/dt = i(0⁺) / C = 3 / 0.25 = <strong>12 V/s</strong></span>.</p>
+            <p>&bull; Tốc độ dâng <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> trên tụ tại <span class="mono">t = 0⁺</span>: <span class="mono">du<sub>C</sub>/dt = i(0⁺) / C = 3 / 0.25 = <strong>12 V/s</strong></span>.</p>
           </div>
         </article>
       </div>
@@ -1941,6 +2076,24 @@
       const open = box.classList.toggle("open");
       btn.textContent = open ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết";
     }
+
+    function activateHashTarget() {
+      if (!window.location.hash) return;
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (!target) return;
+      const slideEl = target.closest(".slide");
+      if (slideEl) {
+        const slideIdx = Array.from(document.querySelectorAll(".slide")).indexOf(slideEl);
+        if (slideIdx >= 0 && typeof goToSlide === "function") goToSlide(slideIdx);
+      }
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("goc-highlight");
+        setTimeout(() => target.classList.remove("goc-highlight"), 2500);
+      }, 90);
+    }
+    window.addEventListener("hashchange", activateHashTarget);
+    activateHashTarget();
 
     if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
   </script>

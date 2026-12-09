@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gốc rễ Nhân loại #4: Bảo toàn Năng lượng &amp; Điện tích &rarr; KCL, KVL | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
+      --text: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+      --teal: #0d9488; --teal-soft: #f0fdfa;
+      --amber: #d97706; --amber-soft: #fffbeb;
+      --red: #dc2626; --violet: #7c3aed; --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px; --radius-md: 12px; --max-w: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 4rem; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.72rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); padding: 0.4rem 0.85rem; border-radius: 999px; text-decoration: none; border: 1px solid #bfdbfe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .chapter-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: var(--violet); color: #fff; padding: 0.24rem 0.6rem; border-radius: 6px; }
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.55rem; }
+    .lesson-title-bar h1 { font-size: 0.96rem; font-weight: 700; }
+    .hub-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .hub-tab { font-size: 0.74rem; font-weight: 600; text-decoration: none; color: var(--text-muted); background: var(--surface-soft); padding: 0.32rem 0.62rem; border-radius: 999px; }
+    .hub-tab.active { background: var(--violet); color: #fff; }
+    .stage { max-width: var(--max-w); margin: 1.5rem auto 0; padding: 0 1.25rem; display: flex; flex-direction: column; gap: 1.35rem; }
+    .hero-banner { background: linear-gradient(135deg, #0f172a 0%, #5b21b6 55%, #1d4ed8 100%); color: #fff; border-radius: var(--radius-lg); padding: 1.65rem 1.75rem; box-shadow: var(--shadow-md); }
+    .hero-kicker { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #ddd6fe; margin-bottom: 0.35rem; }
+    .hero-banner h2 { font-size: clamp(1.38rem, 2.8vw, 1.92rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .hero-banner p { font-size: 0.94rem; color: #e2e8f0; max-width: 82ch; }
+    .lab-panel, .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; box-shadow: var(--shadow-sm); }
+    .lab-panel { box-shadow: var(--shadow-md); }
+    .lab-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .lab-title, .card h3 { font-size: 1.04rem; font-weight: 800; }
+    .card h3 { margin-bottom: 0.75rem; }
+    .lab-badge { font-size: 0.74rem; font-weight: 700; color: var(--violet); background: var(--violet-soft); border: 1px solid #ddd6fe; padding: 0.25rem 0.65rem; border-radius: 999px; }
+    .canvas-wrap, .svg-tree-wrap { width: 100%; background: #0f172a; border-radius: var(--radius-md); border: 1px solid #1e293b; overflow: hidden; }
+    .svg-tree-wrap { background: #f8fafc; border-color: var(--border); }
+    canvas, .svg-tree-wrap svg { display: block; width: 100%; height: auto; }
+    .slider-grid { margin-top: 0.85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; background: var(--surface-soft); padding: 0.9rem; border-radius: var(--radius-md); }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .slider-item input[type="range"] { width: 100%; accent-color: var(--violet); cursor: pointer; }
+    .readout-bar { margin-top: 0.85rem; padding: 0.78rem 1rem; border-radius: 10px; background: var(--violet-soft); border: 1px solid #ddd6fe; font-size: 0.86rem; color: #4c1d95; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: space-between; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .concept-item { background: var(--surface-soft); border-left: 4px solid var(--violet); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 0.75rem 0.95rem; font-size: 0.89rem; }
+    .concept-item.teal { border-left-color: var(--teal); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);"><span>&larr;</span> Quay lại bài học</a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Gốc rễ Nhân loại #4</span>
+          <h1>Bảo toàn Điện tích &amp; Năng lượng &rarr; KCL, KVL</h1>
+        </div>
+      </div>
+      <nav class="hub-tabs" aria-label="Kho Gốc rễ Nhân loại">
+        <a href="goc_dien_ap_dong_dien.html" class="hub-tab">1. U &amp; I</a>
+        <a href="goc_cong_suat_nang_luong.html" class="hub-tab">2. P &amp; W</a>
+        <a href="goc_dinh_luat_ohm.html" class="hub-tab">3. Ohm &amp; R</a>
+        <a href="goc_bao_toan_nang_luong.html" class="hub-tab active">4. Bảo toàn</a>
+        <a href="goc_tu_truong_faraday.html" class="hub-tab">5. Faraday &amp; L</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab">Quy chuẩn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Tầng 1: Định luật Bảo toàn Vũ trụ &bull; Faraday (1843) &ndash; Helmholtz &ndash; Gustav Kirchhoff (1845)</div>
+      <h2>KCL và KVL không do Kirchhoff "nghĩ ra" — Chúng chính là Bảo toàn Điện tích &amp; Bảo toàn Năng lượng!</h2>
+      <p>
+        Năm 1845 khi mới 21 tuổi, Gustav Kirchhoff đã mở rộng định luật Ohm cho mạng mạch nhiều vòng dựa trên hai tiên đề bất khả xâm phạm của Tự nhiên: <strong>Điện tích không tự sinh ra/mất đi tại một điểm</strong> (sinh ra <strong>KCL</strong>) và <strong>Năng lượng thế của một điện tích đi hết một vòng kín trở về điểm cũ phải triệt tiêu về 0</strong> (sinh ra <strong>KVL</strong>).
+      </p>
+    </section>
+
+    <section class="lab-panel" id="mo-phong-goc-bt">
+      <div class="lab-header">
+        <div class="lab-title">Hoạt hình Vũ trụ: Buồng Bảo toàn Điện tích (KCL) &amp; Thế năng Trường Thế (KVL)</div>
+        <span class="lab-badge">HTML5 Canvas &bull; 60 FPS</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="btCanvas" width="960" height="340" aria-label="Hoạt hình bảo toàn điện tích tại nút và bảo toàn thế năng dọc vòng kín"></canvas>
+      </div>
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="btI1Slider"><span>Hạt điện tích vào nhánh 1 (i₁)</span><span class="mono" id="btI1Val">4 A</span></label>
+          <input type="range" id="btI1Slider" min="1" max="8" step="1" value="4" />
+        </div>
+        <div class="slider-item">
+          <label for="btI2Slider"><span>Hạt điện tích vào nhánh 2 (i₂)</span><span class="mono" id="btI2Val">3 A</span></label>
+          <input type="range" id="btI2Slider" min="1" max="8" step="1" value="3" />
+        </div>
+        <div class="slider-item">
+          <label for="btESlider"><span>Thế nguồn bơm vòng kín E</span><span class="mono" id="btEVal">15 V</span></label>
+          <input type="range" id="btESlider" min="6" max="24" step="3" value="15" />
+        </div>
+      </div>
+      <div class="readout-bar" id="btReadout"><span>Đang kiểm chứng bảo toàn...</span></div>
+    </section>
+
+    <section class="card" id="pha-he-bt">
+      <h3>Sơ đồ Phả hệ Công thức: Từ Hai Định luật Bảo toàn Vũ trụ đến KCL, KVL &amp; Tellegen</h3>
+      <div class="svg-tree-wrap">
+        <svg viewBox="0 0 920 250" aria-label="Sơ đồ phả hệ định luật bảo toàn">
+          <rect width="920" height="250" fill="#f8fafc" />
+          <rect x="14" y="14" width="265" height="222" rx="12" fill="#f5f3ff" stroke="#ddd6fe" />
+          <text x="146" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">TẦNG 1: BẢO TOÀN VŨ TRỤ</text>
+          <rect x="308" y="14" width="278" height="222" rx="12" fill="#eff6ff" stroke="#bfdbfe" />
+          <text x="447" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">TẦNG 2: ĐỊNH LUẬT KIRCHHOFF</text>
+          <rect x="614" y="14" width="292" height="222" rx="12" fill="#f0fdfa" stroke="#99f6e4" />
+          <text x="760" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">TẦNG 3: PHƯƠNG PHÁP GIẢI MẠCH</text>
+
+          <rect x="30" y="58" width="232" height="58" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="146" y="80" text-anchor="middle" font-size="11.2" font-weight="800">Bảo toàn Điện tích (Faraday)</text>
+          <text x="146" y="99" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#6d28d9">∫∫ J·dS = −dQ_nút/dt = 0</text>
+
+          <rect x="30" y="146" width="232" height="58" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="146" y="168" text-anchor="middle" font-size="11.2" font-weight="800">Trường Thế &amp; Bảo toàn Năng lượng</text>
+          <text x="146" y="187" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#6d28d9">∮ E·dl = 0  (W_phát = W_nhận)</text>
+
+          <line x1="262" y1="87" x2="322" y2="87" stroke="#64748b" stroke-width="2" />
+          <line x1="262" y1="175" x2="322" y2="175" stroke="#64748b" stroke-width="2" />
+
+          <rect x="322" y="58" width="248" height="58" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.7" />
+          <text x="446" y="80" text-anchor="middle" font-size="11.5" font-weight="800">Kirchhoff 1 (KCL, 1845)</text>
+          <text x="446" y="100" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d4ed8">∑ i_vào = ∑ i_ra  |  (d−1) PT</text>
+
+          <rect x="322" y="146" width="248" height="58" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.7" />
+          <text x="446" y="168" text-anchor="middle" font-size="11.5" font-weight="800">Kirchhoff 2 (KVL, 1845)</text>
+          <text x="446" y="188" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d4ed8">∑ u_vòng = 0  |  (n−d+1) PT</text>
+
+          <line x1="570" y1="87" x2="628" y2="75" stroke="#64748b" stroke-width="2" />
+          <line x1="570" y1="87" x2="628" y2="195" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+          <line x1="570" y1="175" x2="628" y2="135" stroke="#64748b" stroke-width="2" />
+          <line x1="570" y1="175" x2="628" y2="195" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+
+          <rect x="634" y="48" width="254" height="52" rx="8" fill="#fff" stroke="#0d9488" stroke-width="1.6" />
+          <text x="761" y="70" text-anchor="middle" font-size="11.2" font-weight="800">Phương pháp Điện thế nút</text>
+          <text x="761" y="88" text-anchor="middle" font-size="11" font-family="monospace" fill="#0f766e">[Y]·[Φ] = [J]  (d−1 ẩn)</text>
+
+          <rect x="634" y="108" width="254" height="54" rx="8" fill="#fff" stroke="#0d9488" stroke-width="1.6" />
+          <text x="761" y="130" text-anchor="middle" font-size="11.2" font-weight="800">Phương pháp Dòng mắt lưới</text>
+          <text x="761" y="148" text-anchor="middle" font-size="11" font-family="monospace" fill="#0f766e">[Z]·[I_v] = [E]  (n−d+1 ẩn)</text>
+
+          <rect x="634" y="172" width="254" height="52" rx="8" fill="#fff" stroke="#0d9488" stroke-width="1.6" />
+          <text x="761" y="194" text-anchor="middle" font-size="11.2" font-weight="800">Định lý Tellegen (Bảo toàn CS)</text>
+          <text x="761" y="212" text-anchor="middle" font-size="11" font-family="monospace" fill="#0f766e">∑ u_k(t)·i_k(t) = 0</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <article class="card">
+        <h3>1. Bảo toàn Điện tích &rarr; KCL (và Mặt kín S)</h3>
+        <ul class="concept-list">
+          <li class="concept-item">
+            Theo định luật Bảo toàn điện tích của vũ trụ, một nút nối dây lý tưởng có điện dung bằng 0 không thể "tích trữ" hay "nuốt mất" hạt điện tích. Do đó lượng điện tích chảy vào nút trong mỗi giây bắt buộc bằng lượng chảy ra khỏi nút (<span class="mono">i<sub>1</sub> + i<sub>2</sub> = i<sub>3</sub></span>).
+          </li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>2. Trường thế Bảo toàn &rarr; KVL</h3>
+        <ul class="concept-list">
+          <li class="concept-item teal">
+            Khi kích thước mạch rất nhỏ hơn bước sóng (<span class="mono">l &ll; &lambda;</span>), từ trường biến thiên không xuyên qua không gian dây nối, nên điện trường mang tính <strong>trường thế</strong> giống trọng lực: đi một vòng khép kín trở lại điểm xuất phát thì độ tăng điện thế ròng <strong>luôn bằng 0</strong>!
+          </li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    function goBackLesson(e) { if (document.referrer) { e.preventDefault(); history.back(); return false; } return true; }
+    const canvas = document.getElementById("btCanvas");
+    const ctx = canvas.getContext("2d");
+    const st = { i1: 4, i2: 3, E: 15, phase: 0 };
+
+    function sync() {
+      st.i1 = parseInt(document.getElementById("btI1Slider").value);
+      st.i2 = parseInt(document.getElementById("btI2Slider").value);
+      st.E = parseInt(document.getElementById("btESlider").value);
+      document.getElementById("btI1Val").textContent = st.i1 + " A";
+      document.getElementById("btI2Val").textContent = st.i2 + " A";
+      document.getElementById("btEVal").textContent = st.E + " V";
+    }
+    ["btI1Slider","btI2Slider","btESlider"].forEach(id => document.getElementById(id).addEventListener("input", sync));
+
+    let last = performance.now();
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      st.phase = (st.phase + dt * 0.9) % 1;
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H);
+
+      const i3 = st.i1 + st.i2;
+
+      // LEFT: Conservation of Charge Node
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 13px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("1. BẢO TOÀN ĐIỆN TÍCH (KCL TẠI NÚT)", 60, 32);
+
+      const nx = 240, ny = 180;
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(60, 100); ctx.lineTo(nx, ny);
+      ctx.moveTo(60, 260); ctx.lineTo(nx, ny);
+      ctx.moveTo(nx, ny); ctx.lineTo(430, ny);
+      ctx.stroke();
+
+      // Particles on branch 1 (i1)
+      ctx.fillStyle = "#38bdf8";
+      for (let k = 0; k < st.i1; k++) {
+        const t = (k / st.i1 + st.phase) % 1;
+        ctx.beginPath(); ctx.arc(60 + (nx - 60) * t, 100 + (ny - 100) * t, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      // Particles on branch 2 (i2)
+      ctx.fillStyle = "#a78bfa";
+      for (let k = 0; k < st.i2; k++) {
+        const t = (k / st.i2 + st.phase) % 1;
+        ctx.beginPath(); ctx.arc(60 + (nx - 60) * t, 260 + (ny - 260) * t, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      // Particles out (i3 = i1 + i2)
+      ctx.fillStyle = "#2dd4bf";
+      for (let k = 0; k < i3; k++) {
+        const t = (k / i3 + st.phase) % 1;
+        ctx.beginPath(); ctx.arc(nx + (430 - nx) * t, ny, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#f8fafc"; ctx.beginPath(); ctx.arc(nx, ny, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.font = "800 11px 'Be Vietnam Pro', sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Nút", nx, ny + 4);
+      ctx.fillStyle = "#38bdf8"; ctx.fillText(`i₁ = ${st.i1}A`, 135, 92);
+      ctx.fillStyle = "#c4b5fd"; ctx.fillText(`i₂ = ${st.i2}A`, 135, 275);
+      ctx.fillStyle = "#5eead4"; ctx.fillText(`i₃ = i₁ + i₂ = ${i3}A`, 355, 160);
+
+      // Divider
+      ctx.strokeStyle = "rgba(148,163,184,0.28)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(475, 20); ctx.lineTo(475, H - 20); ctx.stroke();
+
+      // RIGHT: Closed Loop Potential Conservation (KVL)
+      ctx.textAlign = "left"; ctx.fillStyle = "#e2e8f0"; ctx.font = "700 13px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("2. BẢO TOÀN NĂNG LƯỢNG TRƯỜNG THẾ (KVL)", 505, 32);
+
+      const drop1 = st.E * 0.4, drop2 = st.E * 0.6;
+      const ptsX = [520, 570, 660, 740, 840, 910];
+      const baseV = 270;
+      const sc = 8;
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(ptsX[0], baseV);
+      ctx.lineTo(ptsX[1], baseV);
+      ctx.lineTo(ptsX[1], baseV - st.E * sc);
+      ctx.lineTo(ptsX[2], baseV - st.E * sc);
+      ctx.lineTo(ptsX[3], baseV - (st.E - drop1) * sc);
+      ctx.lineTo(ptsX[4], baseV - (st.E - drop1) * sc);
+      ctx.lineTo(ptsX[5], baseV);
+      ctx.stroke();
+
+      // Moving +1C walker along the loop
+      const walkX = ptsX[0] + st.phase * (ptsX[5] - ptsX[0]);
+      let walkY = baseV;
+      if (walkX > ptsX[1] && walkX <= ptsX[2]) walkY = baseV - st.E * sc;
+      else if (walkX > ptsX[2] && walkX <= ptsX[3]) walkY = baseV - (st.E - drop1 * ((walkX - ptsX[2]) / (ptsX[3] - ptsX[2]))) * sc;
+      else if (walkX > ptsX[3] && walkX <= ptsX[4]) walkY = baseV - (st.E - drop1) * sc;
+      else if (walkX > ptsX[4]) walkY = baseV - (st.E - drop1) * (1 - (walkX - ptsX[4]) / (ptsX[5] - ptsX[4])) * sc;
+
+      ctx.fillStyle = "#f472b6"; ctx.beginPath(); ctx.arc(walkX, walkY, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fde68a"; ctx.font = "700 12px 'JetBrains Mono', monospace";
+      ctx.fillText(`+E = +${st.E}V`, 575, baseV - st.E * sc - 10);
+      ctx.fillStyle = "#fca5a5";
+      ctx.fillText(`−${drop1.toFixed(1)}V`, 672, baseV - (st.E - drop1) * sc - 14);
+      ctx.fillText(`−${drop2.toFixed(1)}V`, 850, baseV - 35);
+      ctx.fillStyle = "#5eead4";
+      ctx.fillText(`Tổng vòng: +${st.E} − ${drop1.toFixed(1)} − ${drop2.toFixed(1)} = 0 V`, 525, 305);
+
+      document.getElementById("btReadout").innerHTML =
+        `<span><strong>KCL tại nút:</strong> <span class="mono">${st.i1} A + ${st.i2} A = ${i3} A</span></span>` +
+        `<span><strong>KVL vòng kín:</strong> <span class="mono">+${st.E} V − ${drop1.toFixed(1)} V − ${drop2.toFixed(1)} V = 0 V</span></span>`;
+
+      requestAnimationFrame(render);
+    }
+    sync(); requestAnimationFrame(render);
+  </script>
+</body>
+</html>

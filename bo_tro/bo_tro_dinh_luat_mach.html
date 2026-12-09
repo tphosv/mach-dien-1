@@ -118,6 +118,63 @@
     a.math-ref:focus-visible::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }  
+    /* Knowledge Graph Origin Back-Links */
+    a.origin-ref {
+      position: relative;
+      color: #0f766e;
+      text-decoration: none;
+      border-bottom: 1.5px solid #14b8a6;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    a.origin-ref:hover {
+      color: #115e59;
+      background-color: rgba(20, 184, 166, 0.14);
+    }
+    .formula-box a.origin-ref {
+      color: #5eead4;
+      border-bottom-color: #2dd4bf;
+    }
+    .formula-box a.origin-ref:hover {
+      color: #fef08a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.origin-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f766e;
+      color: #f0fdfa;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #14b8a6;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 85;
+    }
+    a.origin-ref:hover::after,
+    a.origin-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .goc-highlight {
+      animation: gocPulse 2.4s ease;
+    }
+    @keyframes gocPulse {
+      0%, 100% { box-shadow: none; }
+      20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
     }  </style>
 </head>
 <body>
@@ -150,7 +207,7 @@
       <div class="hero-kicker">Kho Bách khoa Bổ trợ &bull; Hệ quy luật Chi phối Toàn bộ Mạch điện</div>
       <h2>Bộ 3 Định luật Nền tảng (Ohm – KCL – KVL) &amp; Hai Phương pháp Giải Vạn năng</h2>
       <p>
-        Toàn bộ ngành Kỹ thuật Điện được dựng lên từ 3 định luật cực giản dị: <strong>Định luật Ohm</strong> (luật từng phần tử), <strong>KCL</strong> (<a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn</a> dòng điện tại nút), và <strong>KVL</strong> (<a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn</a> điện thế trên vòng kín). Từ đó sinh ra hai phương pháp giải siêu nhanh: <strong>Dòng mắt lưới</strong> và <strong>Điện thế nút</strong>.
+        Toàn bộ ngành Kỹ thuật Điện được dựng lên từ 3 định luật cực giản dị: <strong><a href="../chuong1_bai2.html#goc-dinh-luat-ohm" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Ohm</a></strong> (luật từng phần tử), <strong><a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a></strong> (<a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn</a> <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> tại nút), và <strong><a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a></strong> (<a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn</a> điện thế trên vòng kín). Từ đó sinh ra hai phương pháp giải siêu nhanh: <strong><a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Dòng mắt lưới</a></strong> và <strong>Điện thế nút</strong>.
       </p>
       <div class="quick-anchors">
         <a href="#mo-phong-luat" class="anchor-pill">Mô phỏng Điện thế Nút &amp; KCL/KVL</a>
@@ -164,7 +221,7 @@
 
     <section class="lab-panel" id="mo-phong-luat">
       <div class="lab-header">
-        <div class="lab-title">Mô phỏng Nút Trung tâm V_A: Tự động kiểm chứng Ohm, KCL &amp; Điện thế nút</div>
+        <div class="lab-title">Mô phỏng Nút Trung tâm V_A: Tự động kiểm chứng Ohm, <a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a> &amp; Điện thế nút</div>
         <span class="lab-badge">HTML5 Canvas &bull; 60 FPS</span>
       </div>
       <div class="canvas-wrap">
@@ -192,13 +249,13 @@
         <h3><span class="tag-dot"></span> 1. Định luật Ohm &amp; Hai Định luật Kirchhoff</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong>Định luật Ohm (<span class="mono">u = R&middot;i</span> hay <span class="mono">U&#775; = Z&middot;I&#775;</span>):</strong> Hiệu điện thế giữa hai đầu phần tử <a href="bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> tỷ lệ thuận với cường độ dòng điện chạy qua nó. Khi xét chiều mũi tên <span class="mono">i</span> đi từ cực <span class="mono">(+)</span> sang cực <span class="mono">(&minus;)</span>, biểu thức mang dấu dương.
+            <strong><a href="../chuong1_bai2.html#goc-dinh-luat-ohm" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Ohm</a> (<span class="mono">u = R&middot;i</span> hay <span class="mono">U&#775; = Z&middot;I&#775;</span>):</strong> <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Hiệu điện thế</a> giữa hai đầu phần tử <a href="bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> tỷ lệ thuận với <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cường độ dòng điện</a> chạy qua nó. Khi xét chiều mũi tên <span class="mono">i</span> đi từ cực <span class="mono">(+)</span> sang cực <span class="mono">(&minus;)</span>, biểu thức mang dấu dương.
           </li>
           <li class="concept-item teal" id="kcl">
-            <strong>Định luật Kirchhoff 1 (KCL &ndash; Nút &amp; Mặt kín):</strong> Tổng đại số các dòng điện tại một nút (hoặc xuyên qua mặt kín S) luôn bằng 0: <span class="mono">&sum; i<sub>vào</sub> = &sum; i<sub>ra</sub></span>. Bản chất là định luật <strong><a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn điện tích</a></strong>.
+            <strong><a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Kirchhoff</a> 1 (<a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a> &ndash; Nút &amp; Mặt kín):</strong> Tổng đại số các <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> tại một nút (hoặc xuyên qua <a href="../chuong1_bai5.html#goc-nhanh-nut" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mặt kín S</a>) luôn bằng 0: <span class="mono">&sum; i<sub>vào</sub> = &sum; i<sub>ra</sub></span>. Bản chất là định luật <strong><a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn điện tích</a></strong>.
           </li>
           <li class="concept-item amber" id="kvl">
-            <strong>Định luật Kirchhoff 2 (KVL &ndash; Vòng kín):</strong> Tổng đại số các điện áp dọc theo bất kỳ vòng kín nào tại mọi thời điểm luôn bằng 0: <span class="mono">&sum; u<sub>k</sub> = 0</span>. Bản chất là định luật <strong><a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn năng lượng</a></strong> (trường thế).
+            <strong><a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Kirchhoff</a> 2 (<a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a> &ndash; Vòng kín):</strong> Tổng đại số các <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> dọc theo bất kỳ vòng kín nào tại mọi thời điểm luôn bằng 0: <span class="mono">&sum; u<sub>k</sub> = 0</span>. Bản chất là định luật <strong><a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn năng lượng</a></strong> (trường thế).
           </li>
         </ul>
       </article>
@@ -207,10 +264,10 @@
         <h3><span class="tag-dot" style="background:var(--violet);"></span> 2. Phương pháp Dòng mắt lưới &amp; <span id="dien-the-nut">Điện thế nút</span></h3>
         <ul class="concept-list">
           <li class="concept-item violet">
-            <strong>Phương pháp Dòng mắt lưới (<span class="mono">n &minus; d + 1</span> ẩn):</strong> Gán một dòng giả tưởng chạy vòng quanh từng ô lưới của mạch phẳng. Lợi ích lớn nhất: <em>tự động thỏa mãn KCL</em> ở mọi nút, nên ta chỉ cần viết hệ KVL dạng <a href="bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> <span class="mono">[Z]&middot;[I<sub>vòng</sub>] = [E<sub>vòng</sub>]</span>!
+            <strong>Phương pháp <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Dòng mắt lưới</a> (<span class="mono">n &minus; d + 1</span> ẩn):</strong> Gán một dòng giả tưởng chạy vòng quanh từng ô lưới của <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mạch phẳng</a>. Lợi ích lớn nhất: <em>tự động thỏa mãn <a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a></em> ở mọi nút, nên ta chỉ cần viết hệ <a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a> dạng <a href="bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> <span class="mono">[Z]&middot;[I<sub>vòng</sub>] = [E<sub>vòng</sub>]</span>!
           </li>
           <li class="concept-item blue">
-            <strong>Phương pháp Điện thế nút (<span class="mono">d &minus; 1</span> ẩn):</strong> Chọn 1 nút làm gốc đất <span class="mono">&varphi;<sub>0</sub> = 0 V</span>, đặt ẩn là điện thế <span class="mono">&varphi;<sub>1</sub>..&varphi;<sub>d-1</sub></span> ở các nút còn lại. Hệ phương trình tự động thỏa mãn KVL, chỉ cần viết KCL dạng <span class="mono">[Y]&middot;[&Phi;] = [J]</span> (rất mạnh cho mạch nhiều nhánh song song hoặc mạch điện tử!).
+            <strong>Phương pháp Điện thế nút (<span class="mono">d &minus; 1</span> ẩn):</strong> Chọn 1 nút làm gốc đất <span class="mono">&varphi;<sub>0</sub> = 0 V</span>, đặt ẩn là điện thế <span class="mono">&varphi;<sub>1</sub>..&varphi;<sub>d-1</sub></span> ở các nút còn lại. Hệ phương trình tự động thỏa mãn <a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a>, chỉ cần viết <a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a> dạng <span class="mono">[Y]&middot;[&Phi;] = [J]</span> (rất mạnh cho mạch nhiều nhánh song song hoặc mạch điện tử!).
           </li>
         </ul>
       </article>
@@ -220,13 +277,13 @@
       <h3><span class="tag-dot" style="background:var(--teal);"></span> 3. Tự kiểm tra nhanh</h3>
       <div class="quiz-grid">
         <div class="quiz-card">
-          <p>Câu 1: Một mạch phẳng có 3 nút (d = 3) và 5 nhánh (n = 5). Phương pháp nào giải với ÍT ẩn số hơn?</p>
+          <p>Câu 1: Một <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mạch phẳng</a> có 3 nút (d = 3) và 5 nhánh (n = 5). Phương pháp nào giải với ÍT ẩn số hơn?</p>
           <button class="quiz-opt" data-correct="true">A. Điện thế nút chỉ có d &minus; 1 = 2 ẩn (trong khi Mắt lưới cần n &minus; d + 1 = 3 ẩn)</button>
           <button class="quiz-opt" data-correct="false">B. Dòng mắt lưới chỉ có 1 ẩn</button>
           <button class="quiz-opt" data-correct="false">C. Cả hai luôn có đúng 5 ẩn</button>
         </div>
         <div class="quiz-card">
-          <p>Câu 2: Định luật KCL thực chất thể hiện nguyên lý vật lý nào?</p>
+          <p>Câu 2: Định luật <a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a> thực chất thể hiện nguyên lý vật lý nào?</p>
           <button class="quiz-opt" data-correct="false">A. Bảo toàn động lượng</button>
           <button class="quiz-opt" data-correct="true">B. Bảo toàn điện tích (không có điện tích tự sinh ra hay mất đi tại nút)</button>
           <button class="quiz-opt" data-correct="false">C. Bảo toàn từ thông</button>

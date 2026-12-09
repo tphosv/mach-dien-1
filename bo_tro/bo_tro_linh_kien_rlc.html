@@ -128,7 +128,72 @@
     a.math-ref:focus-visible::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }  </style>
+    }  
+    /* Knowledge Graph Origin Back-Links */
+    a.origin-ref {
+      position: relative;
+      color: #0f766e;
+      text-decoration: none;
+      border-bottom: 1.5px solid #14b8a6;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    a.origin-ref:hover {
+      color: #115e59;
+      background-color: rgba(20, 184, 166, 0.14);
+    }
+    .formula-box a.origin-ref {
+      color: #5eead4;
+      border-bottom-color: #2dd4bf;
+    }
+    .formula-box a.origin-ref:hover {
+      color: #fef08a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.origin-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f766e;
+      color: #f0fdfa;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #14b8a6;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 85;
+    }
+    a.origin-ref:hover::after,
+    a.origin-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .goc-highlight {
+      animation: gocPulse 2.4s ease;
+    }
+    @keyframes gocPulse {
+      0%, 100% { box-shadow: none; }
+      20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
+    }    a.fp-sym { position: relative; color: #b45309; background: rgba(251,191,36,0.14); border-bottom: 1.5px dotted #d97706; text-decoration: none; font-weight: 800; padding: 0 3px; border-radius: 4px; }
+    .formula-box a.fp-sym { color: #fde68a; border-bottom-color: #fbbf24; }
+    a.fp-sym::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%); background: #78350f; color: #fffbeb; font-family: "Be Vietnam Pro", sans-serif; font-size: 0.72rem; font-weight: 600; white-space: nowrap; padding: 0.34rem 0.6rem; border-radius: 7px; opacity: 0; pointer-events: none; z-index: 90; }
+    a.fp-sym:hover::after { opacity: 1; }
+    details.proof-chain { margin-top: 0.78rem; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 12px; padding: 0.62rem 0.9rem; font-size: 0.84rem; color: #78350f; }
+    details.proof-chain summary { cursor: pointer; font-weight: 700; color: #92400e; list-style: none; }
+    details.proof-chain summary::-webkit-details-marker { display: none; }
+    details.proof-chain .proof-steps { margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed #fcd34d; display: flex; flex-direction: column; gap: 0.35rem; }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -160,7 +225,7 @@
       <div class="hero-kicker">Kho Bách khoa Bổ trợ &bull; Linh kiện Thụ động Nền tảng</div>
       <h2>Bản chất Vật lý của 3 Phần tử Vàng: R (Tỏa nhiệt), L (Từ trường) &amp; C (Điện trường)</h2>
       <p>
-        Mọi mạch điện phức tạp từ bộ sạc điện thoại đến lưới điện quốc gia đều quy về mô hình 3 phần tử thụ động cơ bản: <strong>Điện trở R</strong> tiêu tán <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> thành nhiệt, <strong>Cuộn cảm L</strong> tích trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> trong từ trường, và <strong>Tụ điện C</strong> tích trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> trong điện trường.
+        Mọi mạch điện phức tạp từ bộ sạc điện thoại đến lưới điện quốc gia đều quy về mô hình 3 <a href="../chuong1_bai3.html#goc-thu-dong-tich-cuc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">phần tử thụ động</a> cơ bản: <strong><a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> R</strong> tiêu tán <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> thành nhiệt, <strong><a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Cuộn cảm</a> L</strong> tích trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> trong từ trường, và <strong><a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Tụ điện</a> C</strong> tích trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> trong điện trường.
       </p>
       <div class="quick-anchors">
         <a href="#mo-phong-rlc" class="anchor-pill">Hoạt hình Trường &amp; Electron R-L-C</a>
@@ -219,7 +284,7 @@
             <strong>Bản chất vi mô:</strong> Các electron dẫn chuyển động dưới điện trường bị va chạm liên tục vào mạng tinh thể nguyên tử kim loại, biến toàn bộ điện năng nhận được thành <strong><a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nhiệt năng</a></strong> (hiệu ứng <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Joule</a>-<a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Lenz</a>: <span class="mono">Q = R&middot;I&sup2;&middot;t</span>).
           </li>
           <li class="concept-item">
-            <strong>Đặc trưng mạch:</strong> Quan hệ đại số tức thời <span class="mono">u = R&middot;i</span> (hay <span class="mono">i = G&middot;u</span> với điện dẫn <span class="mono">G = 1/R</span> đo bằng Siemens - S). Trong mạch xoay chiều, dòng và áp trên R <strong><a href="bo_tro_luong_giac.html#phan-goc-pha" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cùng pha</a> (0&deg;)</strong> bất kể tần số.
+            <strong>Đặc trưng mạch:</strong> Quan hệ đại số tức thời <span class="mono">u = R&middot;i</span> (hay <span class="mono">i = G&middot;u</span> với <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện dẫn</a> <span class="mono">G = 1/R</span> đo bằng Siemens - S). Trong mạch xoay chiều, dòng và áp trên R <strong><a href="bo_tro_luong_giac.html#phan-goc-pha" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cùng pha</a> (0&deg;)</strong> bất kể tần số.
           </li>
         </ul>
       </article>
@@ -228,10 +293,10 @@
         <h3><span class="tag-dot" style="background:var(--primary);"></span> 2. Cuộn cảm L &amp; <span id="cam-khang">Cảm kháng</span> X<sub>L</sub></h3>
         <ul class="concept-list">
           <li class="concept-item blue">
-            <strong>Bản chất từ trường:</strong> Dòng điện chạy qua cuộn dây tạo ra <strong><a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a></strong> móc vòng <span class="mono">&psi; = L&middot;i</span> và tích trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> từ <span class="mono">W<sub>L</sub> = &frac12;&thinsp;L&thinsp;i&sup2;</span> (đơn vị L là Henry - H).
+            <strong>Bản chất từ trường:</strong> <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Dòng điện</a> chạy qua <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cuộn dây</a> tạo ra <strong><a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a></strong> móc vòng <span class="mono">&psi; = L&middot;i</span> và tích trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> từ <span class="mono">W<sub>L</sub> = &frac12;&thinsp;L&thinsp;i&sup2;</span> (đơn vị L là Henry - H).
           </li>
           <li class="concept-item">
-            <strong>Cản trở biến thiên (<span class="mono">u<sub>L</sub> = L&middot;di/dt</span>):</strong> Tần số f càng cao thì tốc độ biến thiên càng lớn &rArr; <strong>cảm kháng</strong> <span class="mono">X<sub>L</sub> = &omega;L = 2&pi;fL</span> càng lớn! Do đó L <em>thông mạch với DC (f = 0)</em> và <em>chặn cao tần</em>.
+            <strong>Cản trở biến thiên (<span class="mono">u<sub>L</sub> = L&middot;di/dt</span>):</strong> Tần số f càng cao thì tốc độ biến thiên càng lớn &rArr; <strong><a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cảm kháng</a></strong> <span class="mono">X<sub>L</sub> = &omega;L = 2&pi;fL</span> càng lớn! Do đó L <em>thông mạch với DC (f = 0)</em> và <em>chặn cao tần</em>.
           </li>
         </ul>
       </article>
@@ -243,7 +308,7 @@
             <strong>Bản chất điện trường:</strong> Hai bản dẫn cách điện tích lũy điện tích đối dấu <span class="mono">q = C&middot;u</span> và lưu trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> điện trường <span class="mono">W<sub>C</sub> = &frac12;&thinsp;C&thinsp;u&sup2;</span> (đơn vị C là Farad - F).
           </li>
           <li class="concept-item violet">
-            <strong>Hành vi tần số (<span class="mono">i<sub>C</sub> = C&middot;du/dt</span>):</strong> Điện áp đổi càng nhanh thì dòng nạp/xả qua mạch ngoài càng lớn &rArr; <strong>dung kháng</strong> <span class="mono">X<sub>C</sub> = 1/(&omega;C) = 1/(2&pi;fC)</span> giảm khi f tăng. Vì vậy tụ C <em>hở mạch với DC (f = 0)</em> và <em>cho tín hiệu cao tần đi qua dễ dàng</em>!
+            <strong>Hành vi tần số (<span class="mono">i<sub>C</sub> = C&middot;du/dt</span>):</strong> <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> đổi càng nhanh thì dòng nạp/xả qua mạch ngoài càng lớn &rArr; <strong><a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dung kháng</a></strong> <span class="mono">X<sub>C</sub> = 1/(&omega;C) = 1/(2&pi;fC)</span> giảm khi f tăng. Vì vậy tụ C <em>hở mạch với DC (f = 0)</em> và <em>cho tín hiệu cao tần đi qua dễ dàng</em>!
           </li>
         </ul>
       </article>
@@ -257,13 +322,21 @@
           </li>
         </ul>
         <div class="formula-box">
-          <span class="formula-chip">Z<sub>R</sub> = R</span>
-          <span class="formula-chip">Z<sub>L</sub> = j&omega;L</span>
-          <span class="formula-chip">Z<sub>C</sub> = &minus;j/(&omega;C)</span>
+          <span class="formula-chip">Z<sub>R</sub> = <a href="goc_dinh_luat_ohm.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Định luật Ohm R = ρl/S">R</a></span>
+          <span class="formula-chip">Z<sub>L</sub> = j&omega;<a href="goc_tu_truong_faraday.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Faraday e = −dΦ/dt">L</a></span>
+          <span class="formula-chip">Z<sub>C</sub> = &minus;j/(&omega;<a href="goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Điện tích q = Cu &amp; i = dq/dt">C</a>)</span>
           <span class="formula-chip">|Z| = &radic;(R&sup2; + (X<sub>L</sub>&minus;X<sub>C</sub>)&sup2;)</span>
         </div>
+        <details class="proof-chain">
+          <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại (R, L, C &rarr; Tổng trở Z)</summary>
+          <div class="proof-steps">
+            <span><strong>Tầng 1 (Gốc rễ):</strong> Ohm <span class="mono">u_R = R&middot;i</span>; Faraday <span class="mono">u_L = L&middot;di/dt</span>; Điện tích <span class="mono">i_C = C&middot;du/dt</span>.</span>
+            <span><strong>Tầng 2 (Số phức Euler):</strong> Thay phép đạo hàm <span class="mono">d/dt &rarr; j&omega;</span> và tích phân <span class="mono">&int;dt &rarr; 1/(j&omega;)</span>.</span>
+            <span><strong>Tầng 3 (Tổng trở Z):</strong> Cản trở chung trong miền tần số là <span class="mono">Z = R + j(&omega;L &minus; 1/(&omega;C))</span>!</span>
+          </div>
+        </details>
         <div class="std-box">
-          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong chuẩn quốc tế <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> &amp; <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>, <strong>Điện cảm L</strong> dùng cho mạch một chiều lẫn xoay chiều, còn <strong>Cảm kháng X<sub>L</sub> = &omega;L</strong> và <strong>Dung kháng X<sub>C</sub> = 1/(&omega;C)</strong> đều là số thực dương (đo bằng &Omega;); khi chuyển sang <a href="bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a> mới nhân thêm <span class="mono">+j</span> cho L và <span class="mono">&minus;j</span> cho C.
+          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong chuẩn quốc tế <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> &amp; <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>, <strong><a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện cảm</a> L</strong> dùng cho mạch một chiều lẫn xoay chiều, còn <strong><a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Cảm kháng</a> X<sub>L</sub> = &omega;L</strong> và <strong><a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Dung kháng</a> X<sub>C</sub> = 1/(&omega;C)</strong> đều là số thực dương (đo bằng &Omega;); khi chuyển sang <a href="bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a> mới nhân thêm <span class="mono">+j</span> cho L và <span class="mono">&minus;j</span> cho C.
         </div>
       </article>
     </div>
@@ -272,13 +345,13 @@
       <h3><span class="tag-dot" style="background:var(--amber);"></span> 5. Tự kiểm tra nhanh về R – L – C</h3>
       <div class="quiz-grid">
         <div class="quiz-card">
-          <p>Câu 1: Khi tăng tần số dòng điện từ 50 Hz lên 500 Hz (gấp 10 lần), cảm kháng X<sub>L</sub> và dung kháng X<sub>C</sub> thay đổi thế nào?</p>
+          <p>Câu 1: Khi tăng tần số <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> từ 50 Hz lên 500 Hz (gấp 10 lần), <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cảm kháng</a> X<sub>L</sub> và <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dung kháng</a> X<sub>C</sub> thay đổi thế nào?</p>
           <button class="quiz-opt" data-correct="true">A. X_L tăng 10 lần, X_C giảm 10 lần</button>
           <button class="quiz-opt" data-correct="false">B. Cả hai cùng tăng 10 lần</button>
           <button class="quiz-opt" data-correct="false">C. Cả hai không đổi như điện trở R</button>
         </div>
         <div class="quiz-card">
-          <p>Câu 2: Trong mạch xác lập một chiều (DC, f = 0), cuộn cảm L lý tưởng và tụ điện C lý tưởng đóng vai trò gì?</p>
+          <p>Câu 2: Trong mạch xác lập một chiều (DC, f = 0), <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cuộn cảm</a> L lý tưởng và <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> C lý tưởng đóng vai trò gì?</p>
           <button class="quiz-opt" data-correct="false">A. L hở mạch, C ngắn mạch</button>
           <button class="quiz-opt" data-correct="true">B. L như dây dẫn ngắn mạch (X_L = 0), C như hở mạch (X_C &rarr; &infin;)</button>
           <button class="quiz-opt" data-correct="false">C. Cả hai đều tiêu tán công suất nhiệt</button>

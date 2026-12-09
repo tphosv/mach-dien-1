@@ -437,7 +437,72 @@
     a.math-ref:focus-visible::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }  </style>
+    }  
+    /* Knowledge Graph Origin Back-Links */
+    a.origin-ref {
+      position: relative;
+      color: #0f766e;
+      text-decoration: none;
+      border-bottom: 1.5px solid #14b8a6;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    a.origin-ref:hover {
+      color: #115e59;
+      background-color: rgba(20, 184, 166, 0.14);
+    }
+    .formula-box a.origin-ref {
+      color: #5eead4;
+      border-bottom-color: #2dd4bf;
+    }
+    .formula-box a.origin-ref:hover {
+      color: #fef08a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.origin-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f766e;
+      color: #f0fdfa;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #14b8a6;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 85;
+    }
+    a.origin-ref:hover::after,
+    a.origin-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .goc-highlight {
+      animation: gocPulse 2.4s ease;
+    }
+    @keyframes gocPulse {
+      0%, 100% { box-shadow: none; }
+      20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
+    }    a.fp-sym { position: relative; color: #b45309; background: rgba(251,191,36,0.14); border-bottom: 1.5px dotted #d97706; text-decoration: none; font-weight: 800; padding: 0 3px; border-radius: 4px; }
+    .formula-box a.fp-sym { color: #fde68a; border-bottom-color: #fbbf24; }
+    a.fp-sym::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%); background: #78350f; color: #fffbeb; font-family: "Be Vietnam Pro", sans-serif; font-size: 0.72rem; font-weight: 600; white-space: nowrap; padding: 0.34rem 0.6rem; border-radius: 7px; opacity: 0; pointer-events: none; z-index: 90; }
+    a.fp-sym:hover::after { opacity: 1; }
+    details.proof-chain { margin-top: 0.78rem; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 12px; padding: 0.62rem 0.9rem; font-size: 0.84rem; color: #78350f; }
+    details.proof-chain summary { cursor: pointer; font-weight: 700; color: #92400e; list-style: none; }
+    details.proof-chain summary::-webkit-details-marker { display: none; }
+    details.proof-chain .proof-steps { margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed #fcd34d; display: flex; flex-direction: column; gap: 0.35rem; }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -472,7 +537,7 @@
       <div class="hero-kicker">Kho Bài giảng Bổ trợ Trực quan Động &bull; Nền tảng #4</div>
       <h2>Đạo hàm là Độ dốc tức thời — Tích phân là Diện tích tích lũy trong L &amp; C</h2>
       <p>
-        <a href="bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Cuộn cảm</a> <strong>L</strong> chống lại sự thay đổi đột ngột của dòng điện (<span class="mono">u<sub>L</sub> = L&middot;di/dt</span>), còn <a href="bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> <strong>C</strong> ghi nhớ toàn bộ lịch sử điện tích đã nạp (<span class="mono">u<sub>C</sub> = u<sub>C</sub>(t<sub>0</sub>) + (1/C)&int;i&thinsp;d&tau;</span>). Nhìn thấy tiếp tuyến trượt và diện tích được tô màu theo thời gian sẽ giải thích mọi bí ẩn của hai linh kiện này!
+        <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Cuộn cảm</a> <strong>L</strong> chống lại sự thay đổi đột ngột của <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> (<span class="mono">u<sub>L</sub> = L&middot;di/dt</span>), còn <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> <strong>C</strong> ghi nhớ toàn bộ lịch sử điện tích đã nạp (<span class="mono">u<sub>C</sub> = u<sub>C</sub>(t<sub>0</sub>) + (1/C)&int;i&thinsp;d&tau;</span>). Nhìn thấy tiếp tuyến trượt và diện tích được tô màu theo thời gian sẽ giải thích mọi bí ẩn của hai linh kiện này!
       </p>
       <div class="quick-anchors">
         <a href="#mo-phong-vt" class="anchor-pill">Hoạt hình Tiếp tuyến &amp; Diện tích</a>
@@ -535,8 +600,8 @@
             <br />&bull; Đạt đỉnh cực đại nằm ngang &rArr; Đạo hàm = 0!
           </li>
           <li class="concept-item blue">
-            <strong>Áp dụng vào <a href="bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tụ điện</a>, <a href="bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Cuộn cảm</a> &amp; Từ thông:</strong>
-            <br />&bull; <strong>Tụ C (<span class="mono">i<sub>C</sub> = C&middot;du/dt</span>):</strong> Điện áp càng biến thiên gắt, dòng nạp/xả càng vọt cao. Nếu <span class="mono">u<sub>C</sub></span> nhảy bậc đột ngột &rArr; đạo hàm = &infin; (vô lý vật lý) &rArr; <strong>Điện áp trên tụ C không thể nhảy vọt tức thời!</strong>
+            <strong>Áp dụng vào <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Tụ điện</a>, <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Cuộn cảm</a> &amp; Từ thông:</strong>
+            <br />&bull; <strong>Tụ C (<span class="mono">i<sub>C</sub> = C&middot;du/dt</span>):</strong> <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> càng biến thiên gắt, dòng nạp/xả càng vọt cao. Nếu <span class="mono">u<sub>C</sub></span> nhảy bậc đột ngột &rArr; đạo hàm = &infin; (vô lý vật lý) &rArr; <strong><a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> trên tụ C không thể nhảy vọt tức thời!</strong>
             <br />&bull; <strong>Cuộn L &amp; Từ thông (<span class="mono">u<sub>L</sub> = d&Phi;/dt = L&middot;di/dt</span>):</strong> Tốc độ biến thiên <strong>từ thông &Phi;</strong> sinh ra <a href="bo_tro_nguon_mach.html#suc-dien-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sức điện động</a> tự cảm. Tương tự, dòng qua L cũng không thể ngắt đột ngột về 0 trong 0 giây!
           </li>
         </ul>
@@ -547,22 +612,30 @@
         <ul class="concept-list">
           <li class="concept-item teal">
             <strong>Tích phân = "Bộ nhớ lịch sử":</strong> Tích phân <span class="mono">&int;<sub>t0</sub><sup>t</sup> f(&tau;)d&tau;</span> là tổng diện tích đại số từ quá khứ đến hiện tại.
-            <br />&bull; Vì vậy công thức <a href="bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> chuẩn luôn phải cộng thêm điều kiện đầu: <span class="mono">u<sub>C</sub>(t) = u<sub>C</sub>(t<sub>0</sub>) + (1/C)&int;i<sub>C</sub>d&tau;</span>.
-            <br />&bull; <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> tiêu thụ hay tích trữ cũng là tích phân <a href="bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a>: <span class="mono">W(t) = &int; p(&tau;) d&tau;</span>.
+            <br />&bull; Vì vậy công thức <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> chuẩn luôn phải cộng thêm điều kiện đầu: <span class="mono">u<sub>C</sub>(t) = u<sub>C</sub>(t<sub>0</sub>) + (1/C)&int;i<sub>C</sub>d&tau;</span>.
+            <br />&bull; <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> tiêu thụ hay tích trữ cũng là tích phân <a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a>: <span class="mono">W(t) = &int; p(&tau;) d&tau;</span>.
           </li>
           <li class="concept-item violet" id="phan-vi-phan">
             <strong>Phương trình Vi phân (ODE) vs Đạo hàm riêng (PDE):</strong>
-            <br />&bull; <strong>Mạch thông số tập trung (Bài 1.4):</strong> Chỉ phụ thuộc thời gian <span class="mono">t</span> &rArr; Viết <a href="bo_tro_dinh_luat_mach.html#kvl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KVL</a> cho vòng R–L–C ra <strong>Phương trình vi-tích phân thường (ODE)</strong>.
-            <br />&bull; <strong>Đường dây dài (thông số rải):</strong> Điện áp thay đổi theo cả <em>thời gian t</em> và <em>chiều dài dây x</em> &rArr; Phải dùng <strong>Đạo hàm riêng (<span class="mono">&part;u/&part;x, &part;i/&part;t</span>)</strong> trong hệ phương trình truyền sóng!
+            <br />&bull; <strong><a href="../chuong1_bai4.html#goc-thong-so-tap-trung" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Mạch thông số tập trung</a> (Bài 1.4):</strong> Chỉ phụ thuộc thời gian <span class="mono">t</span> &rArr; Viết <a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a> cho vòng R–L–C ra <strong>Phương trình vi-tích phân thường (ODE)</strong>.
+            <br />&bull; <strong><a href="../chuong1_bai4.html#goc-thong-so-rai" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Đường dây dài</a> (<a href="../chuong1_bai4.html#goc-thong-so-rai" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">thông số rải</a>):</strong> <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> thay đổi theo cả <em>thời gian t</em> và <em>chiều dài dây x</em> &rArr; Phải dùng <strong>Đạo hàm riêng (<span class="mono">&part;u/&part;x, &part;i/&part;t</span>)</strong> trong hệ phương trình truyền sóng!
           </li>
         </ul>
         <div class="formula-box">
-          <span class="formula-chip">i<sub>C</sub> = C du/dt</span>
-          <span class="formula-chip">u<sub>L</sub> = L di/dt = d&Phi;/dt</span>
-          <span class="formula-chip">W = &int; u(t)&middot;i(t) dt</span>
+          <span class="formula-chip">i<sub>C</sub> = <a href="goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Điện tích q = Cu &amp; i = dq/dt">C du/dt</a></span>
+          <span class="formula-chip">u<sub>L</sub> = <a href="goc_tu_truong_faraday.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Định luật Faraday e = −dΦ/dt">L di/dt = d&Phi;/dt</a></span>
+          <span class="formula-chip"><a href="goc_cong_suat_nang_luong.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Công cơ học &amp; Công suất Watt">W = &int; u(t)&middot;i(t) dt</a></span>
         </div>
+        <details class="proof-chain">
+          <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại (C, L &amp; Năng lượng W)</summary>
+          <div class="proof-steps">
+            <span><strong>Tầng 1 (Gốc rễ):</strong> <span class="mono">q = C&middot;u</span>, <span class="mono">i = dq/dt</span> (Amp&egrave;re) và <span class="mono">e = &minus;d&Phi;/dt</span> (Faraday), <span class="mono">p = dw/dt = u&middot;i</span> (Watt).</span>
+            <span><strong>Tầng 2 (Vi tích phân):</strong> Lấy đạo hàm <span class="mono">d/dt</span> ra quan hệ tức thời và lấy tích phân <span class="mono">&int;dt</span> ra tích lũy năng lượng.</span>
+            <span><strong>Tầng 3 (Kết quả):</strong> Khẳng định <em>u<sub>C</sub></em> và <em>i<sub>L</sub></em> không bao giờ nhảy bậc tức thời vì đòi hỏi năng lượng vô hạn!</span>
+          </div>
+        </details>
         <div class="std-box">
-          <strong>Lưu ý chuẩn hóa kiến thức (Vật lý &harr; Mạch điện <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>/<a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>):</strong> Vật lý viết <a href="bo_tro_nguon_mach.html#suc-dien-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sức điện động</a> cảm ứng <span class="mono">e = &minus;d&Phi;/dt</span> (dấu trừ định luật Lenz chống lại biến thiên), còn Lý thuyết mạch viết điện áp rơi trên hai cực <a href="bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cuộn cảm</a> theo quy ước thụ động là <span class="mono">u<sub>L</sub> = &minus;e = +L&middot;di/dt</span>. Cả hai hoàn toàn nhất quán!
+          <strong>Lưu ý chuẩn hóa kiến thức (Vật lý &harr; Mạch điện <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>/<a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>):</strong> Vật lý viết <a href="bo_tro_nguon_mach.html#suc-dien-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sức điện động</a> cảm ứng <span class="mono">e = &minus;d&Phi;/dt</span> (dấu trừ định luật Lenz chống lại biến thiên), còn Lý thuyết mạch viết <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> rơi trên hai cực <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cuộn cảm</a> theo <a href="../chuong1_bai3.html#goc-quy-uoc-thu-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">quy ước thụ động</a> là <span class="mono">u<sub>L</sub> = &minus;e = +L&middot;di/dt</span>. Cả hai hoàn toàn nhất quán!
         </div>
       </article>
     </div>
@@ -571,7 +644,7 @@
       <h3><span class="tag-dot" style="background:var(--violet);"></span> 3. Tự kiểm tra nhanh về Đạo hàm &amp; Tích phân</h3>
       <div class="quiz-grid">
         <div class="quiz-card">
-          <p>Câu 1: Khi dòng điện đi qua tụ C lý tưởng là một hằng số dương <span class="mono">i(t) = 2 A</span> (không đổi), đồ thị điện áp <span class="mono">u<sub>C</sub>(t)</span> có hình dạng gì?</p>
+          <p>Câu 1: Khi <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> đi qua tụ C lý tưởng là một hằng số dương <span class="mono">i(t) = 2 A</span> (không đổi), đồ thị <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> <span class="mono">u<sub>C</sub>(t)</span> có hình dạng gì?</p>
           <button class="quiz-opt" data-correct="false">A. Bằng 0 vì đạo hàm hằng số bằng 0</button>
           <button class="quiz-opt" data-correct="true">B. Một đường thẳng dốc lên đều (tích phân của hằng số là hàm bậc nhất t)</button>
           <button class="quiz-opt" data-correct="false">C. Một đường sóng sin</button>

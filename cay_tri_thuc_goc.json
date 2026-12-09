@@ -1,0 +1,57 @@
+{
+  "version": "2.0",
+  "title": "Cây Tri thức Gốc rễ Nhân loại (First Principles) & Kho Bổ trợ Mạch điện 1",
+  "firstPrinciples": [
+    {
+      "id": "goc-dien-ap-dong-dien",
+      "file": "bo_tro/goc_dien_ap_dong_dien.html",
+      "title": "Điện tích q, Lực Coulomb F, Công A = F·s, Điện áp U = A/q & Dòng I = dq/dt",
+      "scientists": "Coulomb (1785), Volta (1800), Ampère (1820)",
+      "symbols": ["u", "U", "u_AB", "i", "I", "q", "dq/dt", "E"],
+      "descendants": ["u_AB = −u_BA", "i_C = C du/dt", "p = u·i"]
+    },
+    {
+      "id": "goc-cong-suat-nang-luong",
+      "file": "bo_tro/goc_cong_suat_nang_luong.html",
+      "title": "Công cơ học A, Công suất P = A/t, Nhiệt Joule & P = U·I·cosφ",
+      "scientists": "James Watt (1782), James Joule (1841)",
+      "symbols": ["p", "p(t)", "P", "Q", "S", "W", "w", "dw/dt", "cosφ"],
+      "descendants": ["p(t) = u(t)·i(t)", "W = ∫ u·i dt", "P = U·I·cosφ", "p_R = R·i²"]
+    },
+    {
+      "id": "goc-dinh-luat-ohm",
+      "file": "bo_tro/goc_dinh_luat_ohm.html",
+      "title": "Định luật Ohm nguyên thủy I = U/R & Điện trở vật liệu R = ρ·l/S",
+      "scientists": "Georg Simon Ohm (1827), Paul Drude (1900)",
+      "symbols": ["R", "G", "ρ", "Z", "U̇ = Z·İ"],
+      "descendants": ["u = R·i", "i = G·u", "U̇ = Z·İ", "[U] = [Z]·[I]"]
+    },
+    {
+      "id": "goc-bao-toan-nang-luong",
+      "file": "bo_tro/goc_bao_toan_nang_luong.html",
+      "title": "Định luật Bảo toàn Năng lượng & Điện tích → KCL, KVL, Định lý Tellegen",
+      "scientists": "Faraday (1843), Helmholtz, Gustav Kirchhoff (1845)",
+      "symbols": ["KCL", "KVL", "∑i", "∑u", "∑u·i"],
+      "descendants": ["∑ i_vào = ∑ i_ra", "∑ u_vòng = 0", "∑ u_k·i_k = 0"]
+    },
+    {
+      "id": "goc-tu-truong-faraday",
+      "file": "bo_tro/goc_tu_truong_faraday.html",
+      "title": "Định luật Cảm ứng Điện từ Faraday–Lenz (e = −dΦ/dt) → L, M & Đường dây dài",
+      "scientists": "Faraday (1831), Lenz (1834), Henry, Maxwell (1865)",
+      "symbols": ["Φ", "ψ", "L", "M", "di/dt", "λ", "∂u/∂x"],
+      "descendants": ["u_L = L di/dt", "u_1 = L₁ di₁/dt ± M di₂/dt", "W_L = ½Li²", "−∂u/∂x = L₀ ∂i/∂t + R₀i"]
+    }
+  ],
+  "mathPhysicsSupplements": [
+    { "id": "luong-giac", "file": "bo_tro/bo_tro_luong_giac.html", "topics": ["Vòng tròn lượng giác", "Sóng sin", "ω, f, T", "Góc lệch pha φ"] },
+    { "id": "so-phuc", "file": "bo_tro/bo_tro_so_phuc.html", "topics": ["Số ảo j", "Mặt phẳng phức", "Euler", "Phasor"] },
+    { "id": "dai-so-tuyen-tinh", "file": "bo_tro/bo_tro_dai_so_tuyen_tinh.html", "topics": ["Tính tuyến tính", "Ma trận [Z]", "Hạng ma trận", "Định thức Cramer"] },
+    { "id": "vi-tich-phan", "file": "bo_tro/bo_tro_vi_tich_phan.html", "topics": ["Đạo hàm tiếp tuyến", "Tích phân diện tích", "ODE & PDE"] },
+    { "id": "quy-chuan", "file": "bo_tro/quy_chuan_quoc_te.html", "topics": ["IEC", "IEEE", "ANSI", "NEMA", "GOST", "TCVN", "EN", "DIN"] },
+    { "id": "linh-kien-rlc", "file": "bo_tro/bo_tro_linh_kien_rlc.html", "topics": ["R", "L", "C", "Tổng trở Z"] },
+    { "id": "nguon-mach", "file": "bo_tro/bo_tro_nguon_mach.html", "topics": ["Nguồn áp", "Nguồn dòng", "Sức điện động", "Nguồn phụ thuộc"] },
+    { "id": "dinh-luat-mach", "file": "bo_tro/bo_tro_dinh_luat_mach.html", "topics": ["Ohm", "KCL", "KVL", "Dòng mắt lưới", "Điện thế nút"] },
+    { "id": "nang-luong-vat-ly", "file": "bo_tro/bo_tro_nang_luong_vat_ly.html", "topics": ["Công suất P,Q,S", "Năng lượng W", "Bảo toàn", "Cộng hưởng", "Quá độ", "Thủy lực"] }
+  ]
+}

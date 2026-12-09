@@ -437,6 +437,63 @@
     a.math-ref:focus-visible::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }  
+    /* Knowledge Graph Origin Back-Links */
+    a.origin-ref {
+      position: relative;
+      color: #0f766e;
+      text-decoration: none;
+      border-bottom: 1.5px solid #14b8a6;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    a.origin-ref:hover {
+      color: #115e59;
+      background-color: rgba(20, 184, 166, 0.14);
+    }
+    .formula-box a.origin-ref {
+      color: #5eead4;
+      border-bottom-color: #2dd4bf;
+    }
+    .formula-box a.origin-ref:hover {
+      color: #fef08a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.origin-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f766e;
+      color: #f0fdfa;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #14b8a6;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 85;
+    }
+    a.origin-ref:hover::after,
+    a.origin-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .goc-highlight {
+      animation: gocPulse 2.4s ease;
+    }
+    @keyframes gocPulse {
+      0%, 100% { box-shadow: none; }
+      20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
     }  </style>
 </head>
 <body>
@@ -472,7 +529,7 @@
       <div class="hero-kicker">Kho Bài giảng Bổ trợ Trực quan Động &bull; Nền tảng #3</div>
       <h2>Từ Sơ đồ Mạch điện nhiều vòng đến Ma trận [Z]&middot;[I] = [U] và Định thức Cramer</h2>
       <p>
-        Mạch điện chứa toàn phần tử tuyến tính luôn tuân theo hai quy tắc vàng: <strong>Tỷ lệ (tăng nguồn k lần &rarr; dòng tăng k lần)</strong> và <strong>Xếp chồng</strong>. Chính điều đó giúp ta nén toàn bộ mạng lưới hàng chục nhánh dây thành một phương trình ma trận gọn gàng <span class="mono">[Z]&middot;[I] = [E]</span> để máy tính giải trong tích tắc.
+        Mạch điện chứa toàn phần tử tuyến tính luôn tuân theo hai quy tắc vàng: <strong>Tỷ lệ (tăng nguồn k lần &rarr; dòng tăng k lần)</strong> và <strong><a href="../chuong1_bai4.html#goc-xep-chong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Xếp chồng</a></strong>. Chính điều đó giúp ta nén toàn bộ mạng lưới hàng chục nhánh dây thành một phương trình ma trận gọn gàng <span class="mono">[Z]&middot;[I] = [E]</span> để máy tính giải trong tích tắc.
       </p>
       <div class="quick-anchors">
         <a href="#mo-phong-matran" class="anchor-pill">Mô phỏng Mạch &harr; Ma trận sống</a>
@@ -485,7 +542,7 @@
     <!-- ANIMATED CIRCUIT + MATRIX + CRAMER VISUALIZER -->
     <section class="lab-panel" id="mo-phong-matran">
       <div class="lab-header">
-        <div class="lab-title">Mô phỏng Dòng chảy Mạch 2 <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Mắt lưới</a> &harr; Ma trận [R]&middot;[I<sub>v</sub>] = [E]</div>
+        <div class="lab-title">Mô phỏng Dòng chảy Mạch 2 <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Mắt lưới</a> &harr; Ma trận [R]&middot;[I<sub>v</sub>] = [E]</div>
         <span class="lab-badge">HTML5 Canvas &bull; Hoạt hình hạt điện tích</span>
       </div>
 
@@ -537,12 +594,12 @@
         <h3><span class="tag-dot"></span> 1. Bản chất "Tuyến tính" &amp; Hệ phương trình tuyến tính</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong>Hàm bậc nhất thuần:</strong> <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a> <span class="mono">u = R&middot;i</span>, <a href="bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cuộn cảm</a> <span class="mono">u = L&middot;di/dt</span>, <a href="bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> <span class="mono">i = C&middot;du/dt</span> đều chỉ chứa <strong>bậc 1</strong> của dòng và áp (không có <span class="mono">i&sup2;</span> hay <span class="mono">sin(u)</span>).
+            <strong>Hàm bậc nhất thuần:</strong> <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> <span class="mono">u = R&middot;i</span>, <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cuộn cảm</a> <span class="mono">u = L&middot;di/dt</span>, <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> <span class="mono">i = C&middot;du/dt</span> đều chỉ chứa <strong>bậc 1</strong> của dòng và áp (không có <span class="mono">i&sup2;</span> hay <span class="mono">sin(u)</span>).
           </li>
           <li class="concept-item teal">
-            <strong>Hai tính chất vàng của mạch tuyến tính:</strong>
+            <strong>Hai tính chất vàng của <a href="../chuong1_bai4.html#goc-mach-tuyen-tinh" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mạch tuyến tính</a>:</strong>
             <br />&bull; <strong>Tỷ lệ (Đồng nhất):</strong> Tăng tất cả nguồn lên <span class="mono">k</span> lần &rArr; Mọi dòng, áp tăng đúng <span class="mono">k</span> lần (hãy thử bấm nút <em>"Nhân đôi E₁ &amp; E₂"</em> ở trên!).
-            <br />&bull; <strong>Xếp chồng (Cộng tính):</strong> Tác động riêng từng nguồn rồi cộng đại số các nghiệm lại bằng kết quả khi đóng đồng thời mọi nguồn.
+            <br />&bull; <strong><a href="../chuong1_bai4.html#goc-xep-chong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Xếp chồng</a> (Cộng tính):</strong> Tác động riêng từng nguồn rồi cộng đại số các nghiệm lại bằng kết quả khi đóng đồng thời mọi nguồn.
           </li>
         </ul>
       </article>
@@ -551,22 +608,22 @@
         <h3><span class="tag-dot" style="background:var(--teal);"></span> 2. Ma trận tổng trở [Z], Hạng ma trận &amp; Định thức</h3>
         <ul class="concept-list">
           <li class="concept-item teal">
-            <strong>Ý nghĩa từng ô trong Ma trận <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a>:</strong>
-            <br />&bull; <strong>Đường chéo chính (Z<sub>11</sub>, Z<sub>22</sub>):</strong> Tổng tất cả <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> nằm dọc theo chu vi vòng 1, vòng 2 (<em>luôn dương</em>).
-            <br />&bull; <strong>Ô ngoài đường chéo (Z<sub>12</sub> = Z<sub>21</sub> = &minus;R<sub>chung</sub>):</strong> Phần tử chung giữa 2 <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> — ma trận có tính <strong>đối xứng</strong> nếu mạch chỉ chứa R, L, C thụ động!
+            <strong>Ý nghĩa từng ô trong Ma trận <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mắt lưới</a>:</strong>
+            <br />&bull; <strong>Đường chéo chính (Z<sub>11</sub>, Z<sub>22</sub>):</strong> Tổng tất cả <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> nằm dọc theo chu vi vòng 1, vòng 2 (<em>luôn dương</em>).
+            <br />&bull; <strong>Ô ngoài đường chéo (Z<sub>12</sub> = Z<sub>21</sub> = &minus;R<sub>chung</sub>):</strong> Phần tử chung giữa 2 <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mắt lưới</a> — ma trận có tính <strong>đối xứng</strong> nếu mạch chỉ chứa R, L, C thụ động!
           </li>
           <li class="concept-item amber" id="phan-dinh-thuc">
             <strong>Định thức &Delta; = det([Z]) và Quy tắc Cramer:</strong>
-            <br />Nghiệm dòng vòng là <span class="mono">I<sub>1</sub> = &Delta;<sub>1</sub> / &Delta;</span> và <span class="mono">I<sub>2</sub> = &Delta;<sub>2</sub> / &Delta;</span>. Khi mạch có <a href="bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn phụ thuộc</a> gây triệt tiêu <span class="mono">&Delta; = 0</span>, ma trận bị <em>suy biến</em> (mất khả nghịch) &mdash; mạch xảy ra <a href="bo_tro_nang_luong_vat_ly.html#cong-huong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cộng hưởng</a> lý tưởng hoặc vô nghiệm!
+            <br />Nghiệm dòng vòng là <span class="mono">I<sub>1</sub> = &Delta;<sub>1</sub> / &Delta;</span> và <span class="mono">I<sub>2</sub> = &Delta;<sub>2</sub> / &Delta;</span>. Khi mạch có <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a> gây triệt tiêu <span class="mono">&Delta; = 0</span>, ma trận bị <em>suy biến</em> (mất khả nghịch) &mdash; mạch xảy ra <a href="bo_tro_nang_luong_vat_ly.html#cong-huong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cộng hưởng</a> lý tưởng hoặc vô nghiệm!
           </li>
         </ul>
         <div class="formula-box">
-          <span class="formula-chip">rank(A<sub><a href="bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a></sub>) = d &minus; 1</span>
+          <span class="formula-chip">rank(A<sub><a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a></sub>) = d &minus; 1</span>
           <span class="formula-chip">[Z]&middot;[I] = [E]</span>
           <span class="formula-chip">I<sub>k</sub> = &Delta;<sub>k</sub> / &Delta;</span>
         </div>
         <div class="std-box">
-          <strong>Lưu ý chuẩn hóa kiến thức (Quy ước dấu Ma trận):</strong> Theo chuẩn <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>, khi chọn mọi <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">dòng mắt lưới</a> cùng chiều kim đồng hồ, phần tử chung giữa 2 vòng luôn mang dấu <strong>trừ (&minus;R<sub>chung</sub>)</strong> ngoài đường chéo vì hai <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">dòng mắt lưới</a> đi <em>ngược chiều nhau</em> qua nhánh chung đó.
+          <strong>Lưu ý chuẩn hóa kiến thức (Quy ước dấu Ma trận):</strong> Theo chuẩn <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>, khi chọn mọi <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng mắt lưới</a> cùng chiều kim đồng hồ, phần tử chung giữa 2 vòng luôn mang dấu <strong>trừ (&minus;R<sub>chung</sub>)</strong> ngoài đường chéo vì hai <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng mắt lưới</a> đi <em>ngược chiều nhau</em> qua nhánh chung đó.
         </div>
       </article>
     </div>
@@ -575,7 +632,7 @@
       <h3><span class="tag-dot" style="background:var(--violet);"></span> 3. Tự kiểm tra nhanh về Ma trận &amp; Tuyến tính</h3>
       <div class="quiz-grid">
         <div class="quiz-card">
-          <p>Câu 1: Một mạch điện tuyến tính gồm nguồn E = 10 V tạo ra dòng qua tải là I = 2 A. Nếu nâng nguồn lên E' = 30 V và giữ nguyên mọi <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a>, dòng I' bằng bao nhiêu?</p>
+          <p>Câu 1: Một mạch điện tuyến tính gồm nguồn E = 10 V tạo ra dòng qua tải là I = 2 A. Nếu nâng nguồn lên E' = 30 V và giữ nguyên mọi <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a>, dòng I' bằng bao nhiêu?</p>
           <button class="quiz-opt" data-correct="false">A. 2 A (không đổi)</button>
           <button class="quiz-opt" data-correct="true">B. 6 A (vì tính chất tỷ lệ: E tăng 3 lần &rArr; I tăng 3 lần)</button>
           <button class="quiz-opt" data-correct="false">C. 18 A (tăng 9 lần)</button>

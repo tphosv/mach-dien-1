@@ -442,7 +442,72 @@
     a.math-ref:focus-visible::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }  </style>
+    }  
+    /* Knowledge Graph Origin Back-Links */
+    a.origin-ref {
+      position: relative;
+      color: #0f766e;
+      text-decoration: none;
+      border-bottom: 1.5px solid #14b8a6;
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    a.origin-ref:hover {
+      color: #115e59;
+      background-color: rgba(20, 184, 166, 0.14);
+    }
+    .formula-box a.origin-ref {
+      color: #5eead4;
+      border-bottom-color: #2dd4bf;
+    }
+    .formula-box a.origin-ref:hover {
+      color: #fef08a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.origin-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f766e;
+      color: #f0fdfa;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #14b8a6;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 85;
+    }
+    a.origin-ref:hover::after,
+    a.origin-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .goc-highlight {
+      animation: gocPulse 2.4s ease;
+    }
+    @keyframes gocPulse {
+      0%, 100% { box-shadow: none; }
+      20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
+    }    a.fp-sym { position: relative; color: #b45309; background: rgba(251,191,36,0.14); border-bottom: 1.5px dotted #d97706; text-decoration: none; font-weight: 800; padding: 0 3px; border-radius: 4px; }
+    .formula-box a.fp-sym { color: #fde68a; border-bottom-color: #fbbf24; }
+    a.fp-sym::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%); background: #78350f; color: #fffbeb; font-family: "Be Vietnam Pro", sans-serif; font-size: 0.72rem; font-weight: 600; white-space: nowrap; padding: 0.34rem 0.6rem; border-radius: 7px; opacity: 0; pointer-events: none; z-index: 90; }
+    a.fp-sym:hover::after { opacity: 1; }
+    details.proof-chain { margin-top: 0.78rem; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 12px; padding: 0.62rem 0.9rem; font-size: 0.84rem; color: #78350f; }
+    details.proof-chain summary { cursor: pointer; font-weight: 700; color: #92400e; list-style: none; }
+    details.proof-chain summary::-webkit-details-marker { display: none; }
+    details.proof-chain .proof-steps { margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed #fcd34d; display: flex; flex-direction: column; gap: 0.35rem; }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -535,7 +600,7 @@
         <h3><span class="tag-dot"></span> 1. Tại sao nhân với j lại xoay đúng 90&deg;?</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong>Ký hiệu riêng của Kỹ thuật Điện:</strong> Toán học dùng chữ <span class="mono">i</span> cho <span class="mono">&radic;-1</span>, nhưng Kỹ thuật Điện đã dùng <span class="mono">i</span> cho <strong>dòng điện tức thời</strong> nên dùng chữ <span class="mono">j</span> (<span class="mono">j&sup2; = &minus;1</span>).
+            <strong>Ký hiệu riêng của Kỹ thuật Điện:</strong> Toán học dùng chữ <span class="mono">i</span> cho <span class="mono">&radic;-1</span>, nhưng Kỹ thuật Điện đã dùng <span class="mono">i</span> cho <strong><a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện tức thời</a></strong> nên dùng chữ <span class="mono">j</span> (<span class="mono">j&sup2; = &minus;1</span>).
           </li>
           <li class="concept-item blue" id="phan-mat-phang-phuc">
             <strong>Bản chất hình học:</strong> Nhân số thực dương với <span class="mono">&minus;1</span> là quay <span class="mono">180&deg;</span> sang phía đối diện trên trục số. Vì <span class="mono">j &middot; j = &minus;1</span>, phép nhân với <span class="mono">j</span> một lần phải là <strong>một nửa phép quay 180&deg;</strong> — tức là quay ngược chiều kim đồng hồ đúng <strong>+90&deg;</strong>!
@@ -543,8 +608,8 @@
           <li class="concept-item teal">
             <strong>Phân chia 2 trục vuông góc (Re, Im):</strong>
             <br />&bull; <strong>+1</strong> (trục thực ngang): Thành phần sinh công thực <strong>R</strong>.
-            <br />&bull; <strong>+j</strong> (trục ảo đứng lên): <a href="bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện cảm</a> <strong>+j&omega;L</strong> (áp sớm hơn dòng 90&deg;).
-            <br />&bull; <strong>&minus;j</strong> (trục ảo hướng xuống): <a href="bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện dung</a> <strong>1/(j&omega;C) = &minus;j/(&omega;C)</strong> (áp trễ hơn dòng 90&deg;).
+            <br />&bull; <strong>+j</strong> (trục ảo đứng lên): <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện cảm</a> <strong>+j&omega;L</strong> (áp sớm hơn dòng 90&deg;).
+            <br />&bull; <strong>&minus;j</strong> (trục ảo hướng xuống): <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện dung</a> <strong>1/(j&omega;C) = &minus;j/(&omega;C)</strong> (áp trễ hơn dòng 90&deg;).
           </li>
         </ul>
       </article>
@@ -566,10 +631,18 @@
           <span class="formula-chip">e<sup>j&varphi;</sup> = cos&varphi; + j sin&varphi;</span>
           <span class="formula-chip">1/j = &minus;j</span>
           <span class="formula-chip">d/dt &rarr; j&omega;</span>
-          <span class="formula-chip">Z = R + j(&omega;L &minus; 1/&omega;C)</span>
+          <span class="formula-chip">Z = <a href="goc_dinh_luat_ohm.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Định luật Ohm R = ρl/S">R</a> + j(&omega;<a href="goc_tu_truong_faraday.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Faraday e = −dΦ/dt">L</a> &minus; 1/&omega;<a href="goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Tụ C tích điện tích q = Cu">C</a>)</span>
         </div>
+        <details class="proof-chain">
+          <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại (Euler &rarr; Đạo hàm j&omega;)</summary>
+          <div class="proof-steps">
+            <span><strong>Tầng 1 (Gốc rễ):</strong> Định luật Ohm <span class="mono">u=Ri</span>, Faraday <span class="mono">u=L di/dt</span>, Điện tích <span class="mono">i=C du/dt</span>.</span>
+            <span><strong>Tầng 2 (Euler):</strong> Biểu diễn sóng sin bằng phần thực của <span class="mono">e<sup>j&omega;t</sup></span>, khi lấy <span class="mono">d/dt(e<sup>j&omega;t</sup>) = j&omega; e<sup>j&omega;t</sup></span>.</span>
+            <span><strong>Tầng 3 (Kết quả):</strong> Phép vi tích phân biến thành nhân/chia đại số với <span class="mono">Z = R + j(&omega;L &minus; 1/(&omega;C))</span>.</span>
+          </div>
+        </details>
         <div class="std-box">
-          <strong>Lưu ý chuẩn hóa kiến thức (<a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Phasor):</strong> Kỹ thuật điện phân biệt hai dạng độ dài Phasor: <strong>Phasor biên độ</strong> <span class="mono">U&#775;<sub>m</sub> = U<sub>m</sub>&angle;&varphi;</span> và <strong>Phasor hiệu dụng (RMS)</strong> <span class="mono">U&#775; = (U<sub>m</sub>/&radic;2)&angle;&varphi;</span>. Khi tính <a href="bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất tác dụng</a> P dùng trực tiếp Phasor hiệu dụng sẽ đỡ quên hệ số <span class="mono">1/2</span>!
+          <strong>Lưu ý chuẩn hóa kiến thức (<a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Phasor):</strong> Kỹ thuật điện phân biệt hai dạng độ dài Phasor: <strong>Phasor biên độ</strong> <span class="mono">U&#775;<sub>m</sub> = U<sub>m</sub>&angle;&varphi;</span> và <strong>Phasor hiệu dụng (RMS)</strong> <span class="mono">U&#775; = (U<sub>m</sub>/&radic;2)&angle;&varphi;</span>. Khi tính <a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất tác dụng</a> P dùng trực tiếp Phasor hiệu dụng sẽ đỡ quên hệ số <span class="mono">1/2</span>!
         </div>
       </article>
     </div>
@@ -578,7 +651,7 @@
       <h3><span class="tag-dot" style="background:var(--teal);"></span> 3. Tự kiểm tra nhanh về Số ảo j &amp; Phasor</h3>
       <div class="quiz-grid">
         <div class="quiz-card">
-          <p>Câu 1: Một vector điện áp <span class="mono">U&#775; = 10&angle;0&deg;</span> (nằm ngang sang phải). Khi nhân với <span class="mono">j&sup3;</span> kết quả chỉ về hướng nào?</p>
+          <p>Câu 1: Một vector <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> <span class="mono">U&#775; = 10&angle;0&deg;</span> (nằm ngang sang phải). Khi nhân với <span class="mono">j&sup3;</span> kết quả chỉ về hướng nào?</p>
           <button class="quiz-opt" data-correct="false">A. Hướng lên trên (+90&deg;)</button>
           <button class="quiz-opt" data-correct="false">B. Hướng sang trái (180&deg;)</button>
           <button class="quiz-opt" data-correct="true">C. Hướng xuống dưới (&minus;90&deg; / 270&deg;), vì j&sup3; = &minus;j</button>

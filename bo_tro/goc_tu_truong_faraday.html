@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gốc rễ Nhân loại #5: Cảm ứng Điện từ Faraday–Lenz &rarr; L, M &amp; Đường dây | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
+      --text: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+      --teal: #0d9488; --teal-soft: #f0fdfa;
+      --amber: #d97706; --amber-soft: #fffbeb;
+      --red: #dc2626; --violet: #7c3aed; --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px; --radius-md: 12px; --max-w: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 4rem; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.72rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); padding: 0.4rem 0.85rem; border-radius: 999px; text-decoration: none; border: 1px solid #bfdbfe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .chapter-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: var(--primary); color: #fff; padding: 0.24rem 0.6rem; border-radius: 6px; }
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.55rem; }
+    .lesson-title-bar h1 { font-size: 0.96rem; font-weight: 700; }
+    .hub-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .hub-tab { font-size: 0.74rem; font-weight: 600; text-decoration: none; color: var(--text-muted); background: var(--surface-soft); padding: 0.32rem 0.62rem; border-radius: 999px; }
+    .hub-tab.active { background: var(--primary); color: #fff; }
+    .stage { max-width: var(--max-w); margin: 1.5rem auto 0; padding: 0 1.25rem; display: flex; flex-direction: column; gap: 1.35rem; }
+    .hero-banner { background: linear-gradient(135deg, #0f172a 0%, #1e40af 58%, #0284c7 100%); color: #fff; border-radius: var(--radius-lg); padding: 1.65rem 1.75rem; box-shadow: var(--shadow-md); }
+    .hero-kicker { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #93c5fd; margin-bottom: 0.35rem; }
+    .hero-banner h2 { font-size: clamp(1.38rem, 2.8vw, 1.92rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .hero-banner p { font-size: 0.94rem; color: #dbeafe; max-width: 82ch; }
+    .lab-panel, .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; box-shadow: var(--shadow-sm); }
+    .lab-panel { box-shadow: var(--shadow-md); }
+    .lab-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .lab-title, .card h3 { font-size: 1.04rem; font-weight: 800; }
+    .card h3 { margin-bottom: 0.75rem; }
+    .lab-badge { font-size: 0.74rem; font-weight: 700; color: var(--primary-dark); background: var(--primary-soft); border: 1px solid #bfdbfe; padding: 0.25rem 0.65rem; border-radius: 999px; }
+    .canvas-wrap, .svg-tree-wrap { width: 100%; background: #0f172a; border-radius: var(--radius-md); border: 1px solid #1e293b; overflow: hidden; }
+    .svg-tree-wrap { background: #f8fafc; border-color: var(--border); }
+    canvas, .svg-tree-wrap svg { display: block; width: 100%; height: auto; }
+    .player-controls { margin-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; justify-content: space-between; background: var(--surface-soft); padding: 0.75rem 0.95rem; border-radius: var(--radius-md); }
+    .btn-action { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 0.45rem 0.85rem; border-radius: 10px; cursor: pointer; }
+    .btn-action.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .slider-grid { margin-top: 0.85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; background: var(--surface-soft); padding: 0.9rem; border-radius: var(--radius-md); }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .slider-item input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .readout-bar { margin-top: 0.85rem; padding: 0.78rem 1rem; border-radius: 10px; background: var(--primary-soft); border: 1px solid #bfdbfe; font-size: 0.86rem; color: #1e3a8a; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: space-between; }
+    .std-box { margin-top: 0.85rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-md); background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--violet); color: #4c1d95; font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);"><span>&larr;</span> Quay lại bài học</a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Gốc rễ Nhân loại #5</span>
+          <h1>Faraday&ndash;Lenz e = &minus;d&Phi;/dt &bull; L &bull; M &bull; Maxwell</h1>
+        </div>
+      </div>
+      <nav class="hub-tabs" aria-label="Kho Gốc rễ Nhân loại">
+        <a href="goc_dien_ap_dong_dien.html" class="hub-tab">1. U &amp; I</a>
+        <a href="goc_cong_suat_nang_luong.html" class="hub-tab">2. P &amp; W</a>
+        <a href="goc_dinh_luat_ohm.html" class="hub-tab">3. Ohm &amp; R</a>
+        <a href="goc_bao_toan_nang_luong.html" class="hub-tab">4. Bảo toàn</a>
+        <a href="goc_tu_truong_faraday.html" class="hub-tab active">5. Faraday &amp; L</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab">Quy chuẩn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Tầng 1: Định luật Cảm ứng Điện từ &bull; Michael Faraday (1831) &ndash; Heinrich Lenz (1834) &ndash; Maxwell (1865)</div>
+      <h2>Từ Thí nghiệm Đưa Nam châm qua Cuộn dây đến u<sub>L</sub> = L&middot;di/dt, Hỗ cảm M &amp; Sóng Đường dây</h2>
+      <p>
+        Năm 1831, Michael Faraday khám phá ra rằng chỉ cần <strong>Từ thông &Phi; xuyên qua vòng dây thay đổi theo thời gian</strong> là lập tức xuất hiện điện áp cảm ứng <span class="mono">e = &minus;d&Phi;/dt</span>. Khi chính dòng điện <span class="mono">i(t)</span> tự tạo ra từ thông <span class="mono">&psi; = L&middot;i</span> móc vòng qua chính nó, định luật Faraday biến ngay thành phương trình cuộn cảm <strong><span class="mono">u<sub>L</sub> = L&middot;di/dt</span></strong>!
+      </p>
+    </section>
+
+    <section class="lab-panel" id="mo-phong-goc-faraday">
+      <div class="lab-header">
+        <div class="lab-title">Hoạt hình Nguyên thủy: Nam châm dao động biến thiên Từ thông &Phi;(t) &rarr; Điện áp u_L = d&Phi;/dt</div>
+        <span class="lab-badge">HTML5 Canvas &bull; 60 FPS</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="farCanvas" width="960" height="340" aria-label="Hoạt hình nam châm dao động qua cuộn dây tạo từ thông biến thiên và sức điện động cảm ứng Faraday"></canvas>
+      </div>
+      <div class="player-controls">
+        <div>
+          <button class="btn-action primary" id="farPlayBtn">Tạm dừng nam châm</button>
+        </div>
+        <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">Kéo tốc độ f cao lên &rarr; |d&Phi;/dt| tăng vọt &rarr; điện áp cảm ứng cực đại!</span>
+      </div>
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="farFSlider"><span>Tốc độ dao động nam châm f</span><span class="mono" id="farFVal">1.0 Hz</span></label>
+          <input type="range" id="farFSlider" min="0.2" max="2.5" step="0.1" value="1.0" />
+        </div>
+        <div class="slider-item">
+          <label for="farNSlider"><span>Số vòng dây cuộn cảm N</span><span class="mono" id="farNVal">4 vòng</span></label>
+          <input type="range" id="farNSlider" min="2" max="8" step="1" value="4" />
+        </div>
+      </div>
+      <div class="readout-bar" id="farReadout"><span>Đang mô phỏng từ thông...</span></div>
+    </section>
+
+    <section class="card" id="pha-he-faraday">
+      <h3>Sơ đồ Phả hệ Công thức: Từ Định luật Faraday–Lenz đến L, M, Biến áp &amp; Đường dây dài</h3>
+      <div class="svg-tree-wrap">
+        <svg viewBox="0 0 920 250" aria-label="Sơ đồ phả hệ công thức cảm ứng Faraday">
+          <rect width="920" height="250" fill="#f8fafc" />
+          <rect x="14" y="14" width="250" height="222" rx="12" fill="#eff6ff" stroke="#bfdbfe" />
+          <text x="139" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">TẦNG 1: GỐC RỄ NHÂN LOẠI</text>
+          <rect x="294" y="14" width="290" height="222" rx="12" fill="#f0fdfa" stroke="#99f6e4" />
+          <text x="439" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">TẦNG 2: TỰ CẢM &amp; HỖ CẢM</text>
+          <rect x="614" y="14" width="292" height="222" rx="12" fill="#f5f3ff" stroke="#ddd6fe" />
+          <text x="760" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">TẦNG 3: CÔNG THỨC MẠCH</text>
+
+          <rect x="30" y="58" width="218" height="58" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.6" />
+          <text x="139" y="80" text-anchor="middle" font-size="11.2" font-weight="800">Faraday &ndash; Lenz (1831)</text>
+          <text x="139" y="100" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d4ed8">e(t) = −N · dΦ/dt = −dψ/dt</text>
+
+          <rect x="30" y="146" width="218" height="58" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.6" />
+          <text x="139" y="168" text-anchor="middle" font-size="11.2" font-weight="800">Từ trường dòng điện (Ampère)</text>
+          <text x="139" y="188" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d4ed8">ψ = L·i  (hoặc ψ₁ = L₁i₁ ± Mi₂)</text>
+
+          <line x1="248" y1="87" x2="310" y2="112" stroke="#64748b" stroke-width="2" />
+          <line x1="248" y1="175" x2="310" y2="132" stroke="#64748b" stroke-width="2" />
+
+          <rect x="316" y="88" width="246" height="72" rx="8" fill="#fff" stroke="#0d9488" stroke-width="1.7" />
+          <text x="439" y="114" text-anchor="middle" font-size="11.5" font-weight="800">Thế ψ vào u = −e = dψ/dt</text>
+          <text x="439" y="136" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#0f766e">u_L = L·di/dt  |  u_M = ±M·di₂/dt</text>
+
+          <line x1="562" y1="124" x2="628" y2="75" stroke="#64748b" stroke-width="2" />
+          <line x1="562" y1="124" x2="628" y2="135" stroke="#64748b" stroke-width="2" />
+          <line x1="562" y1="124" x2="628" y2="195" stroke="#64748b" stroke-width="2" />
+
+          <rect x="634" y="48" width="254" height="50" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="70" text-anchor="middle" font-size="11" font-weight="800">Năng lượng từ trường W_L</text>
+          <text x="761" y="88" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">W_L = ∫ u·i dt = ½·L·i²</text>
+
+          <rect x="634" y="108" width="254" height="54" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="130" text-anchor="middle" font-size="11" font-weight="800">Cảm kháng AC (d/dt → jω)</text>
+          <text x="761" y="148" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">Z_L = jωL  |  X_L = ωL</text>
+
+          <rect x="634" y="172" width="254" height="50" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="194" text-anchor="middle" font-size="11" font-weight="800">Sóng Maxwell Đường dây dài</text>
+          <text x="761" y="212" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">−∂u/∂x = L₀·∂i/∂t + R₀·i</text>
+        </svg>
+      </div>
+      <div class="std-box">
+        <strong>Lưu ý chuẩn hóa kiến thức (Faraday vs Passive Sign Convention):</strong> Dấu trừ trong <span class="mono">e = &minus;d&Phi;/dt</span> biểu thị sức điện động cảm ứng chống lại nguyên nhân sinh ra nó (Định luật Lenz), còn điện áp hai đầu cuộn cảm trong quy ước thụ động IEEE / IEC là <span class="mono">u<sub>L</sub> = &minus;e = +L&middot;di/dt</span>.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goBackLesson(e) { if (document.referrer) { e.preventDefault(); history.back(); return false; } return true; }
+    const canvas = document.getElementById("farCanvas");
+    const ctx = canvas.getContext("2d");
+    const st = { playing: true, t: 0, f: 1.0, N: 4 };
+    document.getElementById("farPlayBtn").addEventListener("click", function() {
+      st.playing = !st.playing; this.textContent = st.playing ? "Tạm dừng nam châm" : "Phát tiếp";
+    });
+    function sync() {
+      st.f = parseFloat(document.getElementById("farFSlider").value);
+      st.N = parseInt(document.getElementById("farNSlider").value);
+      document.getElementById("farFVal").textContent = st.f.toFixed(1) + " Hz";
+      document.getElementById("farNVal").textContent = st.N + " vòng";
+    }
+    ["farFSlider","farNSlider"].forEach(id => document.getElementById(id).addEventListener("input", sync));
+
+    let last = performance.now();
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (st.playing) st.t += dt;
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H);
+
+      const omega = 2 * Math.PI * st.f;
+      const pos = Math.sin(omega * st.t);       // Magnet displacement
+      const flux = Math.cos(omega * st.t * 0.5 + 0.5);
+      // Simpler exact physics: flux(t) = Phi_max * (0.5 + 0.45 * cos(omega*t)), dPhi/dt = -0.45 * omega * sin(omega*t)
+      const phiVal = Math.sin(omega * st.t);
+      const uVal = st.N * st.f * Math.cos(omega * st.t);
+
+      // LEFT: Oscillating Magnet & Coil
+      const magX = 140 + phiVal * 75, magY = 170;
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 12.5px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("1. NAM CHÂM CHUYỂN ĐỘNG QUA CUỘN DÂY", 55, 30);
+
+      // Magnet
+      ctx.fillStyle = "#ef4444"; ctx.fillRect(magX - 55, magY - 18, 55, 36);
+      ctx.fillStyle = "#3b82f6"; ctx.fillRect(magX, magY - 18, 55, 36);
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 13px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+      ctx.fillText("S", magX - 27, magY + 5);
+      ctx.fillText("N", magX + 27, magY + 5);
+
+      // Stationary Coil around x = 310
+      const coilX = 310;
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3.2;
+      for (let i = 0; i < st.N; i++) {
+        ctx.beginPath();
+        ctx.ellipse(coilX + (i - st.N / 2) * 14, magY, 9, 46, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Divider
+      ctx.strokeStyle = "rgba(148,163,184,0.28)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(435, 20); ctx.lineTo(435, H - 20); ctx.stroke();
+
+      // RIGHT: Flux & Induced Voltage Oscilloscope
+      const x0 = 465, pw = 450, yMid = 175;
+      ctx.textAlign = "left"; ctx.fillStyle = "#94a3b8"; ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("2. TỪ THÔNG Φ(t) (XANH) & ÁP CẢM ỨNG u = N·dΦ/dt (VÀNG)", x0, 30);
+      ctx.strokeStyle = "rgba(203,213,225,0.35)"; ctx.beginPath(); ctx.moveTo(x0, yMid); ctx.lineTo(x0 + pw, yMid); ctx.stroke();
+
+      // Flux curve
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4; ctx.beginPath();
+      for (let px = 0; px <= pw; px += 3) {
+        const tau = st.t - (pw - px) * 0.008;
+        const y = yMid - Math.sin(omega * tau) * 55;
+        if (px === 0) ctx.moveTo(x0 + px, y); else ctx.lineTo(x0 + px, y);
+      }
+      ctx.stroke();
+
+      // Induced voltage curve
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.8; ctx.beginPath();
+      for (let px = 0; px <= pw; px += 3) {
+        const tau = st.t - (pw - px) * 0.008;
+        const u = Math.max(-2.2, Math.min(2.2, (st.N / 4) * st.f * Math.cos(omega * tau)));
+        const y = yMid - u * 48;
+        if (px === 0) ctx.moveTo(x0 + px, y); else ctx.lineTo(x0 + px, y);
+      }
+      ctx.stroke();
+
+      document.getElementById("farReadout").innerHTML =
+        `<span><strong>Tốc độ biến thiên f:</strong> <span class="mono">${st.f.toFixed(1)} Hz</span></span>` +
+        `<span><strong>Từ thông móc vòng &psi; = N&Phi;:</strong> <span class="mono">${(st.N * phiVal).toFixed(2)} Wb</span></span>` +
+        `<span><strong>Áp cảm ứng u = d&psi;/dt:</strong> <span class="mono">${uVal.toFixed(2)} V</span></span>`;
+
+      requestAnimationFrame(render);
+    }
+    sync(); requestAnimationFrame(render);
+  </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gốc rễ Nhân loại #2: Công A, Công suất P = A/t &amp; p(t) = u(t)i(t) | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
+      --text: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+      --teal: #0d9488; --teal-soft: #f0fdfa;
+      --amber: #d97706; --amber-soft: #fffbeb;
+      --red: #dc2626; --violet: #7c3aed; --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px; --radius-md: 12px; --max-w: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 4rem; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.72rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); padding: 0.4rem 0.85rem; border-radius: 999px; text-decoration: none; border: 1px solid #bfdbfe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .chapter-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: var(--red); color: #fff; padding: 0.24rem 0.6rem; border-radius: 6px; }
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.55rem; }
+    .lesson-title-bar h1 { font-size: 0.96rem; font-weight: 700; }
+    .hub-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .hub-tab { font-size: 0.74rem; font-weight: 600; text-decoration: none; color: var(--text-muted); background: var(--surface-soft); padding: 0.32rem 0.62rem; border-radius: 999px; }
+    .hub-tab.active { background: var(--red); color: #fff; }
+    .stage { max-width: var(--max-w); margin: 1.5rem auto 0; padding: 0 1.25rem; display: flex; flex-direction: column; gap: 1.35rem; }
+    .hero-banner { background: linear-gradient(135deg, #0f172a 0%, #991b1b 55%, #d97706 100%); color: #fff; border-radius: var(--radius-lg); padding: 1.65rem 1.75rem; box-shadow: var(--shadow-md); }
+    .hero-kicker { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fde68a; margin-bottom: 0.35rem; }
+    .hero-banner h2 { font-size: clamp(1.38rem, 2.8vw, 1.92rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .hero-banner p { font-size: 0.94rem; color: #fef3c7; max-width: 82ch; }
+    .lab-panel, .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; box-shadow: var(--shadow-sm); }
+    .lab-panel { box-shadow: var(--shadow-md); }
+    .lab-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .lab-title, .card h3 { font-size: 1.04rem; font-weight: 800; }
+    .card h3 { margin-bottom: 0.75rem; }
+    .lab-badge { font-size: 0.74rem; font-weight: 700; color: var(--red); background: #fef2f2; border: 1px solid #fecaca; padding: 0.25rem 0.65rem; border-radius: 999px; }
+    .canvas-wrap, .svg-tree-wrap { width: 100%; background: #0f172a; border-radius: var(--radius-md); border: 1px solid #1e293b; overflow: hidden; }
+    .svg-tree-wrap { background: #f8fafc; border-color: var(--border); }
+    canvas, .svg-tree-wrap svg { display: block; width: 100%; height: auto; }
+    .player-controls { margin-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; justify-content: space-between; background: var(--surface-soft); padding: 0.75rem 0.95rem; border-radius: var(--radius-md); }
+    .btn-action { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 0.45rem 0.85rem; border-radius: 10px; cursor: pointer; }
+    .btn-action.primary { background: var(--red); border-color: var(--red); color: #fff; }
+    .slider-grid { margin-top: 0.85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; background: var(--surface-soft); padding: 0.9rem; border-radius: var(--radius-md); }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .slider-item input[type="range"] { width: 100%; accent-color: var(--red); cursor: pointer; }
+    .readout-bar { margin-top: 0.85rem; padding: 0.78rem 1rem; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; font-size: 0.86rem; color: #7f1d1d; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: space-between; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .concept-item { background: var(--surface-soft); border-left: 4px solid var(--red); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 0.75rem 0.95rem; font-size: 0.89rem; }
+    .concept-item.amber { border-left-color: var(--amber); }
+    .std-box { margin-top: 0.85rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-md); background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--violet); color: #4c1d95; font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);"><span>&larr;</span> Quay lại bài học</a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Gốc rễ Nhân loại #2</span>
+          <h1>Công cơ học A &bull; Công suất P = A/t &bull; p = u&middot;i</h1>
+        </div>
+      </div>
+      <nav class="hub-tabs" aria-label="Kho Gốc rễ Nhân loại">
+        <a href="goc_dien_ap_dong_dien.html" class="hub-tab">1. U &amp; I</a>
+        <a href="goc_cong_suat_nang_luong.html" class="hub-tab active">2. P &amp; W</a>
+        <a href="goc_dinh_luat_ohm.html" class="hub-tab">3. Ohm &amp; R</a>
+        <a href="goc_bao_toan_nang_luong.html" class="hub-tab">4. Bảo toàn</a>
+        <a href="goc_tu_truong_faraday.html" class="hub-tab">5. Faraday &amp; L</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab">Quy chuẩn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Tầng 1: Gốc Rễ Tri thức Nhân loại (First Principles) &bull; James Watt (1782) &ndash; James Joule (1841)</div>
+      <h2>Vì sao p(t) = u(t)&middot;i(t) và P = U&middot;I&middot;cos&varphi;? Truy nguyên từ Công suất Cơ học P = A/t!</h2>
+      <p>
+        Công suất không phải phép nhân ngẫu nhiên! Xuất phát từ định nghĩa nguyên thủy của James Watt về tốc độ sinh công <strong><span class="mono">P = dA/dt</span></strong>, chỉ cần thế <span class="mono">dA = u&middot;dq</span> (định nghĩa điện áp) ta khử được biến điện tích <span class="mono">dq</span> và thu ngay phép biến đổi kinh điển: <strong><span class="mono">p = (dA/dq)&middot;(dq/dt) = u&middot;i</span></strong>!
+      </p>
+    </section>
+
+    <section class="lab-panel" id="mo-phong-goc-pw">
+      <div class="lab-header">
+        <div class="lab-title">Hoạt hình Nguyên thủy: Công suất = Lượng năng lượng W bơm mỗi giây (p = u&middot;i vs. P = UI&middot;cos&varphi;)</div>
+        <span class="lab-badge">HTML5 Canvas &bull; 60 FPS</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="pwCanvas" width="960" height="350" aria-label="Hoạt hình công suất tức thời p(t) và giá trị trung bình tác dụng P = UI cos phi"></canvas>
+      </div>
+      <div class="player-controls">
+        <div>
+          <button class="btn-action primary" id="pwPlayBtn">Tạm dừng</button>
+        </div>
+        <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">Kéo góc lệch pha &varphi; tới 90&deg; để thấy P_avg = UI&middot;cos(90&deg;) = 0 (năng lượng chạy đi rồi trả về hết!)</span>
+      </div>
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="pwUSlider"><span>Điện áp hiệu dụng U</span><span class="mono" id="pwUVal">10 V</span></label>
+          <input type="range" id="pwUSlider" min="4" max="20" step="2" value="10" />
+        </div>
+        <div class="slider-item">
+          <label for="pwISlider"><span>Dòng điện hiệu dụng I</span><span class="mono" id="pwIVal">4 A</span></label>
+          <input type="range" id="pwISlider" min="1" max="8" step="1" value="4" />
+        </div>
+        <div class="slider-item">
+          <label for="pwPhiSlider"><span>Góc lệch pha &varphi; (AC)</span><span class="mono" id="pwPhiVal">30&deg;</span></label>
+          <input type="range" id="pwPhiSlider" min="0" max="90" step="5" value="30" />
+        </div>
+      </div>
+      <div class="readout-bar" id="pwReadout"><span>Đang tính toán...</span></div>
+    </section>
+
+    <section class="card" id="pha-he-pw">
+      <h3>Sơ đồ Phả hệ Công thức: Từ P = A/t của James Watt đến p = u&middot;i &amp; P = U&middot;I&middot;cos&varphi;</h3>
+      <div class="svg-tree-wrap">
+        <svg viewBox="0 0 920 265" aria-label="Sơ đồ phả hệ công thức công suất và năng lượng">
+          <rect width="920" height="265" fill="#f8fafc" />
+          <rect x="14" y="14" width="250" height="236" rx="12" fill="#fef2f2" stroke="#fecaca" />
+          <text x="139" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">TẦNG 1: GỐC RỄ NHÂN LOẠI</text>
+          <rect x="294" y="14" width="290" height="236" rx="12" fill="#eff6ff" stroke="#bfdbfe" />
+          <text x="439" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">TẦNG 2: BIẾN ĐỔI VI TÍCH PHÂN</text>
+          <rect x="614" y="14" width="292" height="236" rx="12" fill="#f5f3ff" stroke="#ddd6fe" />
+          <text x="760" y="36" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">TẦNG 3: CÔNG THỨC MẠCH ĐIỆN</text>
+
+          <rect x="30" y="56" width="218" height="56" rx="8" fill="#fff" stroke="#dc2626" stroke-width="1.6" />
+          <text x="139" y="78" text-anchor="middle" font-size="11.5" font-weight="800">Công suất Cơ học (Watt)</text>
+          <text x="139" y="98" text-anchor="middle" font-size="11" font-family="monospace" fill="#991b1b">P = dA/dt = dw/dt (Watt)</text>
+
+          <rect x="30" y="148" width="218" height="56" rx="8" fill="#fff" stroke="#dc2626" stroke-width="1.6" />
+          <text x="139" y="170" text-anchor="middle" font-size="11.5" font-weight="800">Định nghĩa U &amp; I gốc</text>
+          <text x="139" y="190" text-anchor="middle" font-size="11" font-family="monospace" fill="#991b1b">dw = u·dq  và  dq = i·dt</text>
+
+          <line x1="248" y1="84" x2="310" y2="108" stroke="#64748b" stroke-width="2" />
+          <line x1="248" y1="176" x2="310" y2="128" stroke="#64748b" stroke-width="2" />
+          <polygon points="316,118 307,113 307,123" fill="#64748b" />
+
+          <rect x="316" y="72" width="246" height="62" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.6" />
+          <text x="439" y="94" text-anchor="middle" font-size="11.5" font-weight="800">Quy tắc dây chuyền khử dq</text>
+          <text x="439" y="114" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d4ed8">p(t) = dw/dt = u(t)·i(t)</text>
+
+          <rect x="316" y="156" width="246" height="62" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.6" />
+          <text x="439" y="178" text-anchor="middle" font-size="11.5" font-weight="800">Hạ bậc lượng giác sóng sin</text>
+          <text x="439" y="198" text-anchor="middle" font-size="10.2" font-family="monospace" fill="#1d4ed8">2sin(α)sin(α−φ) = cosφ − cos(2α−φ)</text>
+
+          <line x1="562" y1="103" x2="628" y2="75" stroke="#64748b" stroke-width="2" />
+          <polygon points="634,72 624,71 628,79" fill="#64748b" />
+          <line x1="562" y1="187" x2="628" y2="145" stroke="#64748b" stroke-width="2" />
+          <polygon points="634,142 624,142 628,150" fill="#64748b" />
+          <line x1="562" y1="103" x2="628" y2="210" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3" />
+
+          <rect x="634" y="48" width="254" height="54" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="70" text-anchor="middle" font-size="11.5" font-weight="800">Năng lượng tích lũy W</text>
+          <text x="761" y="88" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">W = ∫ u(τ)·i(τ) dτ (Joule)</text>
+
+          <rect x="634" y="114" width="254" height="58" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="136" text-anchor="middle" font-size="11.5" font-weight="800">Công suất tác dụng AC (Chương 2)</text>
+          <text x="761" y="156" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="#6d28d9">P = (1/T)∫p dt = U·I·cos(φ)</text>
+
+          <rect x="634" y="184" width="254" height="54" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.6" />
+          <text x="761" y="206" text-anchor="middle" font-size="11.5" font-weight="800">Nhiệt Joule trên điện trở R</text>
+          <text x="761" y="224" text-anchor="middle" font-size="11" font-family="monospace" fill="#6d28d9">p_R = R·i² = G·u² ≥ 0</text>
+        </svg>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <article class="card">
+        <h3>1. Nguồn gốc Lịch sử (Watt &amp; Joule)</h3>
+        <ul class="concept-list">
+          <li class="concept-item">
+            <strong>Mã lực &rarr; Watt:</strong> Để bán máy hơi nước, James Watt đo tốc độ ngựa kéo nặng (công A chia thời gian t). Đơn vị Watt ra đời: <span class="mono">1 W = 1 J/s</span>.
+          </li>
+          <li class="concept-item amber">
+            <strong>Tương đương Nhiệt – Điện (Joule, 1841):</strong> James Prescott Joule chứng minh dòng điện sinh nhiệt lượng tỉ lệ đúng bằng <span class="mono">R&middot;I&sup2;&middot;t</span>, đặt nền móng cho Định luật Bảo toàn Năng lượng giữa cơ, nhiệt và điện!
+          </li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>2. Ý nghĩa của cos(&varphi;) trong P = U&middot;I&middot;cos(&varphi;)</h3>
+        <div class="std-box" style="margin-top:0;">
+          <strong>Lưu ý chuẩn hóa kiến thức (IEEE / IEC 60027):</strong> Trong mạch xoay chiều, biên độ <span class="mono">U<sub>m</sub> = &radic;2&middot;U</span> và <span class="mono">I<sub>m</sub> = &radic;2&middot;I</span>, nên <span class="mono">&frac12;&middot;U<sub>m</sub>&middot;I<sub>m</sub> = U&middot;I</span>. Công thức chuẩn cho công suất trung bình (Active Power) là <span class="mono">P = U&middot;I&middot;cos&varphi;</span> (Watt), còn phần dao động mượn–trả không sinh công là Công suất phản kháng <span class="mono">Q = U&middot;I&middot;sin&varphi;</span> (var)!
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    function goBackLesson(e) { if (document.referrer) { e.preventDefault(); history.back(); return false; } return true; }
+    const canvas = document.getElementById("pwCanvas");
+    const ctx = canvas.getContext("2d");
+    const st = { playing: true, t: 0, U: 10, I: 4, phiDeg: 30 };
+
+    document.getElementById("pwPlayBtn").addEventListener("click", function() {
+      st.playing = !st.playing; this.textContent = st.playing ? "Tạm dừng" : "Phát tiếp";
+    });
+    function sync() {
+      st.U = parseFloat(document.getElementById("pwUSlider").value);
+      st.I = parseFloat(document.getElementById("pwISlider").value);
+      st.phiDeg = parseFloat(document.getElementById("pwPhiSlider").value);
+      document.getElementById("pwUVal").textContent = st.U + " V";
+      document.getElementById("pwIVal").textContent = st.I + " A";
+      document.getElementById("pwPhiVal").textContent = st.phiDeg + "°";
+    }
+    ["pwUSlider","pwISlider","pwPhiSlider"].forEach(id => document.getElementById(id).addEventListener("input", sync));
+
+    let last = performance.now();
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (st.playing) st.t += dt * 1.4;
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H);
+
+      const phi = (st.phiDeg * Math.PI) / 180;
+      const Pavg = st.U * st.I * Math.cos(phi);
+      const S = st.U * st.I;
+
+      const x0 = 60, pw = 850, midY = 215, scale = 95 / 160;
+      ctx.strokeStyle = "rgba(203,213,225,0.4)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(x0, midY); ctx.lineTo(x0 + pw, midY); ctx.stroke();
+
+      // Fill positive & negative instantaneous power p(t) = U*I*(cos(phi) - cos(2*(wt)-phi))
+      for (let px = 0; px < pw; px += 3) {
+        const wt = st.t + (px / pw) * Math.PI * 4;
+        const pVal = S * (Math.cos(phi) - Math.cos(2 * wt - phi));
+        const yP = midY - pVal * scale;
+        ctx.fillStyle = pVal >= 0 ? "rgba(34, 197, 94, 0.35)" : "rgba(245, 158, 11, 0.45)";
+        ctx.fillRect(x0 + px, Math.min(midY, yP), 3, Math.abs(yP - midY));
+      }
+
+      // Draw P_avg horizontal dashed line
+      const yAvg = midY - Pavg * scale;
+      ctx.strokeStyle = "#f472b6"; ctx.setLineDash([6, 4]); ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(x0, yAvg); ctx.lineTo(x0 + pw, yAvg); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#f8fafc"; ctx.font = "700 12.5px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("Xanh lá: p(t) > 0 (Nguồn bơm sang tải)   |   Vàng cam: p(t) < 0 (Tải trả ngược về nguồn)", x0, 28);
+      ctx.fillStyle = "#f472b6"; ctx.font = "700 12.5px 'JetBrains Mono', monospace";
+      ctx.fillText(`Trung bình P = U·I·cos(${st.phiDeg}°) = ${Pavg.toFixed(1)} W`, x0, Math.max(52, yAvg - 10));
+
+      document.getElementById("pwReadout").innerHTML =
+        `<span><strong>Công suất biểu kiến S = U·I:</strong> <span class="mono">${S.toFixed(1)} VA</span></span>` +
+        `<span><strong>Công suất tác dụng P = U·I·cos&varphi;:</strong> <span class="mono">${Pavg.toFixed(1)} W</span></span>` +
+        `<span><strong>Công suất phản kháng Q = U·I·sin&varphi;:</strong> <span class="mono">${(S*Math.sin(phi)).toFixed(1)} var</span></span>`;
+
+      requestAnimationFrame(render);
+    }
+    sync(); requestAnimationFrame(render);
+  </script>
+</body>
+</html>
