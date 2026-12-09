@@ -315,6 +315,17 @@
     .concept-item.teal { border-left-color: var(--teal); }
     .concept-item.amber { border-left-color: var(--amber); }
 
+    .std-box {
+      margin-top: 0.85rem;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid var(--violet);
+      color: #4c1d95;
+      font-size: 0.84rem;
+    }
+
     .formula-box {
       margin-top: 0.75rem;
       background: #0f172a;
@@ -379,7 +390,59 @@
       color: var(--primary-dark);
       border: 1px solid #bfdbfe;
     }
-  </style>
+  
+    /* Smart Math-Physics Links */
+    a.math-ref {
+      position: relative;
+      color: var(--primary-dark, #1d4ed8);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--violet, #7c3aed);
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease, border-bottom-color 0.15s ease;
+    }
+    a.math-ref:hover {
+      color: var(--violet, #7c3aed);
+      background-color: rgba(124, 58, 237, 0.1);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary, #2563eb);
+    }
+    .formula-box a.math-ref {
+      color: #7dd3fc;
+      border-bottom-color: #c4b5fd;
+    }
+    .formula-box a.math-ref:hover {
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.math-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+    }
+    a.math-ref:hover::after,
+    a.math-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }  </style>
 </head>
 <body>
   <header class="topbar">
@@ -395,11 +458,16 @@
         </div>
       </div>
 
-      <nav class="hub-tabs" aria-label="Kho bài giảng bổ trợ">
-        <a href="bo_tro_luong_giac.html" class="hub-tab">1. Lượng giác</a>
-        <a href="bo_tro_so_phuc.html" class="hub-tab active">2. Số phức &amp; j</a>
-        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab">3. Đại số TT</a>
-        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">4. Vi tích phân</a>
+      <nav class="hub-tabs" aria-label="Kho bách khoa bổ trợ">
+        <a href="bo_tro_luong_giac.html" class="hub-tab">Lượng giác</a>
+        <a href="bo_tro_so_phuc.html" class="hub-tab active">Số phức</a>
+        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab">Đại số TT</a>
+        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">Vi tích phân</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab">Quy chuẩn</a>
+        <a href="bo_tro_linh_kien_rlc.html" class="hub-tab">R-L-C</a>
+        <a href="bo_tro_nguon_mach.html" class="hub-tab">Nguồn</a>
+        <a href="bo_tro_dinh_luat_mach.html" class="hub-tab">Định luật</a>
+        <a href="bo_tro_nang_luong_vat_ly.html" class="hub-tab">Năng lượng</a>
       </nav>
     </div>
   </header>
@@ -409,7 +477,7 @@
       <div class="hero-kicker">Kho Bài giảng Bổ trợ Trực quan Động &bull; Nền tảng #2</div>
       <h2>Số ảo j là Phép Xoay 90&deg; — Vũ khí biến Vi Tích Phân thành Đại số</h2>
       <p>
-        Quên đi định nghĩa khô khan "số không có thật". Trên mặt phẳng phức, số ảo <strong>j</strong> thực chất là một <strong>toán tử xoay ngược chiều kim đồng hồ 90&deg;</strong>! Nhờ công thức Euler <span class="mono">e<sup>j&varphi;</sup> = cos&varphi; + j&middot;sin&varphi;</span>, mọi sóng xoay chiều và phép đạo hàm/tích phân phức tạp biến thành cộng trừ nhân chia vector quay (Phasor) cực kỳ gọn nhẹ.
+        Quên đi định nghĩa khô khan "số không có thật". Trên mặt phẳng phức, số ảo <strong>j</strong> thực chất là một <strong>toán tử xoay ngược chiều kim đồng hồ 90&deg;</strong>! Nhờ công thức Euler <span class="mono">e<sup>j&varphi;</sup> = cos&varphi; + j&middot;sin&varphi;</span>, mọi sóng xoay chiều và phép <a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm</a>/<a href="bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> phức tạp biến thành cộng trừ nhân chia vector quay (Phasor) cực kỳ gọn nhẹ.
       </p>
       <div class="quick-anchors">
         <a href="#mo-phong-phuc" class="anchor-pill">Hoạt hình Xoay 90&deg; &amp; Phasor</a>
@@ -475,8 +543,8 @@
           <li class="concept-item teal">
             <strong>Phân chia 2 trục vuông góc (Re, Im):</strong>
             <br />&bull; <strong>+1</strong> (trục thực ngang): Thành phần sinh công thực <strong>R</strong>.
-            <br />&bull; <strong>+j</strong> (trục ảo đứng lên): Điện cảm <strong>+j&omega;L</strong> (áp sớm hơn dòng 90&deg;).
-            <br />&bull; <strong>&minus;j</strong> (trục ảo hướng xuống): Điện dung <strong>1/(j&omega;C) = &minus;j/(&omega;C)</strong> (áp trễ hơn dòng 90&deg;).
+            <br />&bull; <strong>+j</strong> (trục ảo đứng lên): <a href="bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện cảm</a> <strong>+j&omega;L</strong> (áp sớm hơn dòng 90&deg;).
+            <br />&bull; <strong>&minus;j</strong> (trục ảo hướng xuống): <a href="bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện dung</a> <strong>1/(j&omega;C) = &minus;j/(&omega;C)</strong> (áp trễ hơn dòng 90&deg;).
           </li>
         </ul>
       </article>
@@ -489,9 +557,9 @@
             <br /><span class="mono">e<sup>j&varphi;</sup> = cos(&varphi;) + j&middot;sin(&varphi;)</span>
           </li>
           <li class="concept-item amber" id="phan-phasor">
-            <strong>Tại sao Phasor biến Vi phân thành Nhân đại số?</strong>
-            <br />Vì <span class="mono">u(t) = Re{ U&#775;<sub>m</sub> &middot; e<sup>j&omega;t</sup> }</span>, khi lấy đạo hàm theo thời gian <span class="mono">d/dt</span> của <span class="mono">e<sup>j&omega;t</sup></span> ta rơi thẳng thừa số <span class="mono">j&omega;</span> xuống!
-            <br />&rArr; <strong>Đạo hàm <span class="mono">d/dt &harr; &times; j&omega;</span></strong> (xoay +90&deg;), còn <strong>Tích phân <span class="mono">&int; dt &harr; &divide; j&omega;</span></strong> (xoay &minus;90&deg;)!
+            <strong>Tại sao Phasor biến <a href="bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vi phân</a> thành Nhân đại số?</strong>
+            <br />Vì <span class="mono">u(t) = Re{ U&#775;<sub>m</sub> &middot; e<sup>j&omega;t</sup> }</span>, khi lấy <a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm</a> theo thời gian <span class="mono">d/dt</span> của <span class="mono">e<sup>j&omega;t</sup></span> ta rơi thẳng thừa số <span class="mono">j&omega;</span> xuống!
+            <br />&rArr; <strong><a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm</a> <span class="mono">d/dt &harr; &times; j&omega;</span></strong> (xoay +90&deg;), còn <strong><a href="bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a> <span class="mono">&int; dt &harr; &divide; j&omega;</span></strong> (xoay &minus;90&deg;)!
           </li>
         </ul>
         <div class="formula-box">
@@ -499,6 +567,9 @@
           <span class="formula-chip">1/j = &minus;j</span>
           <span class="formula-chip">d/dt &rarr; j&omega;</span>
           <span class="formula-chip">Z = R + j(&omega;L &minus; 1/&omega;C)</span>
+        </div>
+        <div class="std-box">
+          <strong>Lưu ý chuẩn hóa kiến thức (<a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Phasor):</strong> Kỹ thuật điện phân biệt hai dạng độ dài Phasor: <strong>Phasor biên độ</strong> <span class="mono">U&#775;<sub>m</sub> = U<sub>m</sub>&angle;&varphi;</span> và <strong>Phasor hiệu dụng (RMS)</strong> <span class="mono">U&#775; = (U<sub>m</sub>/&radic;2)&angle;&varphi;</span>. Khi tính <a href="bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất tác dụng</a> P dùng trực tiếp Phasor hiệu dụng sẽ đỡ quên hệ số <span class="mono">1/2</span>!
         </div>
       </article>
     </div>

@@ -311,6 +311,17 @@
     .concept-item.amber { border-left-color: var(--amber); }
     .concept-item.violet { border-left-color: var(--violet); }
 
+    .std-box {
+      margin-top: 0.85rem;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid var(--violet);
+      color: #4c1d95;
+      font-size: 0.84rem;
+    }
+
     .formula-box {
       margin-top: 0.75rem;
       background: #0f172a;
@@ -374,7 +385,59 @@
       color: var(--primary-dark);
       border: 1px solid #bfdbfe;
     }
-  </style>
+  
+    /* Smart Math-Physics Links */
+    a.math-ref {
+      position: relative;
+      color: var(--primary-dark, #1d4ed8);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--violet, #7c3aed);
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease, border-bottom-color 0.15s ease;
+    }
+    a.math-ref:hover {
+      color: var(--violet, #7c3aed);
+      background-color: rgba(124, 58, 237, 0.1);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary, #2563eb);
+    }
+    .formula-box a.math-ref {
+      color: #7dd3fc;
+      border-bottom-color: #c4b5fd;
+    }
+    .formula-box a.math-ref:hover {
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.math-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+    }
+    a.math-ref:hover::after,
+    a.math-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }  </style>
 </head>
 <body>
   <header class="topbar">
@@ -390,11 +453,16 @@
         </div>
       </div>
 
-      <nav class="hub-tabs" aria-label="Kho bài giảng bổ trợ">
-        <a href="bo_tro_luong_giac.html" class="hub-tab">1. Lượng giác</a>
-        <a href="bo_tro_so_phuc.html" class="hub-tab">2. Số phức &amp; j</a>
-        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab active">3. Đại số TT</a>
-        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">4. Vi tích phân</a>
+      <nav class="hub-tabs" aria-label="Kho bách khoa bổ trợ">
+        <a href="bo_tro_luong_giac.html" class="hub-tab">Lượng giác</a>
+        <a href="bo_tro_so_phuc.html" class="hub-tab">Số phức</a>
+        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab active">Đại số TT</a>
+        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">Vi tích phân</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab">Quy chuẩn</a>
+        <a href="bo_tro_linh_kien_rlc.html" class="hub-tab">R-L-C</a>
+        <a href="bo_tro_nguon_mach.html" class="hub-tab">Nguồn</a>
+        <a href="bo_tro_dinh_luat_mach.html" class="hub-tab">Định luật</a>
+        <a href="bo_tro_nang_luong_vat_ly.html" class="hub-tab">Năng lượng</a>
       </nav>
     </div>
   </header>
@@ -417,7 +485,7 @@
     <!-- ANIMATED CIRCUIT + MATRIX + CRAMER VISUALIZER -->
     <section class="lab-panel" id="mo-phong-matran">
       <div class="lab-header">
-        <div class="lab-title">Mô phỏng Dòng chảy Mạch 2 Mắt lưới &harr; Ma trận [R]&middot;[I<sub>v</sub>] = [E]</div>
+        <div class="lab-title">Mô phỏng Dòng chảy Mạch 2 <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Mắt lưới</a> &harr; Ma trận [R]&middot;[I<sub>v</sub>] = [E]</div>
         <span class="lab-badge">HTML5 Canvas &bull; Hoạt hình hạt điện tích</span>
       </div>
 
@@ -469,7 +537,7 @@
         <h3><span class="tag-dot"></span> 1. Bản chất "Tuyến tính" &amp; Hệ phương trình tuyến tính</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong>Hàm bậc nhất thuần:</strong> Điện trở <span class="mono">u = R&middot;i</span>, cuộn cảm <span class="mono">u = L&middot;di/dt</span>, tụ điện <span class="mono">i = C&middot;du/dt</span> đều chỉ chứa <strong>bậc 1</strong> của dòng và áp (không có <span class="mono">i&sup2;</span> hay <span class="mono">sin(u)</span>).
+            <strong>Hàm bậc nhất thuần:</strong> <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a> <span class="mono">u = R&middot;i</span>, <a href="bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cuộn cảm</a> <span class="mono">u = L&middot;di/dt</span>, <a href="bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> <span class="mono">i = C&middot;du/dt</span> đều chỉ chứa <strong>bậc 1</strong> của dòng và áp (không có <span class="mono">i&sup2;</span> hay <span class="mono">sin(u)</span>).
           </li>
           <li class="concept-item teal">
             <strong>Hai tính chất vàng của mạch tuyến tính:</strong>
@@ -483,19 +551,22 @@
         <h3><span class="tag-dot" style="background:var(--teal);"></span> 2. Ma trận tổng trở [Z], Hạng ma trận &amp; Định thức</h3>
         <ul class="concept-list">
           <li class="concept-item teal">
-            <strong>Ý nghĩa từng ô trong Ma trận mắt lưới:</strong>
-            <br />&bull; <strong>Đường chéo chính (Z<sub>11</sub>, Z<sub>22</sub>):</strong> Tổng tất cả điện trở nằm dọc theo chu vi vòng 1, vòng 2 (<em>luôn dương</em>).
-            <br />&bull; <strong>Ô ngoài đường chéo (Z<sub>12</sub> = Z<sub>21</sub> = &minus;R<sub>chung</sub>):</strong> Phần tử chung giữa 2 mắt lưới — ma trận có tính <strong>đối xứng</strong> nếu mạch chỉ chứa R, L, C thụ động!
+            <strong>Ý nghĩa từng ô trong Ma trận <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a>:</strong>
+            <br />&bull; <strong>Đường chéo chính (Z<sub>11</sub>, Z<sub>22</sub>):</strong> Tổng tất cả <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> nằm dọc theo chu vi vòng 1, vòng 2 (<em>luôn dương</em>).
+            <br />&bull; <strong>Ô ngoài đường chéo (Z<sub>12</sub> = Z<sub>21</sub> = &minus;R<sub>chung</sub>):</strong> Phần tử chung giữa 2 <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> — ma trận có tính <strong>đối xứng</strong> nếu mạch chỉ chứa R, L, C thụ động!
           </li>
           <li class="concept-item amber" id="phan-dinh-thuc">
             <strong>Định thức &Delta; = det([Z]) và Quy tắc Cramer:</strong>
-            <br />Nghiệm dòng vòng là <span class="mono">I<sub>1</sub> = &Delta;<sub>1</sub> / &Delta;</span> và <span class="mono">I<sub>2</sub> = &Delta;<sub>2</sub> / &Delta;</span>. Khi mạch có nguồn phụ thuộc gây triệt tiêu <span class="mono">&Delta; = 0</span>, ma trận bị <em>suy biến</em> (mất khả nghịch) &mdash; mạch xảy ra cộng hưởng lý tưởng hoặc vô nghiệm!
+            <br />Nghiệm dòng vòng là <span class="mono">I<sub>1</sub> = &Delta;<sub>1</sub> / &Delta;</span> và <span class="mono">I<sub>2</sub> = &Delta;<sub>2</sub> / &Delta;</span>. Khi mạch có <a href="bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn phụ thuộc</a> gây triệt tiêu <span class="mono">&Delta; = 0</span>, ma trận bị <em>suy biến</em> (mất khả nghịch) &mdash; mạch xảy ra <a href="bo_tro_nang_luong_vat_ly.html#cong-huong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cộng hưởng</a> lý tưởng hoặc vô nghiệm!
           </li>
         </ul>
         <div class="formula-box">
-          <span class="formula-chip">rank(A<sub>KCL</sub>) = d &minus; 1</span>
+          <span class="formula-chip">rank(A<sub><a href="bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">KCL</a></sub>) = d &minus; 1</span>
           <span class="formula-chip">[Z]&middot;[I] = [E]</span>
           <span class="formula-chip">I<sub>k</sub> = &Delta;<sub>k</sub> / &Delta;</span>
+        </div>
+        <div class="std-box">
+          <strong>Lưu ý chuẩn hóa kiến thức (Quy ước dấu Ma trận):</strong> Theo chuẩn <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>, khi chọn mọi <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">dòng mắt lưới</a> cùng chiều kim đồng hồ, phần tử chung giữa 2 vòng luôn mang dấu <strong>trừ (&minus;R<sub>chung</sub>)</strong> ngoài đường chéo vì hai <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">dòng mắt lưới</a> đi <em>ngược chiều nhau</em> qua nhánh chung đó.
         </div>
       </article>
     </div>
@@ -504,7 +575,7 @@
       <h3><span class="tag-dot" style="background:var(--violet);"></span> 3. Tự kiểm tra nhanh về Ma trận &amp; Tuyến tính</h3>
       <div class="quiz-grid">
         <div class="quiz-card">
-          <p>Câu 1: Một mạch điện tuyến tính gồm nguồn E = 10 V tạo ra dòng qua tải là I = 2 A. Nếu nâng nguồn lên E' = 30 V và giữ nguyên mọi điện trở, dòng I' bằng bao nhiêu?</p>
+          <p>Câu 1: Một mạch điện tuyến tính gồm nguồn E = 10 V tạo ra dòng qua tải là I = 2 A. Nếu nâng nguồn lên E' = 30 V và giữ nguyên mọi <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a>, dòng I' bằng bao nhiêu?</p>
           <button class="quiz-opt" data-correct="false">A. 2 A (không đổi)</button>
           <button class="quiz-opt" data-correct="true">B. 6 A (vì tính chất tỷ lệ: E tăng 3 lần &rArr; I tăng 3 lần)</button>
           <button class="quiz-opt" data-correct="false">C. 18 A (tăng 9 lần)</button>
@@ -686,7 +757,7 @@
       drawParticles([[xM, yT], [xM, yB]], Imid, "#fbbf24");
       drawParticles([[xM, yT], [xR, yT], [xR, yB], [xM, yB]], Ib, "#2dd4bf");
 
-      // Source E1 on left vertical leg
+      // Source E1 on left vertical leg (+ top, - bottom)
       ctx.fillStyle = "#451a03";
       ctx.strokeStyle = "#f59e0b";
       ctx.lineWidth = 2.4;
@@ -694,13 +765,21 @@
       ctx.fillStyle = "#fbbf24";
       ctx.font = "700 11px 'JetBrains Mono', monospace";
       ctx.textAlign = "center";
-      ctx.fillText("+" + st.E1 + "V", xL, (yT + yB) / 2 + 4);
+      ctx.fillText(st.E1 + "V", xL, (yT + yB) / 2 + 4);
+      ctx.fillStyle = "#fca5a5";
+      ctx.fillText("+", xL - 18, (yT + yB) / 2 - 26);
+      ctx.fillStyle = "#93c5fd";
+      ctx.fillText("−", xL - 18, (yT + yB) / 2 + 34);
 
-      // Source E2 on right vertical leg
+      // Source E2 on right vertical leg (+ top, - bottom)
       ctx.fillStyle = "#451a03";
       ctx.beginPath(); ctx.arc(xR, (yT + yB) / 2, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#fbbf24";
-      ctx.fillText("+" + st.E2 + "V", xR, (yT + yB) / 2 + 4);
+      ctx.fillText(st.E2 + "V", xR, (yT + yB) / 2 + 4);
+      ctx.fillStyle = "#fca5a5";
+      ctx.fillText("+", xR + 18, (yT + yB) / 2 - 26);
+      ctx.fillStyle = "#93c5fd";
+      ctx.fillText("−", xR + 18, (yT + yB) / 2 + 34);
 
       // Resistors
       drawResistor((xL + xM) / 2, yT, true, "R₁=" + st.R1 + "Ω");

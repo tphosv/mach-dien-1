@@ -272,6 +272,17 @@
       color: #115e59;
     }
 
+    .std-box {
+      margin-top: 0.85rem;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid var(--violet);
+      color: #4c1d95;
+      font-size: 0.84rem;
+    }
+
     /* Interactive Lab Panel */
     .lab-panel {
       background: var(--surface);
@@ -826,7 +837,7 @@
     <!-- ==================== SLIDE 1: POWER & SIGN CONVENTIONS ==================== -->
     <section class="slide active" data-title="1.4 Công suất tức thời & Quy ước Hấp thu / Phát">
       <div class="slide-header">
-        <div class="slide-kicker">Phân cảnh 1 / 5 &bull; Công suất tức thời &amp; Năng lượng</div>
+        <div class="slide-kicker">Phân cảnh 1 / 5 &bull; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất tức thời</a> &amp; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a></div>
         <h2>Công suất tức thời p(t), Năng lượng W &amp; Quy ước Dấu</h2>
       </div>
 
@@ -835,28 +846,31 @@
           <div class="card-title">Hấp thu hay Phát ra? Nhìn vào chiều dòng i và dấu áp u!</div>
           <ul class="concept-list">
             <li class="concept-item">
-              <strong>Công suất tức thời (Watt - W) &amp; Năng lượng (Joule - J):</strong> Năng lượng vô cùng bé đưa vào phần mạch trong <em>dt</em> là <span class="mono">dw = u&middot;dq = u&middot;i&middot;dt</span>. Do đó công suất là tốc độ trao đổi năng lượng:
+              <strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất tức thời</a> (Watt - W) &amp; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> (<a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Joule</a> - J):</strong> <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> vô cùng bé đưa vào phần mạch trong <em>dt</em> là <span class="mono">dw = u&middot;dq = u&middot;i&middot;dt</span>. Do đó <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> là tốc độ trao đổi <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>:
               <br /><span class="mono">p(t) = dw/dt = u(t)&middot;i(t)</span> &nbsp;|&nbsp; <span class="mono">W = &int;<sub>t₀</sub><sup>t₀+&Delta;t</sup> u(t)i(t)dt</span>
             </li>
             <li class="concept-item teal">
               <strong>1. Quy ước thụ động (Dòng <em>i</em> đi VÀO cực +):</strong>
-              <br />Tích <span class="mono">p = u&middot;i</span> là <strong>công suất hấp thu</strong> (nhận vào):
-              <br />&bull; Nếu <span class="mono">p &gt; 0</span>: phần tử <em>thực sự hấp thu</em> năng lượng.
-              <br />&bull; Nếu <span class="mono">p &lt; 0</span>: phần tử <em>thực sự phát ra</em> năng lượng (công suất phát là <span class="mono">|p|</span>).
+              <br />Tích <span class="mono">p = u&middot;i</span> là <strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> hấp thu</strong> (nhận vào):
+              <br />&bull; Nếu <span class="mono">p &gt; 0</span>: phần tử <em>thực sự hấp thu</em> <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>.
+              <br />&bull; Nếu <span class="mono">p &lt; 0</span>: phần tử <em>thực sự phát ra</em> <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> (<a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> phát là <span class="mono">|p|</span>).
             </li>
             <li class="concept-item amber">
               <strong>2. Quy ước phát (Dòng <em>i</em> đi RA khỏi cực +):</strong>
-              <br />Tích <span class="mono">p<sub>f</sub> = u&middot;i</span> là <strong>công suất phát ra</strong>: <span class="mono">p<sub>f</sub> &gt; 0</span> là phát thật; <span class="mono">p<sub>f</sub> &lt; 0</span> là hấp thu thật.
+              <br />Tích <span class="mono">p<sub>f</sub> = u&middot;i</span> là <strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> phát ra</strong>: <span class="mono">p<sub>f</sub> &gt; 0</span> là phát thật; <span class="mono">p<sub>f</sub> &lt; 0</span> là hấp thu thật.
             </li>
           </ul>
           <div class="note-banner blue">
-            <strong>Điểm mấu chốt:</strong> Nói <em>"phát ra công suất &minus;10 W"</em> hoàn toàn tương đương với <em>"hấp thu công suất +10 W"</em>! Đổi chiều mũi tên hoặc đổi dấu số chỉ làm đổi cách gọi đại số, <strong>trạng thái vật lý thật không hề thay đổi</strong>.
+            <strong>Điểm mấu chốt:</strong> Nói <em>"phát ra <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> &minus;10 W"</em> hoàn toàn tương đương với <em>"hấp thu <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> +10 W"</em>! Đổi chiều mũi tên hoặc đổi dấu số chỉ làm đổi cách gọi đại số, <strong>trạng thái vật lý thật không hề thay đổi</strong>.
+          </div>
+          <div class="std-box">
+            <strong>Lưu ý chuẩn hóa kiến thức (<a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Passive Sign Convention):</strong> Chuẩn quốc tế <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> và <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> thống nhất dùng <strong>Quy ước Thụ động</strong> làm chuẩn mặc định cho mọi phần tử hai cực: khi dòng <span class="mono">i</span> đi VÀO cực <span class="mono">(+)</span> của <span class="mono">u</span> thì <span class="mono">p = u&middot;i &gt; 0</span> nghĩa là phần tử hấp thu <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a>, <span class="mono">p &lt; 0</span> là đang phát <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> ra mạch ngoài.
           </div>
         </div>
 
         <div class="lab-panel">
           <div class="lab-header">
-            <span class="card-title" style="margin:0;">Thí nghiệm Dòng chảy Năng lượng: Hấp thu vs. Phát ra</span>
+            <span class="card-title" style="margin:0;">Thí nghiệm Dòng chảy <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a>: Hấp thu vs. Phát ra</span>
             <span class="lab-badge">Kiểm tra dấu p(t)</span>
           </div>
 
@@ -925,7 +939,7 @@
     <!-- ==================== SLIDE 2: POWER & ENERGY OF R, C, L ==================== -->
     <section class="slide" data-title="Công suất & Năng lượng trên R, C, L">
       <div class="slide-header">
-        <div class="slide-kicker">Phân cảnh 2 / 5 &bull; Hai cơ chế năng lượng hoàn toàn khác nhau</div>
+        <div class="slide-kicker">Phân cảnh 2 / 5 &bull; Hai cơ chế <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> hoàn toàn khác nhau</div>
         <h2>Công suất &amp; Năng lượng trên Điện trở R, Tụ điện C và Cuộn cảm L</h2>
       </div>
 
@@ -934,17 +948,17 @@
           <div class="card-title">Tiêu tán một chiều (R) vs. Tích–Phóng tuần hoàn (C, L)</div>
           <ul class="concept-list">
             <li class="concept-item red">
-              <strong>1. Điện trở R (Chỉ tiêu hao):</strong>
+              <strong>1. <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a> R (Chỉ tiêu hao):</strong>
               <br /><span class="mono">p<sub>R</sub>(t) = R&middot;i&sup2;(t) = G&middot;u&sup2;(t) &ge; 0</span> &nbsp;|&nbsp; <span class="mono">W<sub>R</sub> = &int; R&middot;i&sup2;(t)dt &ge; 0</span>
-              <br />Với R &gt; 0, công suất <strong>luôn dương</strong> &rArr; điện năng biến thành nhiệt năng vĩnh viễn, không bao giờ trả lại.
+              <br />Với R &gt; 0, <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> <strong>luôn dương</strong> &rArr; điện năng biến thành <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nhiệt năng</a> vĩnh viễn, không bao giờ trả lại.
             </li>
             <li class="concept-item teal">
-              <strong>2. Điện dung C (Tích phóng trường điện):</strong>
+              <strong>2. <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện dung</a> C (Tích phóng trường điện):</strong>
               <br /><span class="mono">p<sub>C</sub>(t) = C&middot;u(t)&middot;du/dt</span> &nbsp;|&nbsp; <span class="mono">W<sub>C</sub>(t) = &frac12;&middot;C&middot;u&sup2;(t)</span>
-              <br /><span class="mono">&Delta;W<sub>C</sub> = &frac12;&middot;C&middot;(u<sub>2</sub>&sup2; &minus; u<sub>1</sub>&sup2;)</span>. Khi <span class="mono">|u|</span> tăng &rarr; tụ tích năng lượng; khi <span class="mono">|u|</span> giảm &rarr; tụ phóng trả toàn bộ ra ngoài!
+              <br /><span class="mono">&Delta;W<sub>C</sub> = &frac12;&middot;C&middot;(u<sub>2</sub>&sup2; &minus; u<sub>1</sub>&sup2;)</span>. Khi <span class="mono">|u|</span> tăng &rarr; tụ tích <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>; khi <span class="mono">|u|</span> giảm &rarr; tụ phóng trả toàn bộ ra ngoài!
             </li>
             <li class="concept-item">
-              <strong>3. Điện cảm L (Tích phóng trường từ):</strong>
+              <strong>3. <a href="bo_tro/bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện cảm</a> L (Tích phóng trường từ):</strong>
               <br /><span class="mono">p<sub>L</sub>(t) = L&middot;i(t)&middot;di/dt</span> &nbsp;|&nbsp; <span class="mono">W<sub>L</sub>(t) = &frac12;&middot;L&middot;i&sup2;(t)</span>
               <br /><span class="mono">&Delta;W<sub>L</sub> = &frac12;&middot;L&middot;(i<sub>2</sub>&sup2; &minus; i<sub>1</sub>&sup2;)</span>. Khi <span class="mono">|i|</span> tăng &rarr; cuộn dây tích từ trường; khi <span class="mono">|i|</span> giảm &rarr; phóng trả lại mạch.
             </li>
@@ -953,7 +967,7 @@
 
         <div class="lab-panel">
           <div class="lab-header">
-            <span class="card-title" style="margin:0;">Đồ thị Công suất p(t) &amp; Năng lượng W(t) trong mạch xoay chiều</span>
+            <span class="card-title" style="margin:0;">Đồ thị <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất</a> p(t) &amp; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> W(t) trong mạch xoay chiều</span>
             <span class="lab-badge">Tích vs. Phóng</span>
           </div>
 
@@ -991,7 +1005,7 @@
           </div>
 
           <div class="readout-bar" id="s2Readout">
-            <span>Trên <strong>điện trở R</strong>: u và i cùng dấu tại mọi thời điểm &rArr; đường <strong>p(t) nằm hoàn toàn phía trên trục 0</strong> (chỉ tiêu hao nhiệt!).</span>
+            <span>Trên <strong><a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> R</strong>: u và i cùng dấu tại mọi thời điểm &rArr; đường <strong>p(t) nằm hoàn toàn phía trên trục 0</strong> (chỉ tiêu hao nhiệt!).</span>
           </div>
         </div>
       </div>
@@ -1009,18 +1023,18 @@
           <div class="card-title">Vì sao hệ số ghép k luôn &le; 1? Và thế nào là Tích cực?</div>
           <ul class="concept-list">
             <li class="concept-item">
-              <strong>Năng lượng hai cuộn dây ghép hỗ cảm:</strong>
+              <strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> hai cuộn dây ghép hỗ cảm:</strong>
               <br /><span class="mono">W(t) = &frac12;L₁i₁&sup2; + &frac12;L₂i₂&sup2; &plusmn; M&middot;i₁i₂</span>
-              <br />Vì hai cuộn dây là hệ thụ động, năng lượng từ trường tích lũy phải luôn không âm (<span class="mono">W &ge; 0</span>) với mọi dòng <span class="mono">i₁, i₂</span>. Giải bất đẳng thức tam thức bậc 2 này buộc phải có <span class="mono">M&sup2; &le; L₁L₂</span> &rArr; <span class="mono">k = M/&radic;(L₁L₂) &le; 1</span>!
+              <br />Vì hai cuộn dây là hệ thụ động, <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> từ trường tích lũy phải luôn không âm (<span class="mono">W &ge; 0</span>) với mọi dòng <span class="mono">i₁, i₂</span>. Giải bất đẳng thức tam thức bậc 2 này buộc phải có <span class="mono">M&sup2; &le; L₁L₂</span> &rArr; <span class="mono">k = M/&radic;(L₁L₂) &le; 1</span>!
             </li>
             <li class="concept-item teal">
-              <strong>Phần tử thụ động (Passive):</strong> Tổng năng lượng cung cấp cho nó từ quá khứ tới thời điểm <em>t</em> bất kỳ luôn không âm:
+              <strong>Phần tử thụ động (Passive):</strong> Tổng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> cung cấp cho nó từ quá khứ tới thời điểm <em>t</em> bất kỳ luôn không âm:
               <br /><span class="mono">W(t) = &int;<sub>&minus;&infin;</sub><sup>t</sup> u(&tau;)i(&tau;)d&tau; &ge; 0</span> (với <em>i</em> vào cực +).
-              <br />Gồm: Điện trở R, tụ C, cuộn cảm L, cặp cuộn hỗ cảm, biến áp.
+              <br />Gồm: <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a> R, tụ C, <a href="bo_tro/bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cuộn cảm</a> L, cặp cuộn hỗ cảm, biến áp.
             </li>
             <li class="concept-item amber">
-              <strong>Phần tử tích cực (Active):</strong> Vi phạm điều kiện <span class="mono">W(t) &ge; 0</span> (tức có khả năng phát ròng năng lượng hoặc khuếch đại tín hiệu).
-              <br />Gồm: Nguồn áp/dòng (độc lập &amp; phụ thuộc), pin, ắc-qui, máy phát điện, Transistor, Op-Amp.
+              <strong>Phần tử tích cực (Active):</strong> Vi phạm điều kiện <span class="mono">W(t) &ge; 0</span> (tức có khả năng phát ròng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> hoặc khuếch đại tín hiệu).
+              <br />Gồm: <a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Nguồn áp</a>/dòng (độc lập &amp; phụ thuộc), pin, ắc-qui, máy phát điện, <a href="bo_tro/bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Transistor</a>, <a href="bo_tro/bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Op-Amp</a>.
             </li>
           </ul>
         </div>
@@ -1097,23 +1111,23 @@
               <span class="analogy-tag" style="background:var(--teal-soft);color:var(--teal);">1. Xe điện &amp; Phanh tái sinh</span>
               <p style="font-size:0.84rem;">
                 &bull; <strong>Khi tăng tốc / leo dốc (p &gt; 0):</strong> Động cơ <em>hấp thu</em> điện từ pin.<br />
-                &bull; <strong>Khi xuống dốc (p &lt; 0):</strong> Động cơ hóa máy phát, <em>phóng trả</em> điện về sạc lại pin (giống hệt tụ C &amp; cuộn L phóng năng lượng!).<br />
-                &bull; <strong>Má phanh ma sát:</strong> Chính là <em>điện trở R</em> &mdash; biến động năng thành nhiệt nóng, không thể thu hồi.
+                &bull; <strong>Khi xuống dốc (p &lt; 0):</strong> Động cơ hóa máy phát, <em>phóng trả</em> điện về sạc lại pin (giống hệt tụ C &amp; cuộn L phóng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>!).<br />
+                &bull; <strong>Má phanh ma sát:</strong> Chính là <em><a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> R</em> &mdash; biến động năng thành nhiệt nóng, không thể thu hồi.
               </p>
             </div>
             <div class="analogy-card">
               <span class="analogy-tag" style="background:var(--primary-soft);color:var(--primary-dark);">2. Động năng &amp; Thế năng Cơ học</span>
               <p style="font-size:0.84rem;">
                 Công thức <span class="mono">W<sub>L</sub> = &frac12;Li&sup2;</span> giống hệt <strong>Động năng</strong> <span class="mono">W<sub>đ</sub> = &frac12;mv&sup2;</span> (L &harr; khối lượng m, i &harr; vận tốc v)!<br />
-                Công thức <span class="mono">W<sub>C</sub> = &frac12;Cu&sup2;</span> giống hệt <strong>Thế năng lò xo</strong> <span class="mono">W<sub>t</sub> = &frac12;kx&sup2;</span>!<br />
-                Và công suất cơ học <span class="mono">P = F&middot;v</span> chính là <span class="mono">p = u&middot;i</span>!
+                Công thức <span class="mono">W<sub>C</sub> = &frac12;Cu&sup2;</span> giống hệt <strong>Thế năng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#thuy-luc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">lò xo</a></strong> <span class="mono">W<sub>t</sub> = &frac12;kx&sup2;</span>!<br />
+                Và <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> cơ học <span class="mono">P = F&middot;v</span> chính là <span class="mono">p = u&middot;i</span>!
               </p>
             </div>
             <div class="analogy-card">
-              <span class="analogy-tag" style="background:var(--amber-soft);color:#b45309;">3. Công suất (W) vs. Số điện (kWh)</span>
+              <span class="analogy-tag" style="background:var(--amber-soft);color:#b45309;">3. <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất</a> (W) vs. Số điện (kWh)</span>
               <p style="font-size:0.84rem;">
-                <strong>Công suất (W, kW)</strong> là <em>tốc độ</em> tiêu thụ điện tại một lúc (như tốc độ chạy xe km/h).<br />
-                <strong>Năng lượng (J, kWh)</strong> là <em>tổng lượng điện</em> đã dùng trong cả tháng (như tổng quãng đường km trên đồng hồ công-tơ-mét): <span class="mono">1 kWh = 1000 W &times; 3600 s = 3.600.000 J</span>!
+                <strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất</a> (W, kW)</strong> là <em>tốc độ</em> tiêu thụ điện tại một lúc (như tốc độ chạy xe km/h).<br />
+                <strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> (J, kWh)</strong> là <em>tổng lượng điện</em> đã dùng trong cả tháng (như tổng quãng đường km trên đồng hồ công-tơ-mét): <span class="mono">1 kWh = 1000 W &times; 3600 s = 3.600.000 J</span>!
               </p>
             </div>
           </div>
@@ -1139,7 +1153,7 @@
           </div>
 
           <div class="readout-bar" id="s4Readout">
-            <span><strong>Leo dốc (p &gt; 0):</strong> Pin đang <em>phát</em> công suất (+2000 W) còn động cơ <em>hấp thu</em> (+2000 W) để đưa xe lên cao.</span>
+            <span><strong>Leo dốc (p &gt; 0):</strong> Pin đang <em>phát</em> <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> (+2000 W) còn động cơ <em>hấp thu</em> (+2000 W) để đưa xe lên cao.</span>
           </div>
         </div>
       </div>
@@ -1164,31 +1178,31 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Công suất tổng quát</strong></td>
+              <td><strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất</a> tổng quát</strong></td>
               <td class="mono">p(t) = u(t)&middot;i(t)</td>
               <td>Watt (W)</td>
               <td>i vào (+) &rArr; p &gt; 0 là hấp thu; i ra (+) &rArr; p<sub>f</sub> &gt; 0 là phát.</td>
             </tr>
             <tr>
-              <td><strong>Năng lượng tổng quát</strong></td>
+              <td><strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> tổng quát</strong></td>
               <td class="mono">W = &int;<sub>t₀</sub><sup>t</sup> u(&tau;)i(&tau;)d&tau;</td>
-              <td>Joule (J)</td>
+              <td><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Joule</a> (J)</td>
               <td>1 kWh = 3.6 &times; 10<sup>6</sup> J.</td>
             </tr>
             <tr>
-              <td><strong>Điện trở R</strong></td>
+              <td><strong><a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a> R</strong></td>
               <td class="mono">p<sub>R</sub> = R&middot;i&sup2; = G&middot;u&sup2; &ge; 0</td>
               <td>W / J</td>
               <td>Chỉ tiêu tán nhiệt (W<sub>R</sub> &ge; 0), phần tử thụ động.</td>
             </tr>
             <tr>
-              <td><strong>Điện dung C</strong></td>
+              <td><strong><a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện dung</a> C</strong></td>
               <td class="mono">p<sub>C</sub> = C&middot;u&middot;du/dt | W<sub>C</sub> = &frac12;Cu&sup2;</td>
               <td>W / J</td>
               <td>Tích phóng trường điện; <span class="mono">&Delta;W<sub>C</sub> = &frac12;C(u<sub>2</sub>&sup2; &minus; u<sub>1</sub>&sup2;)</span>.</td>
             </tr>
             <tr>
-              <td><strong>Điện cảm L</strong></td>
+              <td><strong><a href="bo_tro/bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện cảm</a> L</strong></td>
               <td class="mono">p<sub>L</sub> = L&middot;i&middot;di/dt | W<sub>L</sub> = &frac12;Li&sup2;</td>
               <td>W / J</td>
               <td>Tích phóng trường từ; <span class="mono">&Delta;W<sub>L</sub> = &frac12;L(i<sub>2</sub>&sup2; &minus; i<sub>1</sub>&sup2;)</span>.</td>
@@ -1203,7 +1217,7 @@
               <td><strong>Thụ động vs. Tích cực</strong></td>
               <td class="mono">&int;<sub>&minus;&infin;</sub><sup>t</sup> u(&tau;)i(&tau;)d&tau; &ge; 0</td>
               <td>J</td>
-              <td>R, L, C, biến áp là thụ động; Nguồn, Transistor, Op-Amp là tích cực.</td>
+              <td>R, L, C, biến áp là thụ động; Nguồn, <a href="bo_tro/bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Transistor</a>, <a href="bo_tro/bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Op-Amp</a> là tích cực.</td>
             </tr>
           </tbody>
         </table>
@@ -1219,7 +1233,7 @@
           </div>
         </div>
         <div class="quiz-card">
-          <p>Câu 2: Nếu điện áp trên tụ điện C giảm từ &minus;10 V xuống &minus;4 V (tức |u| giảm từ 10 V xuống 4 V), tụ điện đang ở trạng thái nào?</p>
+          <p>Câu 2: Nếu điện áp trên <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> C giảm từ &minus;10 V xuống &minus;4 V (tức |u| giảm từ 10 V xuống 4 V), <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> đang ở trạng thái nào?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="false">A. Đang tích thêm năng lượng</button>
             <button class="quiz-opt" data-correct="true">B. Đang phóng năng lượng ra mạch ngoài</button>
@@ -1246,13 +1260,13 @@
         <!-- Exercise 1 -->
         <article class="exercise-card">
           <div class="exercise-head">
-            <span class="exercise-badge">Bài 1 &bull; Cân bằng công suất</span>
+            <span class="exercise-badge">Bài 1 &bull; Cân bằng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a></span>
             <span class="exercise-diff">Sạc pin &amp; Kiểm tra dấu</span>
           </div>
           <p class="exercise-prompt">
             Một hệ thống nhỏ gồm 3 phần tử A, B, C mắc nối tiếp thành một vòng kín với dòng điện chạy cùng chiều kim đồng hồ <span class="mono">i = 2 A</span>. Biết điện áp trên từng phần tử theo quy ước chiều như hình vẽ là: <span class="mono">u<sub>A</sub> = +24 V</span>, <span class="mono">u<sub>B</sub> = +16 V</span>, <span class="mono">u<sub>C</sub> = +8 V</span>.
-            <br />a) Tính công suất tức thời của từng phần tử A, B, C và cho biết phần tử nào đang <strong>phát</strong>, phần tử nào đang <strong>hấp thu</strong> năng lượng.
-            <br />b) Kiểm tra định luật bảo toàn tổng công suất trong mạch (<span class="mono">&sum; p<sub>hấp thu</sub> = &sum; p<sub>phát</sub></span>).
+            <br />a) Tính <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất tức thời</a> của từng phần tử A, B, C và cho biết phần tử nào đang <strong>phát</strong>, phần tử nào đang <strong>hấp thu</strong> <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>.
+            <br />b) Kiểm tra định luật <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn</a> tổng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> trong mạch (<span class="mono">&sum; p<sub>hấp thu</sub> = &sum; p<sub>phát</sub></span>).
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 120" aria-label="Sơ đồ vòng kín 3 phần tử bài tập 1">
@@ -1284,23 +1298,23 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>a) Phân tích quy ước dòng &amp; áp trên từng phần tử:</strong></p>
-            <p>&bull; Phần tử <strong>A</strong>: Dòng <span class="mono">i = 2 A</span> đi <strong>RA khỏi cực (+)</strong> (quy ước phát) &rArr; công suất phát <span class="mono">p<sub>fA</sub> = u<sub>A</sub>&middot;i = 24 &times; 2 = +48 W</span> &rArr; <strong>A đang PHÁT ra 48 W</strong>.</p>
-            <p>&bull; Phần tử <strong>B</strong>: Dòng <span class="mono">i = 2 A</span> đi <strong>VÀO cực (+)</strong> (quy ước thụ động) &rArr; công suất hấp thu <span class="mono">p<sub>B</sub> = u<sub>B</sub>&middot;i = 16 &times; 2 = +32 W</span> &rArr; <strong>B đang HẤP THU 32 W</strong>.</p>
-            <p>&bull; Phần tử <strong>C</strong>: Dòng <span class="mono">i = 2 A</span> đi <strong>VÀO cực (+)</strong> &rArr; công suất hấp thu <span class="mono">p<sub>C</sub> = u<sub>C</sub>&middot;i = 8 &times; 2 = +16 W</span> &rArr; <strong>C đang HẤP THU 16 W</strong>.</p>
-            <p><strong>b) Kiểm tra bảo toàn năng lượng:</strong> Tổng phát = 48 W; Tổng hấp thu = 32 + 16 = 48 W &rArr; <strong>Cân bằng tuyệt đối!</strong></p>
+            <p>&bull; Phần tử <strong>A</strong>: Dòng <span class="mono">i = 2 A</span> đi <strong>RA khỏi cực (+)</strong> (quy ước phát) &rArr; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> phát <span class="mono">p<sub>fA</sub> = u<sub>A</sub>&middot;i = 24 &times; 2 = +48 W</span> &rArr; <strong>A đang PHÁT ra 48 W</strong>.</p>
+            <p>&bull; Phần tử <strong>B</strong>: Dòng <span class="mono">i = 2 A</span> đi <strong>VÀO cực (+)</strong> (quy ước thụ động) &rArr; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> hấp thu <span class="mono">p<sub>B</sub> = u<sub>B</sub>&middot;i = 16 &times; 2 = +32 W</span> &rArr; <strong>B đang HẤP THU 32 W</strong>.</p>
+            <p>&bull; Phần tử <strong>C</strong>: Dòng <span class="mono">i = 2 A</span> đi <strong>VÀO cực (+)</strong> &rArr; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> hấp thu <span class="mono">p<sub>C</sub> = u<sub>C</sub>&middot;i = 8 &times; 2 = +16 W</span> &rArr; <strong>C đang HẤP THU 16 W</strong>.</p>
+            <p><strong>b) Kiểm tra <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn năng lượng</a>:</strong> Tổng phát = 48 W; Tổng hấp thu = 32 + 16 = 48 W &rArr; <strong>Cân bằng tuyệt đối!</strong></p>
           </div>
         </article>
 
         <!-- Exercise 2 -->
         <article class="exercise-card">
           <div class="exercise-head">
-            <span class="exercise-badge">Bài 2 &bull; Năng lượng tụ điện C</span>
+            <span class="exercise-badge">Bài 2 &bull; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> C</span>
             <span class="exercise-diff">Đèn Flash máy ảnh</span>
           </div>
           <p class="exercise-prompt">
-            Tụ điện cao áp trong đèn Flash máy ảnh có điện dung <span class="mono">C = 2000 &mu;F</span>. Ban đầu tụ được nạp tới điện áp <span class="mono">u₁ = 300 V</span>. Khi bấm chụp, tụ phóng điện qua bóng đèn Xenon trong thời gian <span class="mono">&Delta;t = 2 ms</span> làm điện áp trên tụ giảm xuống còn <span class="mono">u₂ = 100 V</span>.
-            <br />a) Tính năng lượng tích lũy ban đầu và năng lượng còn lại trên tụ sau khi đánh flash.
-            <br />b) Tính phần năng lượng tụ đã phóng ra cho đèn và <strong>công suất trung bình</strong> của tia chớp Flash.
+            <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tụ điện</a> cao áp trong đèn Flash máy ảnh có <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện dung</a> <span class="mono">C = 2000 &mu;F</span>. Ban đầu tụ được nạp tới điện áp <span class="mono">u₁ = 300 V</span>. Khi bấm chụp, tụ phóng điện qua bóng đèn Xenon trong thời gian <span class="mono">&Delta;t = 2 ms</span> làm điện áp trên tụ giảm xuống còn <span class="mono">u₂ = 100 V</span>.
+            <br />a) Tính <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> tích lũy ban đầu và <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> còn lại trên tụ sau khi đánh flash.
+            <br />b) Tính phần <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> tụ đã phóng ra cho đèn và <strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất</a> trung bình</strong> của tia chớp Flash.
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 112" aria-label="Minh họa tụ điện đánh flash bài tập 2">
@@ -1323,24 +1337,24 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>a) Đổi đơn vị:</strong> <span class="mono">C = 2000 &mu;F = 2 &times; 10<sup>&minus;3</sup> F</span>.</p>
-            <p>&bull; Năng lượng ban đầu: <span class="mono">W₁ = &frac12;&middot;C&middot;u₁&sup2; = 0.5 &times; 0.002 &times; 300&sup2; = <strong>90 J</strong></span>.</p>
-            <p>&bull; Năng lượng còn lại: <span class="mono">W₂ = &frac12;&middot;C&middot;u₂&sup2; = 0.5 &times; 0.002 &times; 100&sup2; = <strong>10 J</strong></span>.</p>
-            <p><strong>b) Năng lượng phóng ra &amp; Công suất trung bình:</strong></p>
-            <p>&bull; Độ biến thiên năng lượng tụ: <span class="mono">&Delta;W<sub>C</sub> = W₂ &minus; W₁ = 10 &minus; 90 = &minus;80 J</span> (dấu trừ chứng tỏ tụ đã <strong>phóng ra 80 J</strong> cho bóng đèn).</p>
-            <p>&bull; Công suất trung bình trong 2 ms (<span class="mono">0.002 s</span>): <span class="mono">P<sub>tb</sub> = 80 / 0.002 = <strong>40.000 W = 40 kW</strong></span> (cực lớn dù tụ nhỏ, nhờ phóng rất nhanh!).</p>
+            <p>&bull; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> ban đầu: <span class="mono">W₁ = &frac12;&middot;C&middot;u₁&sup2; = 0.5 &times; 0.002 &times; 300&sup2; = <strong>90 J</strong></span>.</p>
+            <p>&bull; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> còn lại: <span class="mono">W₂ = &frac12;&middot;C&middot;u₂&sup2; = 0.5 &times; 0.002 &times; 100&sup2; = <strong>10 J</strong></span>.</p>
+            <p><strong>b) <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> phóng ra &amp; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất</a> trung bình:</strong></p>
+            <p>&bull; Độ biến thiên <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> tụ: <span class="mono">&Delta;W<sub>C</sub> = W₂ &minus; W₁ = 10 &minus; 90 = &minus;80 J</span> (dấu trừ chứng tỏ tụ đã <strong>phóng ra 80 J</strong> cho bóng đèn).</p>
+            <p>&bull; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất</a> trung bình trong 2 ms (<span class="mono">0.002 s</span>): <span class="mono">P<sub>tb</sub> = 80 / 0.002 = <strong>40.000 W = 40 kW</strong></span> (cực lớn dù tụ nhỏ, nhờ phóng rất nhanh!).</p>
           </div>
         </article>
 
         <!-- Exercise 3 -->
         <article class="exercise-card">
           <div class="exercise-head">
-            <span class="exercise-badge">Bài 3 &bull; Cuộn cảm L &amp; Hàm mũ</span>
+            <span class="exercise-badge">Bài 3 &bull; <a href="bo_tro/bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Cuộn cảm</a> L &amp; Hàm mũ</span>
             <span class="exercise-diff">Cuộn hút Van điện từ</span>
           </div>
           <p class="exercise-prompt">
             Một cuộn dây lý tưởng có độ tự cảm <span class="mono">L = 0.5 H</span> dùng trong van điện từ công nghiệp. Khi cấp điện, dòng điện qua cuộn dây tăng theo quy luật <span class="mono">i(t) = 4(1 &minus; e<sup>&minus;2t</sup>) (A)</span> với <span class="mono">t &ge; 0</span>.
-            <br />a) Viết biểu thức điện áp <span class="mono">u(t)</span> và công suất tức thời hấp thu <span class="mono">p<sub>L</sub>(t)</span> trên cuộn dây.
-            <br />b) Tính công suất tức thời tại <span class="mono">t = 0.5 s</span> và năng lượng từ trường cực đại tích trữ khi dòng điện đã ổn định (<span class="mono">t &rarr; &infin;</span>).
+            <br />a) Viết biểu thức điện áp <span class="mono">u(t)</span> và <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất tức thời</a> hấp thu <span class="mono">p<sub>L</sub>(t)</span> trên cuộn dây.
+            <br />b) Tính <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất tức thời</a> tại <span class="mono">t = 0.5 s</span> và <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> từ trường cực đại tích trữ khi dòng điện đã ổn định (<span class="mono">t &rarr; &infin;</span>).
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 112" aria-label="Đồ thị dòng điện hàm mũ qua cuộn cảm bài tập 3">
@@ -1355,26 +1369,26 @@
           </div>
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
-            <p><strong>a) Biểu thức điện áp và công suất tức thời:</strong></p>
+            <p><strong>a) Biểu thức điện áp và <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">công suất tức thời</a>:</strong></p>
             <p>&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm</a> dòng điện: <span class="mono">di/dt = 4 &times; (2e<sup>&minus;2t</sup>) = 8e<sup>&minus;2t</sup> (A/s)</span>.</p>
-            <p>&bull; Điện áp trên cuộn cảm: <span class="mono">u(t) = L&middot;di/dt = 0.5 &times; 8e<sup>&minus;2t</sup> = <strong>4e<sup>&minus;2t</sup> (V)</strong></span>.</p>
-            <p>&bull; Công suất tức thời: <span class="mono">p<sub>L</sub>(t) = u(t)&middot;i(t) = 16&middot;e<sup>&minus;2t</sup>(1 &minus; e<sup>&minus;2t</sup>) (W)</span>.</p>
+            <p>&bull; Điện áp trên <a href="bo_tro/bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cuộn cảm</a>: <span class="mono">u(t) = L&middot;di/dt = 0.5 &times; 8e<sup>&minus;2t</sup> = <strong>4e<sup>&minus;2t</sup> (V)</strong></span>.</p>
+            <p>&bull; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#cong-suat" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Công suất tức thời</a>: <span class="mono">p<sub>L</sub>(t) = u(t)&middot;i(t) = 16&middot;e<sup>&minus;2t</sup>(1 &minus; e<sup>&minus;2t</sup>) (W)</span>.</p>
             <p><strong>b) Tại t = 0.5 s và trạng thái xác lập:</strong></p>
             <p>&bull; Tại <span class="mono">t = 0.5 s</span>: <span class="mono">e<sup>&minus;1</sup> &approx; 0.3679</span> &rArr; <span class="mono">p<sub>L</sub>(0.5) = 16 &times; 0.3679 &times; (1 &minus; 0.3679) &approx; <strong>3.72 W</strong></span>.</p>
-            <p>&bull; Khi <span class="mono">t &rarr; &infin;</span>: <span class="mono">i(&infin;) = 4 A</span> &rArr; Năng lượng từ trường cực đại <span class="mono">W<sub>max</sub> = &frac12;&middot;L&middot;i&sup2;(&infin;) = 0.5 &times; 0.5 &times; 4&sup2; = <strong>4 J</strong></span>.</p>
+            <p>&bull; Khi <span class="mono">t &rarr; &infin;</span>: <span class="mono">i(&infin;) = 4 A</span> &rArr; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> từ trường cực đại <span class="mono">W<sub>max</sub> = &frac12;&middot;L&middot;i&sup2;(&infin;) = 0.5 &times; 0.5 &times; 4&sup2; = <strong>4 J</strong></span>.</p>
           </div>
         </article>
 
         <!-- Exercise 4 -->
         <article class="exercise-card">
           <div class="exercise-head">
-            <span class="exercise-badge">Bài 4 &bull; Năng lượng Hỗ cảm</span>
+            <span class="exercise-badge">Bài 4 &bull; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Năng lượng</a> Hỗ cảm</span>
             <span class="exercise-diff">Kiểm tra hệ số ghép k</span>
           </div>
           <p class="exercise-prompt">
             Hai cuộn dây ghép hỗ cảm có <span class="mono">L₁ = 2 H</span>, <span class="mono">L₂ = 8 H</span> và hệ số hỗ cảm <span class="mono">M = 3 H</span>. Tại thời điểm <em>t</em>, dòng <span class="mono">i₁ = +3 A</span> đi vào cực có dấu chấm (&bullet;) của cuộn 1, còn dòng <span class="mono">i₂ = +2 A</span> đi <strong>ra khỏi</strong> cực có dấu chấm của cuộn 2.
             <br />a) Tính hệ số ghép <span class="mono">k</span> và nhận xét cuộn dây có hợp lệ vật lý không.
-            <br />b) Tính năng lượng từ trường <span class="mono">W(t)</span> tích lũy trong cả hai cuộn dây tại thời điểm đó (lưu ý đúng dấu <span class="mono">&plusmn;M</span>!).
+            <br />b) Tính <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> từ trường <span class="mono">W(t)</span> tích lũy trong cả hai cuộn dây tại thời điểm đó (lưu ý đúng dấu <span class="mono">&plusmn;M</span>!).
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 112" aria-label="Sơ đồ hai cuộn dây hỗ cảm bài tập 4">
@@ -1404,9 +1418,9 @@
           <div class="solution-box">
             <p><strong>a) Hệ số ghép k:</strong></p>
             <p><span class="mono">k = M / &radic;(L₁&middot;L₂) = 3 / &radic;(2 &times; 8) = 3 / 4 = <strong>0.75 &le; 1</strong></span> &rArr; Hoàn toàn hợp lệ về mặt vật lý.</p>
-            <p><strong>b) Xác định dấu &plusmn;M và tính năng lượng từ trường W(t):</strong></p>
+            <p><strong>b) Xác định dấu &plusmn;M và tính <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> từ trường W(t):</strong></p>
             <p>&bull; Vì <span class="mono">i₁</span> đi <strong>vào</strong> cực chấm nhưng <span class="mono">i₂</span> đi <strong>ra khỏi</strong> cực chấm &rArr; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> hỗ cảm ngược chiều <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> tự cảm &rArr; thành phần tương hỗ mang dấu <strong>&minus;M</strong>.</p>
-            <p>&bull; Áp dụng công thức năng lượng hỗ cảm:
+            <p>&bull; Áp dụng công thức <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> hỗ cảm:
             <br /><span class="mono">W = &frac12;L₁i₁&sup2; + &frac12;L₂i₂&sup2; &minus; M&middot;i₁i₂</span>
             <br /><span class="mono">W = 0.5&times;2&times;3&sup2; + 0.5&times;8&times;2&sup2; &minus; 3&times;3&times;2 = 9 + 16 &minus; 18 = <strong>7 J</strong> (&ge; 0)</span>.</p>
           </div>

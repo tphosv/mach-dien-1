@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bách khoa Nguồn mạch: Nguồn áp, Nguồn dòng &amp; Nguồn phụ thuộc | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
+      --text: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+      --teal: #0d9488; --teal-soft: #f0fdfa;
+      --amber: #d97706; --amber-soft: #fffbeb;
+      --red: #dc2626; --violet: #7c3aed; --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px; --radius-md: 12px; --max-w: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 4rem; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.72rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); padding: 0.4rem 0.85rem; border-radius: 999px; text-decoration: none; border: 1px solid #bfdbfe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.55rem; }
+    .chapter-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: var(--amber); color: #fff; padding: 0.24rem 0.6rem; border-radius: 6px; }
+    .lesson-title-bar h1 { font-size: 0.98rem; font-weight: 700; }
+    .hub-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .hub-tab { font-size: 0.74rem; font-weight: 600; text-decoration: none; color: var(--text-muted); background: var(--surface-soft); padding: 0.32rem 0.62rem; border-radius: 999px; }
+    .hub-tab.active { background: var(--text); color: #fff; }
+    .stage { max-width: var(--max-w); margin: 1.5rem auto 0; padding: 0 1.25rem; display: flex; flex-direction: column; gap: 1.35rem; }
+    .hero-banner { background: linear-gradient(135deg, #0f172a 0%, #b45309 58%, #d97706 100%); color: #fff; border-radius: var(--radius-lg); padding: 1.65rem 1.75rem; box-shadow: var(--shadow-md); }
+    .hero-kicker { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fde68a; margin-bottom: 0.35rem; }
+    .hero-banner h2 { font-size: clamp(1.4rem, 2.8vw, 1.95rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .hero-banner p { font-size: 0.94rem; color: #fef3c7; max-width: 80ch; }
+    .quick-anchors { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .anchor-pill { font-size: 0.78rem; font-weight: 600; color: #fff; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 0.3rem 0.72rem; border-radius: 999px; text-decoration: none; }
+    .lab-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; box-shadow: var(--shadow-md); }
+    .lab-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .lab-title { font-size: 1.05rem; font-weight: 800; }
+    .lab-badge { font-size: 0.74rem; font-weight: 700; color: var(--amber); background: var(--amber-soft); border: 1px solid #fde68a; padding: 0.25rem 0.65rem; border-radius: 999px; }
+    .canvas-wrap { width: 100%; background: #0f172a; border-radius: var(--radius-md); border: 1px solid #1e293b; overflow: hidden; }
+    canvas { display: block; width: 100%; height: auto; }
+    .player-controls { margin-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; justify-content: space-between; background: var(--surface-soft); padding: 0.75rem 0.95rem; border-radius: var(--radius-md); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .btn-action { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 0.45rem 0.85rem; border-radius: 10px; cursor: pointer; }
+    .btn-action.primary { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .btn-action.active-pill { background: var(--text); border-color: var(--text); color: #fff; }
+    .slider-grid { margin-top: 0.85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; background: var(--surface-soft); padding: 0.9rem; border-radius: var(--radius-md); }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .slider-item input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
+    .readout-bar { margin-top: 0.85rem; padding: 0.78rem 1rem; border-radius: 10px; background: var(--amber-soft); border: 1px solid #fde68a; font-size: 0.86rem; color: #78350f; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: space-between; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; box-shadow: var(--shadow-sm); }
+    .card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .tag-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+    .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .concept-item { background: var(--surface-soft); border-left: 4px solid var(--amber); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 0.75rem 0.95rem; font-size: 0.89rem; }
+    .concept-item.blue { border-left-color: var(--primary); }
+    .concept-item.teal { border-left-color: var(--teal); }
+    .concept-item.violet { border-left-color: var(--violet); }
+    .std-box { margin-top: 0.85rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-md); background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--violet); color: #4c1d95; font-size: 0.84rem; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
+    .quiz-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.95rem; }
+    .quiz-card p { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.55rem; }
+    .quiz-opt { display: block; width: 100%; text-align: left; padding: 0.48rem 0.7rem; margin-bottom: 0.35rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-family: inherit; font-size: 0.82rem; cursor: pointer; }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  
+    /* Smart Math-Physics Links */
+    a.math-ref {
+      position: relative;
+      color: var(--primary-dark, #1d4ed8);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--violet, #7c3aed);
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease, border-bottom-color 0.15s ease;
+    }
+    a.math-ref:hover {
+      color: var(--violet, #7c3aed);
+      background-color: rgba(124, 58, 237, 0.1);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary, #2563eb);
+    }
+    .formula-box a.math-ref {
+      color: #7dd3fc;
+      border-bottom-color: #c4b5fd;
+    }
+    .formula-box a.math-ref:hover {
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.math-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+    }
+    a.math-ref:hover::after,
+    a.math-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);"><span>&larr;</span> Quay lại trang trước</a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Bách khoa Nguồn</span>
+          <h1>Nguồn áp &bull; Nguồn dòng &bull; Nguồn phụ thuộc</h1>
+        </div>
+      </div>
+      <nav class="hub-tabs" aria-label="Kho bách khoa bổ trợ">
+        <a href="bo_tro_luong_giac.html" class="hub-tab">Lượng giác</a>
+        <a href="bo_tro_so_phuc.html" class="hub-tab">Số phức</a>
+        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab">Đại số TT</a>
+        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">Vi tích phân</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab">Quy chuẩn</a>
+        <a href="bo_tro_linh_kien_rlc.html" class="hub-tab">R-L-C</a>
+        <a href="bo_tro_nguon_mach.html" class="hub-tab active">Nguồn</a>
+        <a href="bo_tro_dinh_luat_mach.html" class="hub-tab">Định luật</a>
+        <a href="bo_tro_nang_luong_vat_ly.html" class="hub-tab">Năng lượng</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Kho Bách khoa Bổ trợ &bull; Nguồn Tích cực &amp; Điều khiển Điện tử</div>
+      <h2>Nguồn áp, Nguồn dòng, Sức điện động &amp; Bí mật Khuếch đại của Nguồn phụ thuộc</h2>
+      <p>
+        Nếu R, L, C là các phần tử thụ động chỉ tiêu thụ hoặc tạm giữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>, thì <strong>Nguồn</strong> chính là trái tim bơm <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> vào mạch điện. Hiểu đúng đường đặc tuyến <span class="mono">U–I</span> sẽ giúp bạn không bao giờ bị bẫy khi giải mạch có nguồn thực hay mạch khuếch đại Transistor / Op-Amp!
+      </p>
+      <div class="quick-anchors">
+        <a href="#mo-phong-nguon" class="anchor-pill">Đặc tuyến U–I Nguồn áp vs Nguồn dòng</a>
+        <a href="#nguon-ap" class="anchor-pill">Nguồn áp &amp; Sức điện động</a>
+        <a href="#nguon-dong" class="anchor-pill">Nguồn dòng</a>
+        <a href="#nguon-phu-thuoc" class="anchor-pill">4 loại Nguồn phụ thuộc</a>
+      </div>
+    </section>
+
+    <section class="lab-panel" id="mo-phong-nguon">
+      <div class="lab-header">
+        <div class="lab-title">Hoạt hình Đường tải U–I: Nguồn áp Thực vs Nguồn áp Lý tưởng vs Nguồn dòng</div>
+        <span class="lab-badge">HTML5 Canvas &bull; Quét tải R<sub>t</sub></span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="srcCanvas" width="960" height="360" aria-label="Đồ thị đặc tuyến U-I và dòng chảy qua tải khi thay đổi điện trở tải"></canvas>
+      </div>
+      <div class="player-controls">
+        <div class="btn-row">
+          <button class="btn-action primary active-pill" data-stype="realV">Nguồn áp Thực (E nối tiếp R₀)</button>
+          <button class="btn-action" data-stype="idealV">Nguồn áp Lý tưởng (R₀ = 0)</button>
+          <button class="btn-action" data-stype="idealI">Nguồn dòng Lý tưởng (J = const)</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-action" id="srcPlayBtn">Tạm dừng dòng điện</button>
+        </div>
+      </div>
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="srcRtSlider"><span>Điện trở tải R<sub>t</sub></span><span class="mono" id="srcRtVal">6 &Omega;</span></label>
+          <input type="range" id="srcRtSlider" min="1" max="20" step="1" value="6" />
+        </div>
+        <div class="slider-item">
+          <label for="srcEValSlider"><span>Giá trị nguồn (E hoặc J)</span><span class="mono" id="srcEValLabel">12 V</span></label>
+          <input type="range" id="srcEValSlider" min="4" max="24" step="2" value="12" />
+        </div>
+        <div class="slider-item">
+          <label for="srcR0Slider"><span>Nội trở nguồn R₀</span><span class="mono" id="srcR0Val">2 &Omega;</span></label>
+          <input type="range" id="srcR0Slider" min="1" max="8" step="1" value="2" />
+        </div>
+      </div>
+      <div class="readout-bar" id="srcReadout"><span>Đang tính...</span></div>
+    </section>
+
+    <div class="two-col">
+      <article class="card" id="nguon-ap">
+        <h3><span class="tag-dot"></span> 1. Nguồn áp &amp; <span id="suc-dien-dong">Sức điện động</span> E</h3>
+        <ul class="concept-list">
+          <li class="concept-item">
+            <strong>Nguồn áp lý tưởng (<span class="mono">u = e(t)</span>):</strong> Duy trì điện áp ở hai cực đúng bằng <span class="mono">e(t)</span> bất kể dòng tải <span class="mono">i</span> lớn hay nhỏ (<span class="mono">R<sub>0</sub> = 0</span>). <strong>Cấm</strong> nối tắt trực tiếp hai đầu nguồn áp lý tưởng vì sẽ gây dòng vô hạn!
+          </li>
+          <li class="concept-item blue">
+            <strong>Sức điện động E &amp; Nguồn áp thực tế:</strong> Một cục pin hay máy phát thật luôn có nội trở <span class="mono">R<sub>0</sub></span> mắc nối tiếp với nguồn lý tưởng <span class="mono">E</span>, nên điện áp đầu cực bị sụt khi tải nặng: <span class="mono">U = E &minus; I&middot;R<sub>0</sub></span>.
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" id="nguon-dong">
+        <h3><span class="tag-dot" style="background:var(--teal);"></span> 2. Nguồn dòng J (Current Source)</h3>
+        <ul class="concept-list">
+          <li class="concept-item teal">
+            <strong>Nguồn dòng lý tưởng (<span class="mono">i = j(t)</span>):</strong> Bơm đúng một lưu lượng dòng điện <span class="mono">j(t)</span> ra mạch ngoài bất chấp tải nặng nhẹ (<span class="mono">G<sub>0</sub> = 0 &harr; R<sub>0</sub> &rarr; &infin;</span>). <strong>Cấm</strong> để hở mạch nguồn dòng lý tưởng vì điện áp đầu cực sẽ vọt lên vô cùng!
+          </li>
+          <li class="concept-item">
+            <strong>Chuyển đổi tương đương Nguồn áp &harr; Nguồn dòng thực:</strong> Một nguồn áp <span class="mono">(E nối tiếp R<sub>0</sub>)</span> tương đương hoàn toàn với nguồn dòng <span class="mono">(J = E/R<sub>0</sub> mắc song song R<sub>0</sub>)</span> ở hai cực ngoài.
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" id="nguon-phu-thuoc" style="grid-column: 1 / -1;">
+        <h3><span class="tag-dot" style="background:var(--violet);"></span> 3. Nguồn phụ thuộc (Controlled Sources) — Trái tim của Điện tử &amp; Điều khiển</h3>
+        <ul class="concept-list">
+          <li class="concept-item violet">
+            Khác nguồn độc lập hình tròn có giá trị cố định, <strong>nguồn phụ thuộc (ký hiệu hình thoi theo <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>/<a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>)</strong> có áp hoặc dòng đầu ra tỷ lệ theo một điện áp <span class="mono">u<sub>1</sub></span> hay dòng điện <span class="mono">i<sub>1</sub></span> ở nhánh khác trong mạch. Đây là mô hình <a href="bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> của <strong>Transistor (BJT, MOSFET) và Khuếch đại thuật toán (Op-Amp)</strong>:
+            <br />&bull; <strong>VCVS (<span class="mono">u<sub>2</sub> = &mu;&middot;u<sub>1</sub></span>):</strong> Nguồn áp điều khiển bằng áp (ví dụ Op-Amp).
+            <br />&bull; <strong>VCCS (<span class="mono">i<sub>2</sub> = g<sub>m</sub>&middot;u<sub>1</sub></span>):</strong> Nguồn dòng điều khiển bằng áp (ví dụ MOSFET).
+            <br />&bull; <strong>CCVS (<span class="mono">u<sub>2</sub> = r&middot;i<sub>1</sub></span>):</strong> Nguồn áp điều khiển bằng dòng (<a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> chuyển đổi <span class="mono">r</span> đo bằng &Omega;).
+            <br />&bull; <strong>CCCS (<span class="mono">i<sub>2</sub> = &beta;&middot;i<sub>1</sub></span>):</strong> Nguồn dòng điều khiển bằng dòng (ví dụ BJT với hệ số <span class="mono">&beta;</span>).
+          </li>
+        </ul>
+        <div class="std-box">
+          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong mạch có nguồn phụ thuộc, <a href="bo_tro_linh_kien_rlc.html#tong-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tổng trở</a> nhìn từ hai đầu mạch có thể trở nên <strong>âm</strong> hoặc <a href="bo_tro_dai_so_tuyen_tinh.html#phan-dinh-thuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">định thức</a> <a href="bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> giảm về 0 — do đó khi chuyển tương đương Thevenin/Norton hoặc giải tay phải giữ nguyên biến điều khiển (<span class="mono">u<sub>1</sub>, i<sub>1</sub></span>) và tuyệt đối <strong>không được triệt tiêu</strong> nguồn phụ thuộc khi dùng xếp chồng!
+        </div>
+      </article>
+    </div>
+
+    <section class="card">
+      <h3><span class="tag-dot" style="background:var(--primary);"></span> 4. Tự kiểm tra nhanh về Nguồn mạch</h3>
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <p>Câu 1: Một nguồn áp thực tế E = 12 V, nội trở R₀ = 2 &Omega; đang cấp cho tải R<sub>t</sub> = 4 &Omega;. Điện áp thực tế đo được ở hai đầu tải là bao nhiêu?</p>
+          <button class="quiz-opt" data-correct="false">A. 12 V (không đổi)</button>
+          <button class="quiz-opt" data-correct="true">B. 8 V (vì dòng I = 12 / (2+4) = 2 A &rArr; U = 2&times;4 = 8 V)</button>
+          <button class="quiz-opt" data-correct="false">C. 4 V</button>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 2: Ký hiệu chuẩn quốc tế <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> cho Nguồn phụ thuộc là hình gì?</p>
+          <button class="quiz-opt" data-correct="false">A. Hình tròn</button>
+          <button class="quiz-opt" data-correct="true">B. Hình thoi (Diamond)</button>
+          <button class="quiz-opt" data-correct="false">C. Hình tam giác</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goBackLesson(e) {
+      if (document.referrer) { e.preventDefault(); history.back(); return false; }
+      return true;
+    }
+    const canvas = document.getElementById("srcCanvas");
+    const ctx = canvas.getContext("2d");
+    const st = { playing: true, type: "realV", Rt: 6, E: 12, R0: 2, phase: 0 };
+
+    document.querySelectorAll("[data-stype]").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-stype]").forEach(x => x.classList.remove("active-pill"));
+        b.classList.add("active-pill");
+        st.type = b.dataset.stype;
+        sync();
+      });
+    });
+
+    const playBtn = document.getElementById("srcPlayBtn");
+    playBtn.addEventListener("click", () => {
+      st.playing = !st.playing;
+      playBtn.textContent = st.playing ? "Tạm dừng dòng điện" : "Phát dòng điện";
+    });
+
+    function sync() {
+      st.Rt = parseFloat(document.getElementById("srcRtSlider").value);
+      st.E = parseFloat(document.getElementById("srcEValSlider").value);
+      st.R0 = parseFloat(document.getElementById("srcR0Slider").value);
+      document.getElementById("srcRtVal").textContent = st.Rt + " Ω";
+      document.getElementById("srcEValLabel").textContent = st.type === "idealI" ? (st.E / 4).toFixed(1) + " A" : st.E + " V";
+      document.getElementById("srcR0Val").textContent = st.type === "realV" ? st.R0 + " Ω" : (st.type === "idealV" ? "0 Ω" : "∞");
+    }
+    ["srcRtSlider","srcEValSlider","srcR0Slider"].forEach(id => document.getElementById(id).addEventListener("input", sync));
+
+    let last = performance.now();
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (st.playing) st.phase += dt * 1.4;
+
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, H);
+
+      let U = 0, I = 0;
+      const J = st.E / 4;
+      if (st.type === "realV") { I = st.E / (st.R0 + st.Rt); U = I * st.Rt; }
+      else if (st.type === "idealV") { U = st.E; I = st.E / st.Rt; }
+      else { I = J; U = I * st.Rt; }
+
+      // LEFT: Simple source + load circuit with particle flow
+      ctx.fillStyle = "#94a3b8"; ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("SƠ ĐỒ NGUỒN CẤP CHO TẢI R_t", 120, 26);
+
+      const xL = 85, xR = 365, yT = 85, yB = 285;
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 3;
+      ctx.strokeRect(xL, yT, xR - xL, yB - yT);
+
+      // Animated dots clockwise proportional to I
+      const spd = Math.min(4, I * 0.25);
+      const pts = [[xL,yB],[xL,yT],[xR,yT],[xR,yB]];
+      const perim = 2 * ((xR - xL) + (yB - yT));
+      ctx.fillStyle = "#fbbf24";
+      for (let k = 0; k < 8; k++) {
+        let d = (((k / 8 + st.phase * spd * 0.12) % 1) + 1) % 1;
+        let dist = d * perim;
+        let px = xL, py = yB;
+        if (dist < yB - yT) { px = xL; py = yB - dist; }
+        else if (dist < (yB - yT) + (xR - xL)) { px = xL + dist - (yB - yT); py = yT; }
+        else if (dist < 2 * (yB - yT) + (xR - xL)) { px = xR; py = yT + dist - (yB - yT) - (xR - xL); }
+        else { px = xR - (dist - 2 * (yB - yT) - (xR - xL)); py = yB; }
+        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Source circle on left
+      ctx.fillStyle = "#451a03"; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(xL, (yT + yB) / 2, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#fde68a"; ctx.textAlign = "center"; ctx.font = "700 12px 'JetBrains Mono', monospace";
+      ctx.fillText(st.type === "idealI" ? `J=${J.toFixed(1)}A` : `E=${st.E}V`, xL, (yT + yB) / 2 + 4);
+
+      if (st.type === "realV") {
+        ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#f87171";
+        ctx.fillRect((xL + xR) / 2 - 34, yT - 12, 68, 24);
+        ctx.strokeRect((xL + xR) / 2 - 34, yT - 12, 68, 24);
+        ctx.fillStyle = "#fca5a5";
+        ctx.fillText(`R₀=${st.R0}Ω`, (xL + xR) / 2, yT + 4);
+      }
+
+      // Load resistor on right
+      ctx.fillStyle = "#1e293b"; ctx.strokeStyle = "#2dd4bf";
+      ctx.fillRect(xR - 28, (yT + yB) / 2 - 26, 56, 52);
+      ctx.strokeRect(xR - 28, (yT + yB) / 2 - 26, 56, 52);
+      ctx.fillStyle = "#5eead4";
+      ctx.fillText(`R_t=${st.Rt}Ω`, xR, (yT + yB) / 2 + 4);
+
+      // Divider
+      ctx.strokeStyle = "rgba(148,163,184,0.28)"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(450, 20); ctx.lineTo(450, H - 20); ctx.stroke();
+
+      // RIGHT: U-I Characteristic Curve
+      const gx0 = 515, gx1 = 910, gyB = 310, gyT = 60;
+      ctx.textAlign = "left"; ctx.fillStyle = "#94a3b8"; ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+      ctx.fillText("ĐƯỜNG ĐẶC TUYẾN NGOÀI U(I) & ĐIỂM LÀM VIỆC Q", gx0, 26);
+
+      ctx.strokeStyle = "rgba(203,213,225,0.45)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx0, gyT); ctx.lineTo(gx0, gyB); ctx.lineTo(gx1, gyB); ctx.stroke();
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "600 11px 'JetBrains Mono', monospace";
+      ctx.fillText("U (V)", gx0 - 38, gyT + 8);
+      ctx.fillText("I (A)", gx1 - 24, gyB + 22);
+
+      const maxI = 15, maxU = 30;
+      const toX = i => gx0 + Math.min(1, i / maxI) * (gx1 - gx0);
+      const toY = u => gyB - Math.min(1, u / maxU) * (gyB - gyT);
+
+      // Source line
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (st.type === "idealV") { ctx.moveTo(toX(0), toY(st.E)); ctx.lineTo(toX(maxI), toY(st.E)); }
+      else if (st.type === "idealI") { ctx.moveTo(toX(J), gyB); ctx.lineTo(toX(J), gyT); }
+      else { ctx.moveTo(toX(0), toY(st.E)); ctx.lineTo(toX(st.E / st.R0), toY(0)); }
+      ctx.stroke();
+
+      // Load line U = Rt * I
+      ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(gx0, gyB); ctx.lineTo(toX(maxU / st.Rt), toY(maxU)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Operating point Q
+      const qx = toX(I), qy = toY(U);
+      ctx.fillStyle = "#f472b6";
+      ctx.beginPath(); ctx.arc(qx, qy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "700 12px 'JetBrains Mono', monospace";
+      ctx.fillText(`Q (${I.toFixed(2)}A, ${U.toFixed(2)}V)`, Math.min(qx + 12, 770), Math.max(qy - 10, 75));
+
+      document.getElementById("srcReadout").innerHTML =
+        `<span><strong>Điện áp đầu cực tải U:</strong> <span class="mono">${U.toFixed(2)} V</span></span>` +
+        `<span><strong>Dòng qua tải I:</strong> <span class="mono">${I.toFixed(2)} A</span></span>` +
+        `<span><strong>Công suất cấp cho tải P<sub>t</sub>:</strong> <span class="mono">${(U * I).toFixed(2)} W</span></span>`;
+
+      requestAnimationFrame(render);
+    }
+
+    sync();
+    requestAnimationFrame(render);
+
+    document.querySelectorAll(".quiz-card").forEach(card => {
+      const opts = card.querySelectorAll(".quiz-opt");
+      opts.forEach(btn => {
+        btn.addEventListener("click", () => {
+          opts.forEach(b => b.classList.remove("correct", "wrong"));
+          btn.classList.add(btn.dataset.correct === "true" ? "correct" : "wrong");
+          if (btn.dataset.correct !== "true") {
+            const c = card.querySelector('.quiz-opt[data-correct="true"]');
+            if (c) c.classList.add("correct");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bách khoa Quy chuẩn Quốc tế: IEC, IEEE, ANSI, GOST, TCVN | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --max-w: 1140px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid #bfdbfe;
+    }
+
+    .back-link:hover { background: #dbeafe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.55rem; }
+
+    .chapter-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .lesson-title-bar h1 { font-size: 0.98rem; font-weight: 700; }
+
+    .hub-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+
+    .hub-tab {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 0.32rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .hub-tab:hover { border-color: var(--border); color: var(--text); }
+    .hub-tab.active { background: var(--text); color: #ffffff; }
+
+    .stage {
+      max-width: var(--max-w);
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.65rem 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-banner h2 {
+      font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-banner p { font-size: 0.94rem; color: #e2e8f0; max-width: 80ch; }
+
+    .quick-anchors { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .anchor-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .anchor-pill:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .lab-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .lab-title { font-size: 1.05rem; font-weight: 800; }
+
+    .lab-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      border: 1px solid #1e293b;
+      overflow: hidden;
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .player-controls {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-action.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-action.active-pill { background: var(--text); border-color: var(--text); color: #ffffff; }
+
+    .readout-bar {
+      margin-top: 0.85rem;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      font-size: 0.86rem;
+      color: #115e59;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      justify-content: space-between;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tag-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+
+    .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.68rem; }
+
+    .concept-item {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.89rem;
+    }
+
+    .concept-item.teal { border-left-color: var(--teal); }
+    .concept-item.amber { border-left-color: var(--amber); }
+    .concept-item.red { border-left-color: var(--red); }
+    .concept-item.violet { border-left-color: var(--violet); }
+
+    .std-box {
+      margin-top: 0.85rem;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid var(--violet);
+      color: #4c1d95;
+      font-size: 0.84rem;
+    }
+
+    .summary-table-wrap { overflow-x: auto; margin-top: 0.5rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th {
+      background: var(--surface-soft);
+      text-align: left;
+      padding: 0.68rem 0.85rem;
+      border-bottom: 2px solid var(--border);
+      font-weight: 700;
+    }
+    td {
+      padding: 0.68rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .quiz-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .quiz-card p { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.55rem; }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.48rem 0.7rem;
+      margin-bottom: 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  
+    /* Smart Math-Physics Links */
+    a.math-ref {
+      position: relative;
+      color: var(--primary-dark, #1d4ed8);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--violet, #7c3aed);
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease, border-bottom-color 0.15s ease;
+    }
+    a.math-ref:hover {
+      color: var(--violet, #7c3aed);
+      background-color: rgba(124, 58, 237, 0.1);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary, #2563eb);
+    }
+    .formula-box a.math-ref {
+      color: #7dd3fc;
+      border-bottom-color: #c4b5fd;
+    }
+    .formula-box a.math-ref:hover {
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.math-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+    }
+    a.math-ref:hover::after,
+    a.math-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);" title="Quay lại trang trước">
+          <span>&larr;</span> Quay lại trang trước
+        </a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Quy chuẩn Kỹ thuật</span>
+          <h1>IEC &bull; IEEE &bull; ANSI &bull; GOST &bull; TCVN</h1>
+        </div>
+      </div>
+
+      <nav class="hub-tabs" aria-label="Kho bách khoa bổ trợ">
+        <a href="bo_tro_luong_giac.html" class="hub-tab">Lượng giác</a>
+        <a href="bo_tro_so_phuc.html" class="hub-tab">Số phức</a>
+        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab">Đại số TT</a>
+        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">Vi tích phân</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab active">Quy chuẩn</a>
+        <a href="bo_tro_linh_kien_rlc.html" class="hub-tab">R-L-C</a>
+        <a href="bo_tro_nguon_mach.html" class="hub-tab">Nguồn</a>
+        <a href="bo_tro_dinh_luat_mach.html" class="hub-tab">Định luật</a>
+        <a href="bo_tro_nang_luong_vat_ly.html" class="hub-tab">Năng lượng</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Kho Bách khoa Bổ trợ &bull; Hệ thống Quy chuẩn Kỹ thuật Điện Toàn cầu</div>
+      <h2>Vì sao Điện trở lúc vẽ hình chữ nhật, lúc vẽ đường ziczac?</h2>
+      <p>
+        Khi đọc tài liệu Việt Nam, Nga, Châu Âu hay Mỹ, bạn sẽ bắt gặp ký hiệu linh kiện, chữ cái chỉ số nút/nhánh và thậm chí chiều mũi tên điện áp hơi khác nhau. Đó là do sự tồn tại song song của hai hệ quy chuẩn lớn nhất thế giới: <strong>IEC (Châu Âu &amp; Quốc tế)</strong> và <strong>IEEE/ANSI (Bắc Mỹ)</strong>, cùng chuẩn <strong>GOST (Nga)</strong> và <strong>TCVN (Việt Nam)</strong>.
+      </p>
+      <div class="quick-anchors">
+        <a href="#so-sanh-dong" class="anchor-pill">Đối chiếu Ký hiệu Trực quan</a>
+        <a href="#iec" class="anchor-pill">IEC / EN / DIN (Châu Âu)</a>
+        <a href="#ieee" class="anchor-pill">IEEE / ANSI / NEMA (Mỹ)</a>
+        <a href="#gost" class="anchor-pill">GOST (Nga)</a>
+        <a href="#tcvn" class="anchor-pill">TCVN (Việt Nam)</a>
+      </div>
+    </section>
+
+    <!-- ANIMATED STANDARD COMPARATOR CANVAS -->
+    <section class="lab-panel" id="so-sanh-dong">
+      <div class="lab-header">
+        <div class="lab-title">Bảng Đối chiếu Trực quan: Hệ IEC / TCVN / GOST vs. Hệ IEEE / ANSI</div>
+        <span class="lab-badge">HTML5 Canvas &bull; Hoạt hình chuyển đổi</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="stdCanvas" width="960" height="390" aria-label="Đối chiếu ký hiệu điện trở, tụ điện, cuộn cảm, nguồn và quy ước chiều áp giữa IEC và IEEE"></canvas>
+      </div>
+
+      <div class="player-controls">
+        <div class="btn-row">
+          <button class="btn-action primary active-pill" data-std="both">So sánh Song song cả hai hệ</button>
+          <button class="btn-action" data-std="iec">Tập trung Hệ IEC / TCVN / GOST</button>
+          <button class="btn-action" data-std="ieee">Tập trung Hệ IEEE / ANSI</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-action" id="stdPlayBtn">Tạm dừng dòng điện mẫu</button>
+        </div>
+      </div>
+
+      <div class="readout-bar" id="stdReadout">
+        <span><strong>Mẹo nhận diện nhanh:</strong> <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a> chữ nhật + mũi tên điện áp &rArr; Chuẩn <strong>IEC/TCVN/GOST</strong>; <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a> ziczac + dấu (+)/(&minus;) &rArr; Chuẩn <strong>IEEE/ANSI</strong>!</span>
+      </div>
+    </section>
+
+    <!-- DETAILED ORGANIZATION CARDS -->
+    <div class="two-col">
+      <article class="card">
+        <h3><span class="tag-dot" style="background:var(--teal);"></span> 1. Hệ Châu Âu, Quốc tế &amp; Việt Nam</h3>
+        <ul class="concept-list">
+          <li class="concept-item teal" id="iec">
+            <strong>IEC (International Electrotechnical Commission &ndash; Ủy ban Kỹ thuật Điện Quốc tế):</strong> Thành lập năm 1906, trụ sở tại Geneva (Thụy Sĩ). Bộ chuẩn ký hiệu đồ họa mạch điện chuẩn toàn cầu là <strong>IEC 60617</strong> (trước đây gọi là IEC 617) và đại lượng/đơn vị là <strong>IEC 60027 / ISO 80000</strong>. Hầu hết châu Âu, châu Á và Việt Nam theo chuẩn này.
+          </li>
+          <li class="concept-item" id="en">
+            <strong>EN (European Standards &ndash; Tiêu chuẩn Châu Âu) &amp; <span id="din">DIN</span> (Deutsches Institut f&uuml;r Normung &ndash; Đức):</strong> Phần lớn hài hòa trực tiếp với IEC (ký hiệu <span class="mono">DIN EN 60617</span>), nổi tiếng cực kỳ chặt chẽ về an toàn công nghiệp, rơ-le và tủ điện hạ thế.
+          </li>
+          <li class="concept-item amber" id="tcvn">
+            <strong>TCVN (Tiêu chuẩn Quốc gia Việt Nam):</strong> Biên soạn dựa trên việc chấp nhận tương đương các tiêu chuẩn IEC (ví dụ TCVN 1613 / TCVN ISO 80000). Tài liệu đại học Việt Nam dùng ký hiệu IEC kết hợp truyền thống ký hiệu chữ cái Đông Âu (<span class="mono">d</span> nút, <span class="mono">n</span> nhánh, <span class="mono">e(t)</span> <a href="bo_tro_nguon_mach.html#suc-dien-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sức điện động</a>).
+          </li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3><span class="tag-dot" style="background:var(--primary);"></span> 2. Hệ Bắc Mỹ &amp; Hệ Nga / Liên Xô cũ</h3>
+        <ul class="concept-list">
+          <li class="concept-item" id="ieee">
+            <strong>IEEE (Institute of Electrical and Electronics Engineers &ndash; Viện Kỹ sư Điện &amp; Điện tử Mỹ):</strong> Chuẩn chi phối tài liệu kỹ thuật Mỹ, Anh ngữ quốc tế và các bài báo khoa học. Quy chuẩn <strong>IEEE Std 315</strong> (hợp tác với ANSI Y32.2) dùng <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> đường <strong>ziczac</strong>, <a href="bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cuộn cảm</a> vòng cung, <a href="bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> một bản cong/thẳng, <span class="mono">n</span> nút (nodes) và <span class="mono">b</span> nhánh (branches).
+          </li>
+          <li class="concept-item violet" id="ansi">
+            <strong>ANSI (American National Standards Institute) &amp; <span id="nema">NEMA</span> (Hiệp hội Các nhà Sản xuất Điện Quốc gia Mỹ):</strong> Quy chuẩn bản vẽ công nghiệp Bắc Mỹ, điện áp lưới 120V/60Hz và cấp bảo vệ vỏ tủ điện NEMA.
+          </li>
+          <li class="concept-item red" id="gost">
+            <strong>GOST (ГОСТ &ndash; Государственный стандарт, Nga / Liên Xô cũ):</strong> Hệ tiêu chuẩn kỹ thuật Nga (như <span class="mono">ГОСТ 2.721–2.755</span>). Rất gần với IEC (cũng vẽ <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> chữ nhật dài chuẩn <span class="mono">4&times;10 mm</span>), nhưng dùng chữ cái bảng chữ cái Kirin/Latin đặc thù cho tên phần tử (<span class="mono">R</span>, <span class="mono">L</span>, <span class="mono">C</span>, <span class="mono">U</span>, <span class="mono">E</span>) và hay dùng mũi tên <a href="bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> hai vòng tròn lồng nhau.
+          </li>
+        </ul>
+        <div class="std-box">
+          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong bộ bài giảng Mạch điện 1 này, mọi công thức và quy ước dấu đều tuân theo <strong>Quy ước Thụ động (Passive Sign Convention &ndash; PSC)</strong> được cả <strong>IEEE</strong> và <strong>IEC</strong> công nhận làm chuẩn chung quốc tế: dòng <span class="mono">i</span> đi vào cực dương <span class="mono">(+)</span> của <span class="mono">u</span> thì <span class="mono">u = +R&middot;i</span>, <span class="mono">u_L = +L&middot;di/dt</span>, <span class="mono">i_C = +C&middot;du/dt</span>, và <span class="mono">p = +u&middot;i &gt; 0</span> là hấp thu.
+        </div>
+      </article>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <section class="card">
+      <h3><span class="tag-dot" style="background:var(--amber);"></span> 3. Bảng Tra cứu Nhanh Khác biệt giữa các Trường phái</h3>
+      <div class="summary-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng mục kỹ thuật</th>
+              <th>Chuẩn IEC / EN / DIN / TCVN</th>
+              <th>Chuẩn IEEE / ANSI (Mỹ)</th>
+              <th>Chuẩn GOST (Nga) / Tài liệu cũ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ký hiệu <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Điện trở</a></strong></td>
+              <td>Hình chữ nhật trơn (IEC 60617)</td>
+              <td>Đường gấp khúc Ziczac (IEEE 315)</td>
+              <td>Hình chữ nhật kích thước chuẩn 4&times;10 mm</td>
+            </tr>
+            <tr>
+              <td><strong>Ký hiệu <a href="bo_tro_nguon_mach.html#nguon-phu-thuoc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Nguồn phụ thuộc</a></strong></td>
+              <td>Hình thoi (Diamond) có dấu +, &minus; hoặc mũi tên</td>
+              <td>Hình thoi (Diamond) thống nhất toàn cầu</td>
+              <td>Đôi khi vẽ hình tròn như nguồn độc lập hoặc hình thoi</td>
+            </tr>
+            <tr>
+              <td><strong>Chữ ký hiệu Số nút / Số nhánh</strong></td>
+              <td class="mono">Nút: N / Nhánh: B (tài liệu mới)</td>
+              <td class="mono">Nodes: n / Branches: b &rArr; b &minus; n + 1</td>
+              <td class="mono">Đỉnh (d) / Nhánh (n) &rArr; n &minus; d + 1</td>
+            </tr>
+            <tr>
+              <td><strong>Quy ước chiều Điện áp u</strong></td>
+              <td>Mũi tên đi từ cực (+) về cực (&minus;) hoặc ngược lại tùy ký hiệu áp rơi</td>
+              <td>Đặt rõ dấu <strong>(+)</strong> và <strong>(&minus;)</strong> hai đầu phần tử</td>
+              <td>Mũi tên đặt dọc phần tử chỉ chiều giảm điện thế</td>
+            </tr>
+            <tr>
+              <td><strong>Đơn vị ảo (Phức)</strong></td>
+              <td class="mono">j (j&sup2; = &minus;1)</td>
+              <td class="mono">j (j&sup2; = &minus;1)</td>
+              <td class="mono">j (Kỹ thuật điện) / i (Toán thuần)</td>
+            </tr>
+            <tr>
+              <td><strong>Tham chiếu Sóng xoay chiều</strong></td>
+              <td>Thường dùng cả <span class="mono">sin(&omega;t+&varphi;)</span> và <span class="mono">cos(&omega;t+&varphi;)</span></td>
+              <td><a href="bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Phasor</a> chuẩn lấy <strong>cosin</strong> làm gốc (<span class="mono">U_m cos(&omega;t+&varphi;)</span>)</td>
+              <td>Truyền thống dùng <strong>sin</strong> (<span class="mono">U_m sin(&omega;t+&psi;)</span>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3><span class="tag-dot" style="background:var(--violet);"></span> 4. Tự kiểm tra nhanh về Quy chuẩn Quốc tế</h3>
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <p>Câu 1: Khi đọc một sơ đồ mạch dùng <a href="bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> hình chữ nhật trơn trên bản vẽ tủ điện châu Âu hoặc Việt Nam, sơ đồ đó tuân theo chuẩn nào?</p>
+          <button class="quiz-opt" data-correct="true">A. IEC 60617 / TCVN / DIN</button>
+          <button class="quiz-opt" data-correct="false">B. IEEE Std 315 / ANSI</button>
+          <button class="quiz-opt" data-correct="false">C. NEMA cơ khí</button>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 2: Công thức số <a href="bo_tro_dinh_luat_mach.html#mat-luoi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mắt lưới</a> độc lập <span class="mono">(n &minus; d + 1)</span> trong tài liệu tiếng Việt tương đương biểu thức nào trong tài liệu chuẩn IEEE tiếng Anh?</p>
+          <button class="quiz-opt" data-correct="false">A. d &minus; n + 1</button>
+          <button class="quiz-opt" data-correct="true">B. b &minus; n + 1 (với b là branches = số nhánh, n là nodes = số nút)</button>
+          <button class="quiz-opt" data-correct="false">C. b + n &minus; 1</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goBackLesson(e) {
+      if (document.referrer) {
+        e.preventDefault();
+        history.back();
+        return false;
+      }
+      return true;
+    }
+
+    const canvas = document.getElementById("stdCanvas");
+    const ctx = canvas.getContext("2d");
+    let mode = "both";
+    let playing = true;
+    let tPhase = 0;
+
+    document.querySelectorAll("[data-std]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-std]").forEach(b => b.classList.remove("active-pill"));
+        btn.classList.add("active-pill");
+        mode = btn.dataset.std;
+      });
+    });
+
+    const playBtn = document.getElementById("stdPlayBtn");
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "Tạm dừng dòng điện mẫu" : "Phát dòng điện mẫu";
+    });
+
+    function drawResistorIEC(x, y, label) {
+      ctx.strokeStyle = "#2dd4bf";
+      ctx.fillStyle = "#134e4a";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(x - 65, y); ctx.lineTo(x - 28, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 28, y); ctx.lineTo(x + 65, y); ctx.stroke();
+      ctx.fillRect(x - 28, y - 12, 56, 24);
+      ctx.strokeRect(x - 28, y - 12, 56, 24);
+      ctx.fillStyle = "#f0fdfa";
+      ctx.font = "700 12px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(label, x, y + 4);
+    }
+
+    function drawResistorIEEE(x, y, label) {
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(x - 65, y);
+      ctx.lineTo(x - 30, y);
+      const pts = [[-25, -11], [-15, 11], [-5, -11], [5, 11], [15, -11], [25, 11]];
+      pts.forEach(p => ctx.lineTo(x + p[0], y + p[1]));
+      ctx.lineTo(x + 30, y);
+      ctx.lineTo(x + 65, y);
+      ctx.stroke();
+      ctx.fillStyle = "#e0f2fe";
+      ctx.font = "700 12px 'JetBrains Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(label, x, y - 18);
+    }
+
+    function drawInductorIEC(x, y) {
+      // Filled dark bar or 4 loops
+      ctx.strokeStyle = "#2dd4bf";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x - 65, y); ctx.lineTo(x - 32, y); ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.arc(x - 24 + i * 16, y, 8, Math.PI, 0, false);
+        ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(x + 32, y); ctx.lineTo(x + 65, y); ctx.stroke();
+      ctx.fillStyle = "#99f6e4";
+      ctx.font = "600 11px 'Be Vietnam Pro', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Cuộn cảm L (IEC: vòng cung / khối đặc)", x, y - 20);
+    }
+
+    function drawInductorIEEE(x, y) {
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(x - 65, y); ctx.lineTo(x - 32, y); ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.arc(x - 24 + i * 16, y, 8, Math.PI, 0, false);
+        ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(x + 32, y); ctx.lineTo(x + 65, y); ctx.stroke();
+      ctx.fillStyle = "#bae6fd";
+      ctx.font = "600 11px 'Be Vietnam Pro', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Inductor L (IEEE: 4 nửa vòng dây)", x, y - 20);
+    }
+
+    function drawCap(x, y, curved) {
+      ctx.strokeStyle = curved ? "#38bdf8" : "#2dd4bf";
+      ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(x - 60, y); ctx.lineTo(x - 6, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 6, y); ctx.lineTo(x + 60, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 6, y - 16); ctx.lineTo(x - 6, y + 16); ctx.stroke();
+      ctx.beginPath();
+      if (curved) {
+        ctx.arc(x + 15, y, 18, Math.PI * 0.72, Math.PI * 1.28, false);
+      } else {
+        ctx.moveTo(x + 6, y - 16); ctx.lineTo(x + 6, y + 16);
+      }
+      ctx.stroke();
+      ctx.fillStyle = curved ? "#bae6fd" : "#99f6e4";
+      ctx.font = "600 11px 'Be Vietnam Pro', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(curved ? "Capacitor (IEEE hay vẽ 1 bản cong)" : "Tụ điện C (IEC/TCVN: 2 bản thẳng //)", x, y - 24);
+    }
+
+    let last = performance.now();
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (playing) tPhase = (tPhase + dt * 0.65) % 1;
+
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, W, H);
+
+      const showIEC = mode === "both" || mode === "iec";
+      const showIEEE = mode === "both" || mode === "ieee";
+
+      if (showIEC) {
+        const cx = mode === "both" ? 240 : 480;
+        ctx.fillStyle = "rgba(13, 148, 136, 0.12)";
+        ctx.strokeStyle = "rgba(45, 212, 191, 0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(cx - 210, 18, 420, 354);
+        ctx.strokeRect(cx - 210, 18, 420, 354);
+
+        ctx.fillStyle = "#5eead4";
+        ctx.font = "800 14px 'Be Vietnam Pro', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("HỆ CHÂU ÂU & VIỆT NAM (IEC / GOST / TCVN)", cx, 46);
+
+        drawResistorIEC(cx, 102, "R = 10 Ω");
+        // Animated electron pulse dot across IEC resistor
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath(); ctx.arc(cx - 60 + tPhase * 120, 102, 4, 0, Math.PI * 2); ctx.fill();
+
+        drawInductorIEC(cx, 185);
+        drawCap(cx, 265, false);
+
+        // Voltage arrow convention IEC/GOST
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Quy ước điện áp: Mũi tên u hoặc cực (+)/(−)", cx, 325);
+        ctx.fillStyle = "#2dd4bf";
+        ctx.font = "700 12px 'JetBrains Mono', monospace";
+        ctx.fillText("Số nút: d  |  Số nhánh: n  |  Vòng: n − d + 1", cx, 350);
+      }
+
+      if (showIEEE) {
+        const cx = mode === "both" ? 720 : 480;
+        ctx.fillStyle = "rgba(37, 99, 235, 0.12)";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.fillRect(cx - 210, 18, 420, 354);
+        ctx.strokeRect(cx - 210, 18, 420, 354);
+
+        ctx.fillStyle = "#7dd3fc";
+        ctx.font = "800 14px 'Be Vietnam Pro', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("HỆ BẮC MỸ & QUỐC TẾ (IEEE / ANSI)", cx, 46);
+
+        drawResistorIEEE(cx, 102, "R = 10 Ω");
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath(); ctx.arc(cx - 60 + tPhase * 120, 102, 4, 0, Math.PI * 2); ctx.fill();
+
+        drawInductorIEEE(cx, 185);
+        drawCap(cx, 265, true);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+        ctx.fillText("Quy ước điện áp: Ký hiệu cặp dấu (+) / (−) rõ ràng", cx, 325);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 12px 'JetBrains Mono', monospace";
+        ctx.fillText("Nodes: n  |  Branches: b  |  Loops: b − n + 1", cx, 350);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+
+    document.querySelectorAll(".quiz-card").forEach(card => {
+      const opts = card.querySelectorAll(".quiz-opt");
+      opts.forEach(btn => {
+        btn.addEventListener("click", () => {
+          opts.forEach(b => b.classList.remove("correct", "wrong"));
+          btn.classList.add(btn.dataset.correct === "true" ? "correct" : "wrong");
+          if (btn.dataset.correct !== "true") {
+            const c = card.querySelector('.quiz-opt[data-correct="true"]');
+            if (c) c.classList.add("correct");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

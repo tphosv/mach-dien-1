@@ -272,6 +272,17 @@
       color: #115e59;
     }
 
+    .std-box {
+      margin-top: 0.85rem;
+      padding: 0.78rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid var(--violet);
+      color: #4c1d95;
+      font-size: 0.84rem;
+    }
+
     /* Interactive Lab Panel */
     .lab-panel {
       background: var(--surface);
@@ -819,10 +830,13 @@
             </li>
             <li class="concept-item teal">
               <strong>Phương trình đường dây dài (<a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm riêng</a>):</strong>
-              <br /><span class="mono">&minus;&part;u/&part;x = L(&part;i/&part;t) + R&middot;i</span> &nbsp;|&nbsp; <span class="mono">&minus;&part;i/&part;x = C(&part;u/&part;t) + G&middot;u</span>
+              <br /><span class="mono">&minus;&part;u/&part;x = L₀(&part;i/&part;t) + R₀&middot;i</span> &nbsp;|&nbsp; <span class="mono">&minus;&part;i/&part;x = C₀(&part;u/&part;t) + G₀&middot;u</span>
               <br />Đây là "mô hình mạch biến tướng" nằm giữa mô hình trường và mô hình mạch.
             </li>
           </ul>
+          <div class="std-box">
+            <strong>Lưu ý chuẩn hóa kiến thức (<a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Transmission Line):</strong> Trong phương trình điện báo của đường dây thông số rải, các tham số <span class="mono">R₀, L₀, C₀, G₀</span> là <strong>thông số phân bố trên một đơn vị chiều dài</strong> (<span class="mono">&Omega;/m, H/m, F/m, S/m</span>), khác với thông số tổng tập trung <span class="mono">R, L, C</span>!
+          </div>
         </div>
 
         <div class="lab-panel">
@@ -872,8 +886,8 @@
             </li>
             <li class="concept-item amber">
               <strong>Quy tắc "triệt tiêu nguồn" khi xếp chồng:</strong>
-              <br />&bull; Triệt tiêu <strong>nguồn áp (E = 0)</strong> &rArr; thay bằng <strong>Ngắn mạch</strong> (nối dây thẳng).
-              <br />&bull; Triệt tiêu <strong>nguồn dòng (J = 0)</strong> &rArr; thay bằng <strong>Hở mạch</strong> (cắt hở nhánh).
+              <br />&bull; Triệt tiêu <strong><a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn áp</a> (E = 0)</strong> &rArr; thay bằng <strong>Ngắn mạch</strong> (nối dây thẳng).
+              <br />&bull; Triệt tiêu <strong><a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> (J = 0)</strong> &rArr; thay bằng <strong>Hở mạch</strong> (cắt hở nhánh).
             </li>
           </ul>
           <div class="note-banner">
@@ -912,7 +926,7 @@
           </div>
 
           <div class="readout-bar" id="s2Readout">
-            <span>Dòng tổng trên điện trở giữa: <strong>i = i' + i''</strong>. Hãy bấm từng chế độ bên trên để kiểm chứng trực tiếp!</span>
+            <span>Dòng tổng trên <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> giữa: <strong>i = i' + i''</strong>. Hãy bấm từng chế độ bên trên để kiểm chứng trực tiếp!</span>
           </div>
         </div>
       </div>
@@ -934,7 +948,7 @@
               <br />&rArr; Xảy ra khi các thông số <em>R, L, C</em> là <strong>hằng số</strong> không đổi theo thời gian.
             </li>
             <li class="concept-item red">
-              <strong>Mạch không dừng (Time-Varying):</strong> Chứa ít nhất 1 phần tử có thông số biến thiên theo thời gian (ví dụ tụ điện trong micro rung theo sóng âm <span class="mono">C(t)</span>, hoặc điện trở biến thiên theo nhiệt độ theo thời gian <span class="mono">R(t)</span>). Khi đó trễ kích thích đi <span class="mono">&tau;</span> sẽ tạo ra đáp ứng <em>khác hình dạng</em>!
+              <strong>Mạch không dừng (Time-Varying):</strong> Chứa ít nhất 1 phần tử có thông số biến thiên theo thời gian (ví dụ <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> trong micro rung theo sóng âm <span class="mono">C(t)</span>, hoặc <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> biến thiên theo nhiệt độ theo thời gian <span class="mono">R(t)</span>). Khi đó trễ kích thích đi <span class="mono">&tau;</span> sẽ tạo ra đáp ứng <em>khác hình dạng</em>!
             </li>
             <li class="concept-item">
               <strong>Mô hình trọng tâm — Mạch TTD:</strong> Là mạch hội tụ cả 3 tính chất: <strong><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a> &ndash; Dừng &ndash; Thông số tập trung</strong>. Đây là lớp mạch phổ biến nhất, giải được bằng phương trình đại số hoặc <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vi phân</a> <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> hệ số hằng.
@@ -1117,7 +1131,7 @@
 
       <div class="quiz-box">
         <div class="quiz-card">
-          <p>Câu 1: Để triệt tiêu một nguồn dòng độc lập J khi áp dụng Nguyên lý Xếp chồng, ta phải xử lý nhánh nguồn dòng đó thế nào?</p>
+          <p>Câu 1: Để triệt tiêu một <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> độc lập J khi áp dụng Nguyên lý Xếp chồng, ta phải xử lý nhánh <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> đó thế nào?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="false">A. Nối tắt (ngắn mạch) hai đầu nguồn dòng</button>
             <button class="quiz-opt" data-correct="true">B. Cắt bỏ (hở mạch) nhánh nguồn dòng để J = 0</button>
@@ -1125,7 +1139,7 @@
           </div>
         </div>
         <div class="quiz-card">
-          <p>Câu 2: Một mạch điện chỉ gồm điện trở <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> R = 10 &Omega;, tụ điện có C(t) thay đổi theo thời gian và một cuộn cảm L = 2 H. Mạch này thuộc loại nào?</p>
+          <p>Câu 2: Một mạch điện chỉ gồm <a href="bo_tro/bo_tro_linh_kien_rlc.html#dien-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">điện trở</a> <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> R = 10 &Omega;, <a href="bo_tro/bo_tro_linh_kien_rlc.html#tu-dien" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tụ điện</a> có C(t) thay đổi theo thời gian và một <a href="bo_tro/bo_tro_linh_kien_rlc.html#cuon-cam" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cuộn cảm</a> L = 2 H. Mạch này thuộc loại nào?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="false">A. Tuyến tính và dừng (TTD)</button>
             <button class="quiz-opt" data-correct="true">B. Tuyến tính nhưng KHÔNG DỪNG</button>
@@ -1190,9 +1204,9 @@
             <span class="exercise-diff">Hệ thống 2 nguồn độc lập</span>
           </div>
           <p class="exercise-prompt">
-            Một mạch điện <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> hộp đen có hai nguồn kích thích độc lập là nguồn áp <span class="mono">E₁</span> và nguồn dòng <span class="mono">J₂</span>. Người ta thực hiện 2 phép đo dòng điện <span class="mono">I<sub>tải</sub></span> qua một nhánh cố định:
-            <br />&bull; Khi <span class="mono">E₁ = 24 V</span> và <span class="mono">J₂ = 0</span> (hở mạch nguồn dòng): đo được <span class="mono">I<sub>tải</sub> = +6 A</span>.
-            <br />&bull; Khi <span class="mono">E₁ = 0</span> (ngắn mạch nguồn áp) và <span class="mono">J₂ = 4 A</span>: đo được <span class="mono">I<sub>tải</sub> = &minus;2 A</span>.
+            Một mạch điện <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> hộp đen có hai nguồn kích thích độc lập là <a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn áp</a> <span class="mono">E₁</span> và <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a> <span class="mono">J₂</span>. Người ta thực hiện 2 phép đo dòng điện <span class="mono">I<sub>tải</sub></span> qua một nhánh cố định:
+            <br />&bull; Khi <span class="mono">E₁ = 24 V</span> và <span class="mono">J₂ = 0</span> (hở mạch <a href="bo_tro/bo_tro_nguon_mach.html#nguon-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn dòng</a>): đo được <span class="mono">I<sub>tải</sub> = +6 A</span>.
+            <br />&bull; Khi <span class="mono">E₁ = 0</span> (ngắn mạch <a href="bo_tro/bo_tro_nguon_mach.html#nguon-ap" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nguồn áp</a>) và <span class="mono">J₂ = 4 A</span>: đo được <span class="mono">I<sub>tải</sub> = &minus;2 A</span>.
             <br />a) Tính <span class="mono">I<sub>tải</sub></span> khi cấp đồng thời <span class="mono">E₁ = 36 V</span> và <span class="mono">J₂ = 10 A</span>.
             <br />b) Giữ nguyên <span class="mono">J₂ = 10 A</span>, muốn triệt tiêu hoàn toàn dòng qua tải (<span class="mono">I<sub>tải</sub> = 0 A</span>) thì phải chỉnh <span class="mono">E₁</span> bằng bao nhiêu Vôn?
           </p>

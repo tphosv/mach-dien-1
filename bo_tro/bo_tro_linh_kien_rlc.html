@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bách khoa Phần tử Mạch: Điện trở R, Cuộn cảm L, Tụ điện C &amp; Tổng trở Z | Mạch điện 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
+      --text: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+      --teal: #0d9488; --teal-soft: #f0fdfa;
+      --amber: #d97706; --amber-soft: #fffbeb;
+      --red: #dc2626; --red-soft: #fef2f2;
+      --violet: #7c3aed; --violet-soft: #f5f3ff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      --radius-lg: 18px; --radius-md: 12px; --max-w: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 4rem; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.72rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .nav-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); padding: 0.4rem 0.85rem; border-radius: 999px; text-decoration: none; border: 1px solid #bfdbfe; }
+    .back-link:hover { background: #dbeafe; }
+    .back-link.home { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .lesson-title-bar { display: flex; align-items: center; gap: 0.55rem; }
+    .chapter-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: var(--teal); color: #fff; padding: 0.24rem 0.6rem; border-radius: 6px; }
+    .lesson-title-bar h1 { font-size: 0.98rem; font-weight: 700; }
+    .hub-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .hub-tab { font-size: 0.74rem; font-weight: 600; text-decoration: none; color: var(--text-muted); background: var(--surface-soft); padding: 0.32rem 0.62rem; border-radius: 999px; }
+    .hub-tab.active { background: var(--text); color: #ffffff; }
+    .stage { max-width: var(--max-w); margin: 1.5rem auto 0; padding: 0 1.25rem; display: flex; flex-direction: column; gap: 1.35rem; }
+    .hero-banner { background: linear-gradient(135deg, #0f172a 0%, #0f766e 60%, #0284c7 100%); color: #fff; border-radius: var(--radius-lg); padding: 1.65rem 1.75rem; box-shadow: var(--shadow-md); }
+    .hero-kicker { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #99f6e4; margin-bottom: 0.35rem; }
+    .hero-banner h2 { font-size: clamp(1.4rem, 2.8vw, 1.95rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .hero-banner p { font-size: 0.94rem; color: #e2e8f0; max-width: 80ch; }
+    .quick-anchors { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .anchor-pill { font-size: 0.78rem; font-weight: 600; color: #fff; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 0.3rem 0.72rem; border-radius: 999px; text-decoration: none; }
+    .lab-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; box-shadow: var(--shadow-md); }
+    .lab-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+    .lab-title { font-size: 1.05rem; font-weight: 800; }
+    .lab-badge { font-size: 0.74rem; font-weight: 700; color: var(--teal); background: var(--teal-soft); border: 1px solid #99f6e4; padding: 0.25rem 0.65rem; border-radius: 999px; }
+    .canvas-wrap { width: 100%; background: #0f172a; border-radius: var(--radius-md); border: 1px solid #1e293b; overflow: hidden; }
+    canvas { display: block; width: 100%; height: auto; }
+    .player-controls { margin-top: 0.85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; justify-content: space-between; background: var(--surface-soft); padding: 0.75rem 0.95rem; border-radius: var(--radius-md); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .btn-action { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.82rem; font-weight: 600; padding: 0.45rem 0.85rem; border-radius: 10px; cursor: pointer; }
+    .btn-action.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn-action.active-pill { background: var(--text); border-color: var(--text); color: #fff; }
+    .slider-grid { margin-top: 0.85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; background: var(--surface-soft); padding: 0.9rem; border-radius: var(--radius-md); }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 0.79rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .slider-item input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+    .readout-bar { margin-top: 0.85rem; padding: 0.78rem 1rem; border-radius: 10px; background: var(--teal-soft); border: 1px solid #99f6e4; font-size: 0.86rem; color: #115e59; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: space-between; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; box-shadow: var(--shadow-sm); }
+    .card h3 { font-size: 1.04rem; font-weight: 800; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .tag-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+    .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .concept-item { background: var(--surface-soft); border-left: 4px solid var(--teal); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 0.75rem 0.95rem; font-size: 0.89rem; }
+    .concept-item.blue { border-left-color: var(--primary); }
+    .concept-item.amber { border-left-color: var(--amber); }
+    .concept-item.violet { border-left-color: var(--violet); }
+    .std-box { margin-top: 0.85rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-md); background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--violet); color: #4c1d95; font-size: 0.84rem; }
+    .formula-box { margin-top: 0.75rem; background: #0f172a; color: #f8fafc; border-radius: var(--radius-md); padding: 0.85rem 1rem; font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; justify-content: space-between; }
+    .formula-chip { font-family: "JetBrains Mono", Consolas, monospace; color: #5eead4; font-weight: 700; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
+    .quiz-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.95rem; }
+    .quiz-card p { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.55rem; }
+    .quiz-opt { display: block; width: 100%; text-align: left; padding: 0.48rem 0.7rem; margin-bottom: 0.35rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-family: inherit; font-size: 0.82rem; cursor: pointer; }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  
+    /* Smart Math-Physics Links */
+    a.math-ref {
+      position: relative;
+      color: var(--primary-dark, #1d4ed8);
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--violet, #7c3aed);
+      font-weight: 600;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: color 0.15s ease, background-color 0.15s ease, border-bottom-color 0.15s ease;
+    }
+    a.math-ref:hover {
+      color: var(--violet, #7c3aed);
+      background-color: rgba(124, 58, 237, 0.1);
+      border-bottom-style: solid;
+      border-bottom-color: var(--primary, #2563eb);
+    }
+    .formula-box a.math-ref {
+      color: #7dd3fc;
+      border-bottom-color: #c4b5fd;
+    }
+    .formula-box a.math-ref:hover {
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    a.math-ref::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 7px);
+      transform: translateX(-50%) translateY(4px);
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      padding: 0.34rem 0.6rem;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 80;
+    }
+    a.math-ref:hover::after,
+    a.math-ref:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="back-link" onclick="return goBackLesson(event);"><span>&larr;</span> Quay lại trang trước</a>
+        <a href="../index.html#bo-tro" class="back-link home">Trang chủ</a>
+        <div class="lesson-title-bar">
+          <span class="chapter-pill">Bách khoa Phần tử</span>
+          <h1>Điện trở R &bull; Cuộn cảm L &bull; Tụ điện C</h1>
+        </div>
+      </div>
+      <nav class="hub-tabs" aria-label="Kho bách khoa bổ trợ">
+        <a href="bo_tro_luong_giac.html" class="hub-tab">Lượng giác</a>
+        <a href="bo_tro_so_phuc.html" class="hub-tab">Số phức</a>
+        <a href="bo_tro_dai_so_tuyen_tinh.html" class="hub-tab">Đại số TT</a>
+        <a href="bo_tro_vi_tich_phan.html" class="hub-tab">Vi tích phân</a>
+        <a href="quy_chuan_quoc_te.html" class="hub-tab">Quy chuẩn</a>
+        <a href="bo_tro_linh_kien_rlc.html" class="hub-tab active">R-L-C</a>
+        <a href="bo_tro_nguon_mach.html" class="hub-tab">Nguồn</a>
+        <a href="bo_tro_dinh_luat_mach.html" class="hub-tab">Định luật</a>
+        <a href="bo_tro_nang_luong_vat_ly.html" class="hub-tab">Năng lượng</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero-banner">
+      <div class="hero-kicker">Kho Bách khoa Bổ trợ &bull; Linh kiện Thụ động Nền tảng</div>
+      <h2>Bản chất Vật lý của 3 Phần tử Vàng: R (Tỏa nhiệt), L (Từ trường) &amp; C (Điện trường)</h2>
+      <p>
+        Mọi mạch điện phức tạp từ bộ sạc điện thoại đến lưới điện quốc gia đều quy về mô hình 3 phần tử thụ động cơ bản: <strong>Điện trở R</strong> tiêu tán <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> thành nhiệt, <strong>Cuộn cảm L</strong> tích trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> trong từ trường, và <strong>Tụ điện C</strong> tích trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> trong điện trường.
+      </p>
+      <div class="quick-anchors">
+        <a href="#mo-phong-rlc" class="anchor-pill">Hoạt hình Trường &amp; Electron R-L-C</a>
+        <a href="#dien-tro" class="anchor-pill">Điện trở (R)</a>
+        <a href="#cuon-cam" class="anchor-pill">Cuộn cảm (L) &amp; Cảm kháng</a>
+        <a href="#tu-dien" class="anchor-pill">Tụ điện (C) &amp; Dung kháng</a>
+        <a href="#tong-tro" class="anchor-pill">Tổng trở phức (Z)</a>
+      </div>
+    </section>
+
+    <section class="lab-panel" id="mo-phong-rlc">
+      <div class="lab-header">
+        <div class="lab-title">Hoạt hình Vật lý: Electron va chạm (R), Đường sức Từ (L) &amp; Bản cực Tụ (C)</div>
+        <span class="lab-badge">HTML5 Canvas &bull; 60 FPS</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="rlcCanvas" width="960" height="360" aria-label="Hoạt hình cơ chế vật lý bên trong điện trở R, cuộn cảm L và tụ điện C"></canvas>
+      </div>
+      <div class="player-controls">
+        <div class="btn-row">
+          <button class="btn-action primary" id="rlcPlayBtn">Tạm dừng</button>
+          <button class="btn-action active-pill" data-el="all">Xem cả 3 (R – L – C)</button>
+          <button class="btn-action" data-el="R">Chỉ Điện trở R</button>
+          <button class="btn-action" data-el="L">Chỉ Cuộn cảm L</button>
+          <button class="btn-action" data-el="C">Chỉ Tụ điện C</button>
+        </div>
+      </div>
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label for="rlcFreqSlider"><span>Tần số f</span><span class="mono" id="rlcFreqVal">50 Hz</span></label>
+          <input type="range" id="rlcFreqSlider" min="10" max="200" step="10" value="50" />
+        </div>
+        <div class="slider-item">
+          <label for="rlcRSlider"><span>Điện trở R</span><span class="mono" id="rlcRVal">10 &Omega;</span></label>
+          <input type="range" id="rlcRSlider" min="2" max="30" step="2" value="10" />
+        </div>
+        <div class="slider-item">
+          <label for="rlcLSlider"><span>Điện cảm L</span><span class="mono" id="rlcLVal">50 mH</span></label>
+          <input type="range" id="rlcLSlider" min="10" max="150" step="10" value="50" />
+        </div>
+        <div class="slider-item">
+          <label for="rlcCSlider"><span>Điện dung C</span><span class="mono" id="rlcCVal">200 &mu;F</span></label>
+          <input type="range" id="rlcCSlider" min="50" max="500" step="50" value="200" />
+        </div>
+      </div>
+      <div class="readout-bar" id="rlcReadout">
+        <span>Đang tính toán...</span>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <article class="card" id="dien-tro">
+        <h3><span class="tag-dot" style="background:var(--amber);"></span> 1. Điện trở R (Resistor &ndash; Đơn vị &Omega;)</h3>
+        <ul class="concept-list">
+          <li class="concept-item amber">
+            <strong>Bản chất vi mô:</strong> Các electron dẫn chuyển động dưới điện trường bị va chạm liên tục vào mạng tinh thể nguyên tử kim loại, biến toàn bộ điện năng nhận được thành <strong><a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nhiệt năng</a></strong> (hiệu ứng <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Joule</a>-<a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Lenz</a>: <span class="mono">Q = R&middot;I&sup2;&middot;t</span>).
+          </li>
+          <li class="concept-item">
+            <strong>Đặc trưng mạch:</strong> Quan hệ đại số tức thời <span class="mono">u = R&middot;i</span> (hay <span class="mono">i = G&middot;u</span> với điện dẫn <span class="mono">G = 1/R</span> đo bằng Siemens - S). Trong mạch xoay chiều, dòng và áp trên R <strong><a href="bo_tro_luong_giac.html#phan-goc-pha" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cùng pha</a> (0&deg;)</strong> bất kể tần số.
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" id="cuon-cam">
+        <h3><span class="tag-dot" style="background:var(--primary);"></span> 2. Cuộn cảm L &amp; <span id="cam-khang">Cảm kháng</span> X<sub>L</sub></h3>
+        <ul class="concept-list">
+          <li class="concept-item blue">
+            <strong>Bản chất từ trường:</strong> Dòng điện chạy qua cuộn dây tạo ra <strong><a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a></strong> móc vòng <span class="mono">&psi; = L&middot;i</span> và tích trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> từ <span class="mono">W<sub>L</sub> = &frac12;&thinsp;L&thinsp;i&sup2;</span> (đơn vị L là Henry - H).
+          </li>
+          <li class="concept-item">
+            <strong>Cản trở biến thiên (<span class="mono">u<sub>L</sub> = L&middot;di/dt</span>):</strong> Tần số f càng cao thì tốc độ biến thiên càng lớn &rArr; <strong>cảm kháng</strong> <span class="mono">X<sub>L</sub> = &omega;L = 2&pi;fL</span> càng lớn! Do đó L <em>thông mạch với DC (f = 0)</em> và <em>chặn cao tần</em>.
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" id="tu-dien">
+        <h3><span class="tag-dot"></span> 3. Tụ điện C &amp; <span id="dung-khang">Dung kháng</span> X<sub>C</sub></h3>
+        <ul class="concept-list">
+          <li class="concept-item">
+            <strong>Bản chất điện trường:</strong> Hai bản dẫn cách điện tích lũy điện tích đối dấu <span class="mono">q = C&middot;u</span> và lưu trữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> điện trường <span class="mono">W<sub>C</sub> = &frac12;&thinsp;C&thinsp;u&sup2;</span> (đơn vị C là Farad - F).
+          </li>
+          <li class="concept-item violet">
+            <strong>Hành vi tần số (<span class="mono">i<sub>C</sub> = C&middot;du/dt</span>):</strong> Điện áp đổi càng nhanh thì dòng nạp/xả qua mạch ngoài càng lớn &rArr; <strong>dung kháng</strong> <span class="mono">X<sub>C</sub> = 1/(&omega;C) = 1/(2&pi;fC)</span> giảm khi f tăng. Vì vậy tụ C <em>hở mạch với DC (f = 0)</em> và <em>cho tín hiệu cao tần đi qua dễ dàng</em>!
+          </li>
+        </ul>
+      </article>
+
+      <article class="card" id="tong-tro">
+        <h3><span class="tag-dot" style="background:var(--violet);"></span> 4. Tổng trở phức Z (Impedance)</h3>
+        <ul class="concept-list">
+          <li class="concept-item violet">
+            <strong>Hợp nhất R, L, C bằng <a href="bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a>:</strong> Khi đặt vào mạch <a href="bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hình sin</a> <a href="bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tần số góc</a> <span class="mono">&omega;</span>, sự <a href="bo_tro_luong_giac.html#phan-goc-pha" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">lệch pha</a> +90&deg; của cuộn L và &minus;90&deg; của tụ C được gói gọn trong một <a href="bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a> duy nhất gọi là <strong>tổng trở</strong>:
+            <br /><span class="mono">Z = R + j(X<sub>L</sub> &minus; X<sub>C</sub>) = R + j(&omega;L &minus; 1/(&omega;C))</span>
+          </li>
+        </ul>
+        <div class="formula-box">
+          <span class="formula-chip">Z<sub>R</sub> = R</span>
+          <span class="formula-chip">Z<sub>L</sub> = j&omega;L</span>
+          <span class="formula-chip">Z<sub>C</sub> = &minus;j/(&omega;C)</span>
+          <span class="formula-chip">|Z| = &radic;(R&sup2; + (X<sub>L</sub>&minus;X<sub>C</sub>)&sup2;)</span>
+        </div>
+        <div class="std-box">
+          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong chuẩn quốc tế <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> &amp; <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>, <strong>Điện cảm L</strong> dùng cho mạch một chiều lẫn xoay chiều, còn <strong>Cảm kháng X<sub>L</sub> = &omega;L</strong> và <strong>Dung kháng X<sub>C</sub> = 1/(&omega;C)</strong> đều là số thực dương (đo bằng &Omega;); khi chuyển sang <a href="bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a> mới nhân thêm <span class="mono">+j</span> cho L và <span class="mono">&minus;j</span> cho C.
+        </div>
+      </article>
+    </div>
+
+    <section class="card">
+      <h3><span class="tag-dot" style="background:var(--amber);"></span> 5. Tự kiểm tra nhanh về R – L – C</h3>
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <p>Câu 1: Khi tăng tần số dòng điện từ 50 Hz lên 500 Hz (gấp 10 lần), cảm kháng X<sub>L</sub> và dung kháng X<sub>C</sub> thay đổi thế nào?</p>
+          <button class="quiz-opt" data-correct="true">A. X_L tăng 10 lần, X_C giảm 10 lần</button>
+          <button class="quiz-opt" data-correct="false">B. Cả hai cùng tăng 10 lần</button>
+          <button class="quiz-opt" data-correct="false">C. Cả hai không đổi như điện trở R</button>
+        </div>
+        <div class="quiz-card">
+          <p>Câu 2: Trong mạch xác lập một chiều (DC, f = 0), cuộn cảm L lý tưởng và tụ điện C lý tưởng đóng vai trò gì?</p>
+          <button class="quiz-opt" data-correct="false">A. L hở mạch, C ngắn mạch</button>
+          <button class="quiz-opt" data-correct="true">B. L như dây dẫn ngắn mạch (X_L = 0), C như hở mạch (X_C &rarr; &infin;)</button>
+          <button class="quiz-opt" data-correct="false">C. Cả hai đều tiêu tán công suất nhiệt</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goBackLesson(e) {
+      if (document.referrer) { e.preventDefault(); history.back(); return false; }
+      return true;
+    }
+
+    const canvas = document.getElementById("rlcCanvas");
+    const ctx = canvas.getContext("2d");
+    const st = { playing: true, view: "all", t: 0, f: 50, R: 10, L: 0.05, C: 0.0002 };
+
+    const rlcPlayBtn = document.getElementById("rlcPlayBtn");
+    rlcPlayBtn.addEventListener("click", () => {
+      st.playing = !st.playing;
+      rlcPlayBtn.textContent = st.playing ? "Tạm dừng" : "Phát tiếp";
+    });
+    document.querySelectorAll("[data-el]").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-el]").forEach(x => x.classList.remove("active-pill"));
+        b.classList.add("active-pill");
+        st.view = b.dataset.el;
+      });
+    });
+
+    function sync() {
+      st.f = parseFloat(document.getElementById("rlcFreqSlider").value);
+      st.R = parseFloat(document.getElementById("rlcRSlider").value);
+      st.L = parseFloat(document.getElementById("rlcLSlider").value) / 1000;
+      st.C = parseFloat(document.getElementById("rlcCSlider").value) / 1e6;
+      document.getElementById("rlcFreqVal").textContent = st.f + " Hz";
+      document.getElementById("rlcRVal").textContent = st.R + " Ω";
+      document.getElementById("rlcLVal").textContent = Math.round(st.L * 1000) + " mH";
+      document.getElementById("rlcCVal").textContent = Math.round(st.C * 1e6) + " µF";
+    }
+    ["rlcFreqSlider","rlcRSlider","rlcLSlider","rlcCSlider"].forEach(id => {
+      document.getElementById(id).addEventListener("input", sync);
+    });
+
+    let last = performance.now();
+    function render(now) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (st.playing) st.t += dt * (st.f / 25);
+
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, W, H);
+
+      const iCur = Math.sin(st.t);
+      const uCap = -Math.cos(st.t);
+
+      const cards = st.view === "all" ? ["R","L","C"] : [st.view];
+      const boxW = st.view === "all" ? 290 : 620;
+      const startX = st.view === "all" ? 30 : (W - boxW) / 2;
+      const gap = 15;
+
+      cards.forEach((kind, idx) => {
+        const bx = startX + idx * (boxW + gap);
+        const by = 22, bh = 316, cx = bx + boxW / 2, cy = 158;
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(bx, by, boxW, bh);
+        ctx.strokeRect(bx, by, boxW, bh);
+
+        ctx.textAlign = "center";
+        if (kind === "R") {
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "800 14px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText("1. ĐIỆN TRỞ R (TỎA NHIỆT)", cx, by + 28);
+          // Resistor body glowing proportional to R * i^2
+          const heat = Math.min(1, (st.R / 30) * (0.2 + 0.8 * iCur * iCur));
+          ctx.fillStyle = `rgba(239, 68, 68, ${0.15 + 0.55 * heat})`;
+          ctx.strokeStyle = "#f59e0b";
+          ctx.fillRect(cx - 75, cy - 28, 150, 56);
+          ctx.strokeRect(cx - 75, cy - 28, 150, 56);
+          // Colliding electrons inside
+          ctx.fillStyle = "#38bdf8";
+          for (let k = 0; k < 10; k++) {
+            const ex = cx - 60 + (((k * 27 + st.t * 45) % 120) + 120) % 120;
+            const ey = cy - 16 + Math.sin(k * 2.1 + st.t * 4) * 14;
+            ctx.beginPath(); ctx.arc(ex, ey, 3.5, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = "#fde68a";
+          ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText("Nhiệt tỏa: p(t) = R·i²(t) ≥ 0", cx, cy + 72);
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText("u(t) và i(t) luôn cùng pha (0°)", cx, cy + 94);
+        }
+        if (kind === "L") {
+          ctx.fillStyle = "#38bdf8";
+          ctx.font = "800 14px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText("2. CUỘN CẢM L (TỪ TRƯỜNG)", cx, by + 28);
+          // Magnetic flux rings pulsing with |iCur|
+          const fluxR = 25 + 32 * Math.abs(iCur);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${0.25 + 0.65 * Math.abs(iCur)})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(cx, cy, 85, fluxR, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(cx, cy, 62, fluxR * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
+          // Coil turns
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 3;
+          for (let t = 0; t < 5; t++) {
+            ctx.beginPath(); ctx.arc(cx - 48 + t * 24, cy, 12, Math.PI, 0, false); ctx.stroke();
+          }
+          ctx.fillStyle = "#7dd3fc";
+          ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText("Năng lượng từ: W_L = ½·L·i²(t)", cx, cy + 72);
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText("Áp u_L sớm pha hơn dòng i góc +90°", cx, cy + 94);
+        }
+        if (kind === "C") {
+          ctx.fillStyle = "#2dd4bf";
+          ctx.font = "800 14px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText("3. TỤ ĐIỆN C (ĐIỆN TRƯỜNG)", cx, by + 28);
+          // Plates
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillRect(cx - 26, cy - 42, 8, 84);
+          ctx.fillRect(cx + 18, cy - 42, 8, 84);
+          // Electric field arrows proportional to uCap
+          const magU = Math.abs(uCap);
+          ctx.strokeStyle = `rgba(45, 212, 191, ${0.2 + 0.8 * magU})`;
+          ctx.lineWidth = 2;
+          for (let row = -24; row <= 24; row += 16) {
+            ctx.beginPath();
+            ctx.moveTo(cx - 14, cy + row);
+            ctx.lineTo(cx + 14, cy + row);
+            ctx.stroke();
+          }
+          // Plus / Minus badges
+          ctx.fillStyle = uCap >= 0 ? "#f87171" : "#38bdf8";
+          ctx.font = "800 13px 'JetBrains Mono', monospace";
+          ctx.fillText(uCap >= 0 ? "+q" : "−q", cx - 44, cy + 4);
+          ctx.fillStyle = uCap >= 0 ? "#38bdf8" : "#f87171";
+          ctx.fillText(uCap >= 0 ? "−q" : "+q", cx + 44, cy + 4);
+
+          ctx.fillStyle = "#5eead4";
+          ctx.font = "600 12px 'Be Vietnam Pro', sans-serif";
+          ctx.fillText("Năng lượng điện: W_C = ½·C·u²(t)", cx, cy + 72);
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText("Dòng i_C sớm pha hơn áp u góc +90°", cx, cy + 94);
+        }
+      });
+
+      const w = 2 * Math.PI * st.f;
+      const XL = w * st.L;
+      const XC = 1 / (w * st.C);
+      const X = XL - XC;
+      const Z = Math.hypot(st.R, X);
+      document.getElementById("rlcReadout").innerHTML =
+        `<span><strong>&omega; = 2&pi;f:</strong> <span class="mono">${w.toFixed(1)} rad/s</span></span>` +
+        `<span><strong>X<sub>L</sub>:</strong> <span class="mono">${XL.toFixed(2)} &Omega;</span> | <strong>X<sub>C</sub>:</strong> <span class="mono">${XC.toFixed(2)} &Omega;</span></span>` +
+        `<span><strong>Tổng trở Z:</strong> <span class="mono">${st.R} ${X >= 0 ? "+" : "−"} j${Math.abs(X).toFixed(2)} &Omega;</span> (|Z| = <span class="mono">${Z.toFixed(2)} &Omega;</span>)</span>`;
+
+      requestAnimationFrame(render);
+    }
+
+    sync();
+    requestAnimationFrame(render);
+
+    document.querySelectorAll(".quiz-card").forEach(card => {
+      const opts = card.querySelectorAll(".quiz-opt");
+      opts.forEach(btn => {
+        btn.addEventListener("click", () => {
+          opts.forEach(b => b.classList.remove("correct", "wrong"));
+          btn.classList.add(btn.dataset.correct === "true" ? "correct" : "wrong");
+          if (btn.dataset.correct !== "true") {
+            const c = card.querySelector('.quiz-opt[data-correct="true"]');
+            if (c) c.classList.add("correct");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

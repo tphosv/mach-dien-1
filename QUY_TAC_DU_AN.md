@@ -1,86 +1,101 @@
 # QUY TẮC LÀM VIỆC DỰ ÁN WEBSITE BÀI GIẢNG MẠCH ĐIỆN 1 (`D:\Mach_Dien_1`)
+**Phiên bản Bách khoa toàn thư Liên kết Đa chiều & Chuẩn hóa Tuyệt đối (Zero-Error)**
 
-Tài liệu này lưu toàn bộ quy trình tự động, tiêu chuẩn học thuật, chuẩn thiết kế trực quan và quy tắc gắn liên kết kho **Bổ trợ Toán – Lý (`bo_tro/`)** cho mọi bài giảng tạo mới hoặc nâng cấp trong thư mục `D:\Mach_Dien_1`.
+Tài liệu này quy định bắt buộc toàn bộ quy trình vận hành, kiểm định khoa học, chuẩn hóa quy ước quốc tế và xây dựng mạng lưới liên kết tri thức xuyên suốt giữa các bài giảng chính (`chuong*.html`), trang chủ (`index.html`) và kho Bách khoa Bổ trợ (`bo_tro/*.html`) trong thư mục `D:\Mach_Dien_1`.
 
 ---
 
-## 1. Nguyên tắc Bảo mật Bản quyền & Làm sạch Nội dung
-- **Tuyệt đối KHÔNG** để tên tác giả tài liệu gốc hay các từ chỉ tài liệu in gốc xuất hiện ở bất kỳ đâu trong mã nguồn (HTML, tiêu đề `<title>`, thẻ meta, footer, nội dung bài giảng, bài tập, hoặc commit message Git).
-- Khi chạy quy trình cho bài mới, phải quét kiểm tra toàn bộ các file `*.html` hiện có (cả gốc và `bo_tro/`); nếu phát hiện còn sót phải xóa sạch ngay.
-- **Tuyệt đối KHÔNG** đưa các thư mục ảnh gốc (`anh bài 1`, `anh bài 2`, ...) hay các định dạng ảnh/tài liệu quét (`.png`, `.jpg`, `.jpeg`, `.pdf`, `.webp`, `.bmp`, `.tif`, `.heic`) lên GitHub. Luôn đối chiếu `.gitignore` và kiểm tra `git status` trước khi `git add`.
+## 1. Bảo mật Bản quyền & Quy tắc GitHub
+- **Tuyệt đối KHÔNG** để tên tác giả tài liệu gốc hay các từ chỉ tài liệu in gốc xuất hiện ở bất kỳ đâu (HTML, `<title>`, meta, footer, nội dung, bài tập, hoặc Git commit message). Mọi bài làm mới phải quét kiểm tra toàn bộ `*.html` (gốc và `bo_tro/`) và xóa sạch nếu phát hiện còn sót.
+- **Tuyệt đối KHÔNG** đẩy các thư mục ảnh (`anh bài 1`, `anh bài 2`, ...) hoặc tệp ảnh/PDF (`.png`, `.jpg`, `.jpeg`, `.pdf`, `.webp`, `.bmp`, `.tif`, `.heic`) lên GitHub. Luôn kiểm tra `.gitignore` và `git status -s --untracked-files=all` trước khi `git add`.
 
 ---
 
 ## 2. Quy trình 4 Bước Nối tiếp Tự động cho Bài mới
 
 ### Bước 1: Tự động dò tìm bài tiếp theo & Đồng bộ giao diện
-1. Quét toàn bộ thư mục `D:\Mach_Dien_1`:
-   - Liệt kê các thư mục ảnh hiện có (`anh bài 1`, `anh bài 2`, ..., `anh bài N`).
-   - Đối chiếu với các file `chuong*.html` và mục lục trong `index.html`.
-   - Tự động chọn thư mục `anh bài X` có số thứ tự nhỏ nhất **chưa** được tạo thành file HTML hoàn chỉnh (hoặc đang làm dở).
-2. Đọc `index.html` và bài giảng `chuong*.html` gần nhất để giữ đồng bộ 100% về bố cục, bảng màu (`--bg: #f4f7fb`, `--primary: #2563eb`, `--teal: #0d9488`, `--amber: #d97706`, `--red: #dc2626`, `--violet: #7c3aed`), typography (`Be Vietnam Pro` & `JetBrains Mono`), thanh điều hướng slide và thanh phát audio `speechSynthesis` tiếng Việt.
+1. Quét toàn bộ thư mục `D:\Mach_Dien_1` để đối chiếu danh sách thư mục ảnh (`anh bài 1`, `anh bài 2`, ...) với các file `chuong*.html` và mục lục trong `index.html`.
+2. Tự động chọn thư mục `anh bài X` có số thứ tự nhỏ nhất **chưa** tạo thành HTML (hoặc đang làm dở).
+3. Đọc `index.html` và bài `chuong*.html` gần nhất để giữ thống nhất giao diện (`--bg: #f4f7fb`, `--primary: #2563eb`, `--teal: #0d9488`, `--amber: #d97706`, `--red: #dc2626`, `--violet: #7c3aed`), font (`Be Vietnam Pro` & `JetBrains Mono`), thanh điều hướng slide và trình đọc tiếng Việt.
 
-### Bước 2: Thẩm định & Chuẩn hóa Kiến thức
-- Đọc toàn bộ ảnh trang nội dung trong `anh bài X`, đối chiếu chặt chẽ từng công thức, định nghĩa, định lý và quy ước dấu với chuẩn **Lý thuyết mạch điện hiện hành của Việt Nam và quốc tế (IEEE / IEC)**.
-- Nếu phát hiện lỗi in ấn, thiếu dấu âm/dương, thiếu điều kiện đầu (ví dụ $u_C(t_0), i_L(t_0)$), sai tham chiếu công thức hoặc ký hiệu lỗi thời:
-  1. **Tự động hiệu đính** và trình bày theo công thức/định nghĩa chuẩn xác nhất.
-  2. Thêm hộp ghi chú **"Lưu ý chuẩn hóa kiến thức"** (`.std-box`) ngay bên cạnh để giải thích ngắn gọn vì sao viết theo chuẩn mới (giúp người học tự tin đối chiếu tài liệu quốc tế).
+### Bước 2: Kiểm định & Chuẩn hóa Kiến thức Tuyệt đối (Zero-Error)
+- Trước và sau khi viết bất kỳ nội dung nào (**cả bài chính lẫn trang bổ trợ `bo_tro/`**), bắt buộc rà soát lại **100% công thức, định lý, định nghĩa, nguyên lý, đơn vị đo và quy ước dấu (`+`/`−`)** theo chuẩn khoa học Việt Nam (**TCVN**) và quốc tế (**IEC / IEEE**).
+- Nếu phát hiện sai sót in ấn, thiếu dấu, thiếu điều kiện đầu ($u_C(t_0), i_L(t_0)$), nhầm đại lượng (ví dụ thông số trên đơn vị chiều dài đường dây $R_0, L_0, C_0, G_0$), hoặc định nghĩa chưa chặt chẽ:
+  1. **Tự động hiệu đính** cho chính xác tuyệt đối.
+  2. Gắn hộp ghi chú **"Lưu ý chuẩn hóa kiến thức"** (`.std-box`) ngay bên cạnh giải thích ngắn gọn lý do chuẩn hóa.
 
-### Bước 3: Biên soạn Bài giảng Trực quan 100% & Liên kết Bổ trợ
-Mỗi file bài giảng mới (đặt tên nối tiếp theo đúng số chương, số bài, ví dụ `chuong1_bai6.html`) bắt buộc có đủ 4 thành phần:
-
-1. **Diễn giải tự nhiên, dễ hiểu**: Lấy kiến thức đã chuẩn hóa làm nền tảng nhưng trình bày sáng rõ, trực quan phục vụ tự học lâu dài.
+### Bước 3: Biên soạn Bài giảng Trực quan 100% & Bài tập Sáng tạo
+Mỗi file `chuongX_baiY.html` bắt buộc có đầy đủ:
+1. **Diễn giải dễ hiểu từ bản chất**, phục vụ tự học lâu dài.
 2. **Mục "Góc mở rộng & Liên hệ Toán học – Vật lý" (Trực quan hóa 100%)**:
-   - Kết nối bản chất hiện tượng mạch điện với 3 trụ cột Toán học (**Lượng giác**, **Số phức / Số ảo $j$**, **Đại số tuyến tính**) cùng **Vi tích phân / Ví dụ Vật lý – Đời sống**.
-   - **Nguyên tắc trực quan hóa 100%**: Tuyệt đối KHÔNG viết lý thuyết chữ suông. Với **MỖI** thẻ/ý liên hệ (`.analogy-card`), bắt buộc vẽ một hình minh họa hoặc sơ đồ đối chiếu trực quan ngay bên cạnh hoặc bên dưới bằng **SVG / Canvas** (`.analogy-svg`) thể hiện rõ sự tương ứng (ví dụ: vòng tròn lượng giác chiếu sang sóng sin; trục thực/ảo & vector quay; ma trận nối với mạng nút/mắt lưới; mô hình ngã tư/leo núi/thủy lực...).
-3. **Mô phỏng Tương tác Động (HTML5 Canvas / SVG + JavaScript)**:
-   - Ít nhất **1 khung mô phỏng tương tác trực tiếp** ngay trong bài, có thanh trượt (`slider`) hoặc nút điều chỉnh thông số (như $R, L, C, E, f, \varphi$...) để quan sát mạch điện, dòng điện, sóng sin hoặc vector biến đổi theo thời gian thực.
-4. **Mục "Bài tập tự luyện & Vận dụng" ở cuối bài**:
-   - Tự sáng tạo ít nhất **3 bài tập mới lạ** (gắn tư duy mở rộng hoặc tình huống thực tế, không trùng lặp bài tập trong ảnh gốc), có hình vẽ SVG minh họa rõ ràng và nút đóng/mở lời giải chi tiết (`toggleSol`).
+   - Kết nối sâu sắc với Toán học (**Lượng giác**, **Số phức / Số ảo $j$**, **Đại số tuyến tính**, **Vi tích phân**) và **Vật lý – Đời sống**.
+   - **Bắt buộc**: Với **MỖI** thẻ liên hệ (`.analogy-card`), phải có riêng một **hình vẽ/sơ đồ đối chiếu SVG hoặc Canvas** đặt ngay bên cạnh hoặc bên dưới (`.analogy-svg`). Tuyệt đối không trình bày chữ suông.
+3. **Mô phỏng tương tác động (HTML5 Canvas / SVG + JS)**:
+   - Ít nhất 1 khung mô phỏng trực tiếp có thanh trượt (`slider`) / nút điều chỉnh thông số ($R, L, C, E, f, \varphi$...) phản hồi theo thời gian thực.
+4. **Mục "Bài tập tự luyện & Vận dụng"**:
+   - Tối thiểu **3 bài tập tự sáng tạo mới lạ** (gắn thực tế/mở rộng, không trùng bài trong ảnh gốc), có hình SVG minh họa và lời giải chi tiết ẩn/hiện (`toggleSol`).
 
 ### Bước 4: Kiểm duyệt & Đẩy lên GitHub
-1. Sau khi tạo/cập nhật file HTML mới, chạy kiểm tra tự động:
-   - `0` từ khóa vi phạm bản quyền trên toàn bộ `*.html`.
-   - `100%` đường dẫn và `#anchor` sang `bo_tro/` hợp lệ, không lồng thẻ `<a>`.
-2. Mở file HTML mới (và trang liên quan nếu cần) lên trình duyệt bằng `Start-Process` để người dùng xem trước. **TUYỆT ĐỐI KHÔNG push lên GitHub trước khi được duyệt.**
-3. Chỉ khi người dùng xác nhận **"OK"**:
-   - Cập nhật tiêu đề, đường dẫn bài mới và trạng thái **"Mở bài"** vào `index.html`.
-   - Kiểm tra `.gitignore` và `git status -s --untracked-files=all` để chắc chắn không lọt ảnh/thư mục `anh bài *`.
-   - Chạy `git add`, `git commit`, `git push` lên nhánh `main` (`https://github.com/tphosv/mach-dien-1.git`). *(Lưu ý môi trường Windows: nếu `git` không nằm trong PATH mặc định, gọi `"C:\Program Files\Git\cmd\git.exe"`).*
+1. Chạy kiểm tra tự động trên toàn bộ `D:\Mach_Dien_1` (gốc + `bo_tro/`):
+   - `0` từ khóa bản quyền.
+   - `100%` liên kết `.math-ref` và neo `#anchor` hợp lệ.
+2. Mở trình duyệt (`Start-Process`) để người dùng kiểm tra trước. **TUYỆT ĐỐI KHÔNG push trước khi người dùng xác nhận `"OK"`.**
+3. Khi người dùng gõ `"OK"`:
+   - Cập nhật tiêu đề, link và nhãn `"Mở bài"` vào `index.html`.
+   - Kiểm tra `.gitignore` và `git status` để chắc chắn không có file ảnh/`anh bài *`.
+   - Chạy `git add`, `git commit`, `git push` lên nhánh `main` (`https://github.com/tphosv/mach-dien-1.git`, trên Windows dùng `"C:\Program Files\Git\cmd\git.exe"`).
 
 ---
 
-## 3. Quy tắc Gắn Liên kết Kho Bổ trợ Toán – Lý (`bo_tro/`)
+## 3. Mạng lưới Liên kết Thuật ngữ Đa chiều (`chuong*.html` & `bo_tro/*.html`)
 
-Bất cứ khi nào bài giảng nhắc tới khái niệm Toán – Lý nền tảng, **bắt buộc** biến thuật ngữ đó thành liên kết nổi bật trỏ đúng trang và đúng mục chuyên sâu trong thư mục `bo_tro/`.
+### 3.1. Nguyên tắc quét toàn diện đa ngành
+- **Không bỏ sót bất kỳ lĩnh vực nào:** Phải quét toàn bộ thuật ngữ chuyên ngành thuộc **Kỹ thuật điện, Điện tử, Vật lý, Toán học, Cơ học, Điều khiển tự động** xuất hiện trong:
+  - Tất cả bài giảng chính (`chuong*.html`).
+  - **Chính bên trong các trang bổ trợ (`bo_tro/*.html`)** (liên kết chéo đa chiều giữa các trang bổ trợ với nhau; riêng một trang không tự trỏ về chính tên tệp của mình).
+- **Tự động sinh trang mới chất lượng cao:** Nếu gặp bất kỳ thuật ngữ chuyên ngành hoặc tiêu chuẩn nào chưa có trang giải thích trong `bo_tro/`, phải tự tạo file HTML mới hoàn chỉnh gồm:
+  1. Định nghĩa bản chất từ gốc rễ bằng ngôn ngữ dễ hiểu.
+  2. Công thức toán học liên quan, ý nghĩa vật lý & hộp `"Lưu ý chuẩn hóa kiến thức"` (nếu cần).
+  3. Ví dụ thực tế trực quan + **Hình vẽ sơ đồ SVG hoặc mô phỏng hoạt hình HTML5 Canvas 60 FPS** (có Play/Pause, Reset, thanh trượt tương tác).
+  4. Nút `"← Quay lại bài học"` (`history.back()` kết hợp fallback `../index.html#bo-tro`), bài tập trắc nghiệm nhanh, và cập nhật thẻ mới lên `index.html#bo-tro`.
 
-### 3.1. Danh mục trang Bổ trợ & Neo mục (`#anchor`) hiện có
+### 3.2. Danh mục Hệ thống Kho Bách khoa `bo_tro/`
 
-| Chủ đề nền tảng | Đường dẫn trang Bổ trợ | Các `#anchor` chuyên sâu | Từ khóa tiêu biểu cần tự động gắn link |
-| :--- | :--- | :--- | :--- |
-| **1. Lượng giác & Sóng sin** | `bo_tro/bo_tro_luong_giac.html` | `#phan-vong-tron`<br>`#phan-song-sin`<br>`#phan-goc-pha` | `vòng tròn lượng giác`, `lượng giác`, `sóng sin`, `hình sin`, `tần số góc`, `chu kỳ`, `góc lệch pha`, `góc pha`, `lệch pha` |
-| **2. Số phức, Số ảo $j$ & Phasor** | `bo_tro/bo_tro_so_phuc.html` | `#phan-nhan-j`<br>`#phan-mat-phang-phuc`<br>`#phan-euler`<br>`#phan-phasor` | `số ảo j`, `số ảo`, `số phức`, `mặt phẳng phức`, `công thức Euler`, `vector quay`, `vectơ quay`, `phasor`, `vector`, `vectơ` |
-| **3. Đại số tuyến tính & Ma trận** | `bo_tro/bo_tro_dai_so_tuyen_tinh.html` | `#phan-tuyen-tinh`<br>`#phan-ma-tran`<br>`#phan-dinh-thuc` | `hệ phương trình tuyến tính`, `đại số tuyến tính`, `độc lập tuyến tính`, `mạch tuyến tính`, `tuyến tính`, `ma trận tổng trở`, `hạng ma trận`, `ma trận`, `định thức` |
-| **4. Đạo hàm, Tích phân & Vi phân** | `bo_tro/bo_tro_vi_tich_phan.html` | `#phan-dao-ham`<br>`#phan-tich-phan`<br>`#phan-vi-phan` | `đạo hàm`, `từ thông`, `tích phân`, `vi tích phân`, `phương trình vi phân`, `phương trình vi-tích phân`, `đạo hàm riêng`, `vi phân` |
+| STT | File HTML trong `bo_tro/` | Chủ đề & Phạm vi | Các `#anchor` chính |
+| :---: | :--- | :--- | :--- |
+| 1 | `bo_tro_luong_giac.html` | Lượng giác, Vòng tròn quay, Sóng sin, $\omega, T, f$, Góc pha | `#phan-vong-tron`, `#phan-song-sin`, `#phan-goc-pha` |
+| 2 | `bo_tro_so_phuc.html` | Số phức, Số ảo $j$ (xoay $90^\circ$), Mặt phẳng phức, Euler, Phasor | `#phan-nhan-j`, `#phan-mat-phang-phuc`, `#phan-euler`, `#phan-phasor` |
+| 3 | `bo_tro_dai_so_tuyen_tinh.html` | Tính tuyến tính, Ma trận $[Z]\cdot[I]=[U]$, Hạng, Định thức Cramer | `#phan-tuyen-tinh`, `#phan-ma-tran`, `#phan-dinh-thuc` |
+| 4 | `bo_tro_vi_tich_phan.html` | Đạo hàm, Từ thông Faraday, Tích phân, PT Vi phân ODE & Đạo hàm riêng PDE | `#phan-dao-ham`, `#phan-tich-phan`, `#phan-vi-phan` |
+| 5 | `quy_chuan_quoc_te.html` | Hệ thống Quy chuẩn Quốc tế & Việt Nam (so sánh ký hiệu & quy ước) | `#iec`, `#ieee`, `#ansi`, `#nema`, `#gost`, `#tcvn`, `#din`, `#en` |
+| 6 | `bo_tro_linh_kien_rlc.html` | Phần tử Mạch R, L, C & Tổng trở phức $Z = R + j(X_L - X_C)$ | `#dien-tro`, `#cuon-cam`, `#tu-dien`, `#tong-tro` |
+| 7 | `bo_tro_nguon_mach.html` | Nguồn áp, Nguồn dòng, Sức điện động $E$ & Nguồn phụ thuộc (4 loại) | `#nguon-ap`, `#nguon-dong`, `#nguon-phu-thuoc`, `#suc-dien-dong` |
+| 8 | `bo_tro_dinh_luat_mach.html` | Định luật Ohm, Kirchhoff (KCL, KVL), Dòng mắt lưới & Điện thế nút | `#ohm`, `#kcl`, `#kvl`, `#mat-luoi`, `#dien-the-nut` |
+| 9 | `bo_tro_nang_luong_vat_ly.html` | Công suất $p, P, Q$, Năng lượng $W$, Bảo toàn, Cộng hưởng, Quá độ & Thủy lực | `#cong-suat`, `#nang-luong`, `#bao-toan`, `#cong-huong`, `#qua-do` |
 
-### 3.2. Chuẩn HTML & CSS cho liên kết thuật ngữ (`.math-ref`)
-- Thẻ liên kết mẫu trong bài giảng `chuong*.html`:
+---
+
+## 4. Hệ thống Giải nghĩa & Liên kết Quy chuẩn Quốc tế
+
+Mỗi khi bài giảng hoặc trang bổ trợ nhắc tới (hoặc áp dụng ký hiệu/quy ước của) các tiêu chuẩn kỹ thuật dưới đây, **bắt buộc khớp chính xác chữ hoa** (`case-sensitive` để tránh nhầm từ thông thường) và gắn liên kết trỏ thẳng về `bo_tro/quy_chuan_quoc_te.html`:
+- **Châu Âu / Quốc tế:** `IEC` (`#iec`), `EN` (`#en`), `DIN` (`#din`).
+- **Mỹ:** `IEEE` (`#ieee`), `ANSI` (`#ansi`), `NEMA` (`#nema`).
+- **Nga / Liên Xô cũ:** `GOST`, `ГОСТ` (`#gost`).
+- **Việt Nam:** `TCVN` (`#tcvn`).
+
+Trang `bo_tro/quy_chuan_quoc_te.html` phải duy trì **bảng so sánh & sơ đồ trực quan tương tác** đối chiếu ký hiệu điện trở (hình chữ nhật `IEC/GOST/TCVN` vs ziczac `IEEE/ANSI`), nguồn độc lập/phụ thuộc, tụ điện, cuộn cảm, và quy ước mũi tên chiều dòng/áp giữa các trường phái.
+
+---
+
+## 5. Chuẩn Kỹ thuật Gắn Link `.math-ref`
+- Cấu trúc thẻ chuẩn trong `chuong*.html` (dùng prefix `bo_tro/...`) và trong `bo_tro/*.html` (dùng đường dẫn ngang cấp `...html`):
   ```html
-  <a href="bo_tro/bo_tro_so_phuc.html#phan-nhan-j"
+  <a href="bo_tro/quy_chuan_quoc_te.html#ieee"
      class="math-ref"
      data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan"
-     title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số ảo j</a>
+     title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>
   ```
-- Quy tắc CSS thống nhất:
-  - Gạch chân nét đứt `1.5px dashed var(--violet, #7c3aed)`, chữ màu `var(--primary-dark, #1d4ed8)`.
-  - Khi rê chuột (`:hover`): đổi màu nổi bật + nền tím nhạt + hiển thị tooltip CSS `content: attr(data-tip)` phía trên từ khóa.
-  - Trên nền tối (`.formula-box a.math-ref`), dùng màu sáng (`#7dd3fc`, khi hover chuyển `#fde68a`).
-- Quy tắc an toàn khi gắn link tự động:
-  - Luôn ưu tiên khớp cụm từ dài trước cụm từ ngắn (ví dụ khớp `"hệ phương trình tuyến tính"` trước `"tuyến tính"`).
-  - **KHÔNG** bọc liên kết bên trong: `<head>`, `<title>`, `<style>`, `<script>`, `<svg>`, `<a>` (tránh lồng thẻ), `<button>` (tránh hỏng nút quiz/điều khiển), `<h1>`–`<h3>`, `<label>`, `<header>`, `<footer>`.
-
-### 3.3. Quy tắc mở rộng kho Bổ trợ cho khái niệm mới
-- Nếu trong bài giảng mới xuất hiện khái niệm Toán – Lý chuyên sâu **chưa có** trong 4 trang trên (ví dụ: *Biến đổi Laplace, Chuỗi Fourier, Phân tích đồ thị cây – ma trận cắt cơ bản, Nam châm & Điện từ trường, Hàm truyền đạt / Đáp ứng tần số Bode*...):
-  1. **Tự động tạo thêm file mới** trong `bo_tro/` (ví dụ `bo_tro/bo_tro_laplace.html`) giữ đúng giao diện, thanh điều hướng tab giữa các bài bổ trợ, nút **"← Quay lại bài học"**, và bắt buộc có **mô phỏng hoạt hình HTML5 Canvas 60 FPS** (Play/Pause, Reset, thanh trượt tham số) + bài tập kiểm tra nhanh.
-  2. Cập nhật thẻ mới vào mục `#bo-tro` trên `index.html` và cập nhật bảng danh mục trong file `QUY_TAC_DU_AN.md` này.
-  3. Gắn liên kết `.math-ref` từ các bài giảng `chuong*.html` trỏ về trang bổ trợ mới vừa tạo.
+- **Quy tắc an toàn HTML:**
+  - Khớp cụm từ dài trước cụm từ ngắn (`hệ phương trình tuyến tính` trước `tuyến tính`; `nguồn phụ thuộc` trước `nguồn áp`).
+  - Các mã quy chuẩn (`IEC`, `IEEE`, `ANSI`, `NEMA`, `GOST`, `TCVN`, `DIN`, `EN`) và viết tắt (`KCL`, `KVL`) khớp **phân biệt hoa/thường**.
+  - Tuyệt đối không gắn link bên trong: `<head>`, `<title>`, `<style>`, `<script>`, `<svg>`, `<a>`, `<button>`, `<h1>`–`<h3>`, `<label>`, `<header>`, `<footer>`.
