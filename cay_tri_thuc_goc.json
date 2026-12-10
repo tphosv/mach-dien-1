@@ -39,8 +39,8 @@
       "file": "bo_tro/goc_tu_truong_faraday.html",
       "title": "Định luật Cảm ứng Điện từ Faraday–Lenz (e = −dΦ/dt) → L, M & Đường dây dài",
       "scientists": "Faraday (1831), Lenz (1834), Henry, Maxwell (1865)",
-      "symbols": ["Φ", "ψ", "L", "M", "di/dt", "λ", "∂u/∂x"],
-      "descendants": ["u_L = L di/dt", "u_1 = L₁ di₁/dt ± M di₂/dt", "W_L = ½Li²", "−∂u/∂x = L₀ ∂i/∂t + R₀i"]
+      "symbols": ["Φ", "ψ", "L", "M", "di/dt", "λ", "c", "ℓ", "∂u/∂x"],
+      "descendants": ["u_L = L di/dt", "u_1 = L₁ di₁/dt ± M di₂/dt", "W_L = ½Li²", "λ = c/f (ℓ ≪ λ)", "−∂u/∂x = L₀ ∂i/∂t + R₀i"]
     }
   ],
   "mathPhysicsSupplements": [

@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chương 1 - Bài 5: Các định luật cơ bản của mạch điện (KCL &amp; KVL) | Mạch điện 1</title>
+  <meta name="chu-de-chinh" content="Các định luật cơ bản KCL, KVL và Phương pháp Giải mạch" />
+  <meta name="cap-do" content="Cơ bản" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -1091,7 +1093,7 @@
               <strong>Định luật Kirchhoff 1 (KCL / K1 — Tính liên tục <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a>):</strong>
               <br />Tổng đại số <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> tại một nút (hoặc xuyên qua một mặt kín S bất kỳ) bằng 0:
               <div class="formula-box" style="margin-top:0.5rem; margin-bottom:0.5rem;"><span class="formula-title">Định luật Kirchhoff 1 (KCL):</span>
-                <div class="formula-chip">$$\href{bo_tro/goc_bao_toan_nang_luong.html}{\sum i_{\text{vào}} = \sum i_{\text{ra}}} \qquad\Longleftrightarrow\qquad \sum_{\text{nút}} \pm i_{k} = 0$$</div>
+                <div class="formula-chip">$$\sum {\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}_{\text{vào}} = \sum {\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}_{\text{ra}} \qquad\Longleftrightarrow\qquad \sum_{\text{nút}} \pm \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i_{k}}} = 0$$</div>
               </div>
               Mạch đơn liên có $d$ nút viết được đúng <strong>$(d - 1)$</strong> phương trình KCL độc lập (nếu có $m$ mảnh rời nhau thì viết <strong>$(d - m)$</strong> PT).
             </li>
@@ -1099,25 +1101,25 @@
               <strong>Định luật Kirchhoff 2 (KVL / K2 — Tính chất thế <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a>):</strong>
               <br />Đi trọn một vòng kín theo chiều chọn trước, tổng đại số <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> trên các phần tử bằng 0:
               <div class="formula-box" style="margin-top:0.5rem; margin-bottom:0.5rem;"><span class="formula-title">Định luật Kirchhoff 2 (KVL):</span>
-                <div class="formula-chip">$$\href{bo_tro/goc_bao_toan_nang_luong.html}{\sum_{\text{vòng}} \pm u_{k} = 0} \qquad\Longleftrightarrow\qquad \sum_{\text{vòng}} \pm u_{\text{phần tử}} = \sum_{\text{vòng}} \pm e_{k}$$</div>
+                <div class="formula-chip">$$\sum_{\text{vòng}} \pm \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_{k}}} = 0 \qquad\Longleftrightarrow\qquad \sum_{\text{vòng}} \pm {\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}}_{\text{phần tử}} = \sum_{\text{vòng}} \pm \href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{e_{k}}}$$</div>
               </div>
-              <em>Quy tắc dấu khi đi theo chiều vòng:</em> Với <a href="chuong1_bai3.html#goc-thu-dong-tich-cuc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">phần tử thụ động</a>, đi từ <strong>(+)</strong> sang <strong>(&minus;)</strong> lấy <strong>$+$</strong>; với nguồn sđđ $e$, đi từ <strong>(&minus;)</strong> sang <strong>(+)</strong> lấy <strong>$+$</strong> ở vế phải!
+              <em>Quy tắc dấu khi đi theo chiều vòng:</em> Với <a href="chuong1_bai3.html#goc-thu-dong-tich-cuc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">phần tử thụ động</a>, đi từ <strong>(+)</strong> sang <strong>(&minus;)</strong> lấy <strong>$+$</strong>; với nguồn sđđ $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{e}}$, đi từ <strong>(&minus;)</strong> sang <strong>(+)</strong> lấy <strong>$+$</strong> ở vế phải!
             </li>
           </ul>
 
           <div class="std-box">
             <strong>Lưu ý chuẩn hóa kiến thức (Hiệu đính KVL dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vi tích phân</a>):</strong>
-            <br />Công thức KVL viết theo dòng nhánh chuẩn phải đầy đủ hai vế và chứa <strong><a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu $u_{C_k}(t_0)$</strong> của <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> (một số bản in cũ dễ bị thiếu dấu $=$ hoặc bỏ quên điều kiện đầu của <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a>):
-            <div class="formula-box" style="margin-top:0.55rem;"><span class="formula-title">KVL tổng quát cho mạch $R$–$L$–$C$:</span>
-              <div class="formula-chip">$$\sum \left(\pm \href{bo_tro/goc_dinh_luat_ohm.html}{R_k i_k} \;\pm\; \href{bo_tro/goc_tu_truong_faraday.html}{L_k \frac{di_k}{dt}} \;\pm\; \href{bo_tro/goc_dien_ap_dong_dien.html}{\left[\frac{1}{C_k}\int_{t_0}^{t} i_k(\tau)\,d\tau + u_{C_k}(t_0)\right]}\right) = \sum \pm e_k$$</div>
+            <br />Công thức KVL viết theo dòng nhánh chuẩn phải đầy đủ hai vế và chứa <strong><a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_{C_k}(t_0)}}$</strong> của <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> (một số bản in cũ dễ bị thiếu dấu $=$ hoặc bỏ quên điều kiện đầu của <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a>):
+            <div class="formula-box" style="margin-top:0.55rem;"><span class="formula-title">KVL tổng quát cho mạch $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R}}$–$\href{bo_tro/goc_tu_truong_faraday.html}{\underline{L}}$–$C$:</span>
+              <div class="formula-chip">$$\sum \left(\pm \href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_k}} \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i_k}} \;\pm\; \href{bo_tro/goc_tu_truong_faraday.html}{\underline{L_k}} \frac{d\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i_k}}}{dt} \;\pm\; \left[\frac{1}{\href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C_k}}}\int_{t_0}^{t} \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i_k}}(\tau)\,d\tau + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_{C_k}(t_0)}}\right]\right) = \sum \pm \href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{e_k}}$$</div>
             </div>
           </div>
           <details class="proof-chain">
             <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại (Bảo toàn Vũ trụ &rarr; KCL, KVL &amp; Tellegen)</summary>
             <div class="proof-steps">
-              <span><strong>Tầng 1 (Gốc rễ):</strong> Định luật Bảo toàn Điện tích ($\frac{dQ_{\text{nút}}}{dt} = 0$) và Tính chất Trường thế tĩnh ($\oint \vec{E}\cdot d\vec{l} = 0$).</span>
-              <span><strong>Tầng 2 (Cầu nối Toán–Lý):</strong> Áp dụng cho nút có $n$ nhánh dẫn và thế phương trình phần tử gốc ($R\cdot i,\; L\cdot\frac{di}{dt},\; \frac{1}{C}\int i\,d\tau$) vào vòng kín.</span>
-              <span><strong>Tầng 3 (Kết quả):</strong> Hệ độc lập gồm $(d-1)$ phương trình KCL + $(n-d+1)$ phương trình KVL giải trọn vẹn mọi mạch tuyến tính và bảo đảm Bảo toàn công suất $\sum u_{k}i_{k} = 0$!</span>
+              <span><strong>Tầng 1 (Gốc rễ):</strong> Định luật Bảo toàn Điện tích ($\frac{d\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{Q}}_{\text{nút}}}{dt} = 0$) và Tính chất Trường thế tĩnh ($\oint \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{\vec{E}}}\cdot d\vec{l} = 0$).</span>
+              <span><strong>Tầng 2 (Cầu nối Toán–Lý):</strong> Áp dụng cho nút có $n$ nhánh dẫn và thế phương trình phần tử gốc ($\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R}}\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}},\; \href{bo_tro/goc_tu_truong_faraday.html}{\underline{L}}\cdot\frac{d\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}{dt},\; \frac{1}{\href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C}}}\int \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}\,d\tau$) vào vòng kín.</span>
+              <span><strong>Tầng 3 (Kết quả):</strong> Hệ độc lập gồm $(d-1)$ phương trình KCL + $(n-d+1)$ phương trình KVL giải trọn vẹn mọi mạch <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> và bảo đảm Bảo toàn <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để xem diễn giải gốc rễ công suất" title="Nhấn để xem diễn giải gốc rễ công suất">công suất</a> $\sum {\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}}_{k}\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i_{k}}} = 0$!</span>
             </div>
           </details>
         </div>
@@ -1178,19 +1180,19 @@
               <strong>Bước 3:</strong> Viết <strong>$(n - d + 1)$</strong> phương trình KVL độc lập (chọn ngay các mắt lưới nếu là mạch phẳng).
             </li>
             <li class="concept-item violet">
-              <strong>Bước 4 (Nếu có <a href="chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a>):</strong> Biểu diễn biến điều khiển (như $u_1, i_1$) theo các ẩn dòng nhánh vừa đặt, rồi giải <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hệ phương trình tuyến tính</a>!
+              <strong>Bước 4 (Nếu có <a href="chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a>):</strong> Biểu diễn biến điều khiển (như $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_1}}, \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i_1}}$) theo các ẩn dòng nhánh vừa đặt, rồi giải <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hệ phương trình tuyến tính</a>!
             </li>
           </ul>
 
           <div class="std-box">
             <strong>Lưu ý chuẩn hóa kiến thức (Cẩn trọng dấu âm khi giải tay):</strong>
-            <br />Trong một số tài liệu cũ, lỗi in ấn rất hay làm rơi mất dấu trừ ở nghiệm trung gian (ví dụ hệ 2 mắt lưới cho $I_1 = 10\,\text{A},\; I_2 = -2\,\text{A},\; I_3 = 12\,\text{A}$ nhưng lại in nhầm thành $I_2 = +2\,\text{A}$). Mẹo tự kiểm tra ngay trong 5 giây: <strong>thay nghiệm vào KCL tại nút</strong> ($-10 + (-2) + 12 = 0$) và kiểm tra <strong>cân bằng <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a></strong>!
+            <br />Trong một số tài liệu cũ, lỗi in ấn rất hay làm rơi mất dấu trừ ở nghiệm trung gian (ví dụ hệ 2 mắt lưới cho $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} = 10\,\text{A},\; \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = -2\,\text{A},\; \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}} = 12\,\text{A}$ nhưng lại in nhầm thành $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = +2\,\text{A}$). Mẹo tự kiểm tra ngay trong 5 giây: <strong>thay nghiệm vào KCL tại nút</strong> ($-10 + (-2) + 12 = 0$) và kiểm tra <strong>cân bằng <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a></strong>!
           </div>
         </div>
 
         <div class="lab-panel">
           <div class="lab-header">
-            <span class="card-title" style="margin:0;">Giải tự động Mạch có <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> phụ thuộc $r\cdot I_1$</span>
+            <span class="card-title" style="margin:0;">Giải tự động Mạch có <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> phụ thuộc $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{r}}\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}}$</span>
             <span class="lab-badge">Kiểm tra dấu âm</span>
           </div>
 
@@ -1213,7 +1215,7 @@
           </div>
 
           <div class="readout-bar" id="s3Readout">
-            <span>Khi $r = 8\,\Omega$, giải hệ thu được <strong>$I_1 = 10.0\,\text{A},\; I_2 = -2.0\,\text{A},\; I_3 = 12.0\,\text{A}$</strong> — dấu trừ ở $I_2$ nghĩa là dòng thực tế đi từ dưới lên nút $a$!</span>
+            <span>Khi $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{r}} = 8\,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}}$, giải hệ thu được <strong>$\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} = 10.0\,\text{A},\; \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = -2.0\,\text{A},\; \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}} = 12.0\,\text{A}$</strong> — dấu trừ ở $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}}$ nghĩa là dòng thực tế đi từ dưới lên nút $a$!</span>
           </div>
         </div>
       </div>
@@ -1336,7 +1338,7 @@
             <div class="analogy-card">
               <span class="analogy-tag" style="background:var(--violet-soft);color:var(--violet);">3. <a href="bo_tro/bo_tro_luong_giac.html#phan-vong-tron" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Lượng giác</a> &amp; <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a> (j)</span>
               <p style="font-size:0.84rem;">
-                Ở Chương 2 (mạch xoay chiều <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hình sin</a>), KCL và KVL vẫn giữ nguyên cấu trúc nhưng chuyển từ đại số thực sang <strong>tổng <a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector quay</a> / <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a></strong>: $\sum \dot{I} = 0$ và $\sum \dot{U} = 0$ (cộng các <a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector</a> trên <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mặt phẳng phức</a> tạo thành đa giác khép kín!).
+                Ở Chương 2 (mạch xoay chiều <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hình sin</a>), KCL và KVL vẫn giữ nguyên cấu trúc nhưng chuyển từ đại số thực sang <strong>tổng <a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector quay</a> / <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a></strong>: $\sum \href{bo_tro/bo_tro_so_phuc.html#phan-phasor}{\underline{\dot{I}}} = 0$ và $\sum \href{bo_tro/bo_tro_so_phuc.html#phan-phasor}{\underline{\dot{U}}} = 0$ (cộng các <a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector</a> trên <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mặt phẳng phức</a> tạo thành đa giác khép kín!).
               </p>
               <div class="analogy-svg">
                 <svg viewBox="0 0 420 126" aria-label="Đa giác khép kín vector số phức trên mặt phẳng phức và tổng sóng sin lượng giác">
@@ -1410,7 +1412,7 @@
           </div>
 
           <div class="readout-bar" id="s4Readout">
-            <span>Bắt đầu từ mốc 0 V, đi qua nguồn tăng +12 V, qua R₁ hạ xuống, qua R₂ hạ đúng về <strong>0 V</strong> — tổng vòng kín bằng 0!</span>
+            <span>Bắt đầu từ mốc 0 V, đi qua nguồn tăng +12 V, qua $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_1}}$ hạ xuống, qua $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_2}}$ hạ đúng về <strong>0 V</strong> — tổng vòng kín bằng 0!</span>
           </div>
         </div>
       </div>
@@ -1442,25 +1444,25 @@
             </tr>
             <tr>
               <td><strong>Định luật Kirchhoff 1 (KCL)</strong></td>
-              <td>$\sum i_{\text{vào}} = \sum i_{\text{ra}} \;\big|\; \sum_{\text{nút}} \pm i_{k} = 0$</td>
+              <td>$\sum {\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}_{\text{vào}} = \sum {\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}_{\text{ra}} \;\big|\; \sum_{\text{nút}} \pm \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i_{k}}} = 0$</td>
               <td>$d - 1$</td>
               <td>Áp dụng đúng cho cả <strong>mặt kín $S$ (cut-set)</strong> bao quanh nhiều nút.</td>
             </tr>
             <tr>
               <td><strong>Định luật Kirchhoff 2 (KVL)</strong></td>
-              <td>$\sum_{\text{vòng}} \pm u_{k} = 0 \;\big|\; \sum \pm u_{\text{pt}} = \sum \pm e_{k}$</td>
+              <td>$\sum_{\text{vòng}} \pm \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_{k}}} = 0 \;\big|\; \sum \pm {\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}}_{\text{pt}} = \sum \pm \href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{e_{k}}}$</td>
               <td>$n - d + 1$</td>
               <td>Với mạch phẳng, chọn ngay <strong>$(n - d + 1)$ mắt lưới</strong> làm các vòng độc lập.</td>
             </tr>
             <tr>
-              <td><strong>KVL cho $R$–$L$–$C$ tổng quát</strong></td>
-              <td>$\sum \left(\pm Ri \pm L\frac{di}{dt} \pm \left[\frac{1}{C}\int i\,d\tau + u_{C}(t_0)\right]\right) = \sum \pm e$</td>
+              <td><strong>KVL cho $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R}}$–$\href{bo_tro/goc_tu_truong_faraday.html}{\underline{L}}$–$C$ tổng quát</strong></td>
+              <td>$\sum \left(\pm Ri \pm \href{bo_tro/goc_tu_truong_faraday.html}{\underline{L}}\frac{d\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}{dt} \pm \left[\frac{1}{\href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C}}}\int \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}\,d\tau + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_{C}(t_0)}}\right]\right) = \sum \pm \href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{e}}$</td>
               <td>Theo vòng</td>
-              <td>Không được quên <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu $u_C(t_0)$ khi viết <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a>.</td>
+              <td>Không được quên <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_C(t_0)}}$ khi viết <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a>.</td>
             </tr>
             <tr>
               <td><strong><a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Bảo toàn</a> <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a></strong></td>
-              <td>$\sum P_{\text{phát (nguồn)}} = \sum P_{\text{tiêu thụ (tải)}}$</td>
+              <td>$\sum {\href{bo_tro/goc_cong_suat_nang_luong.html}{\underline{P}}}_{\text{phát (nguồn)}} = \sum {\href{bo_tro/goc_cong_suat_nang_luong.html}{\underline{P}}}_{\text{tiêu thụ (tải)}}$</td>
               <td>Kiểm chứng</td>
               <td>Dùng để tự kiểm tra lại nghiệm dòng/áp vừa giải xong có đúng hay không.</td>
             </tr>
@@ -1481,12 +1483,12 @@
           <p>Câu 2: Phát biểu nào sau đây đúng khi mở rộng Định luật Kirchhoff 1 cho một mặt kín S bao quanh 2 nút?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="false">A. Tổng các dòng điện đi vào mặt S luôn lớn hơn đi ra</button>
-            <button class="quiz-opt" data-correct="true">B. Tổng đại số các dòng xuyên qua mặt $S$ bằng 0 ($\sum i_{\text{vào}} = \sum i_{\text{ra}}$)</button>
+            <button class="quiz-opt" data-correct="true">B. Tổng đại số các dòng xuyên qua mặt $S$ bằng 0 ($\sum {\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}_{\text{vào}} = \sum {\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}_{\text{ra}}$)</button>
             <button class="quiz-opt" data-correct="false">C. Chỉ áp dụng được cho mạch có chứa tụ điện</button>
           </div>
         </div>
         <div class="quiz-card">
-          <p>Câu 3: Khi giải mạch 2 mắt lưới thu được dòng $I_2 = -2.5\,\text{A}$ (mũi tên ban đầu chọn đi từ trên xuống). Điều đó có ý nghĩa gì?</p>
+          <p>Câu 3: Khi giải mạch 2 mắt lưới thu được dòng $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = -2.5\,\text{A}$ (mũi tên ban đầu chọn đi từ trên xuống). Điều đó có ý nghĩa gì?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="false">A. Bắt buộc phải giải lại từ đầu vì ra số âm là sai</button>
             <button class="quiz-opt" data-correct="true">B. Dòng điện thực tế có độ lớn 2.5 A và chạy ngược lại (từ dưới lên)</button>
@@ -1509,7 +1511,7 @@
             <span class="exercise-diff">Cấu trúc mạch cầu</span>
           </div>
           <p class="exercise-prompt">
-            Cho sơ đồ mạch cầu gồm nguồn $E$ và 5 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $R_1\ldots R_5$ như hình vẽ.
+            Cho sơ đồ mạch cầu gồm nguồn $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E}}$ và 5 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_1}}\ldots \href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_5}}$ như hình vẽ.
             <br />a) Xác định số nút ($d$), số nhánh ($n$), số phương trình KCL độc lập và số mắt lưới (KVL độc lập) theo cả ký hiệu Việt Nam và chuẩn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>.
             <br />b) Viết phương trình KCL tổng quát cho <strong>mặt kín S</strong> nét đứt bao quanh hai nút B và D (với chiều dòng các nhánh cho như hình).
           </p>
@@ -1549,11 +1551,11 @@
           <div class="solution-box">
             <p><strong>a) Đếm cấu trúc mạch:</strong></p>
             <p>&bull; Số nút: $d = 4$ (A, B, C, D) [Chuẩn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>: $n = 4$ <em>nodes</em>].</p>
-            <p>&bull; Số nhánh: $n = 6$ (nhánh nguồn $E$, và 5 nhánh $R_1\ldots R_5$) [Chuẩn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>: $b = 6$ <em>branches</em>].</p>
+            <p>&bull; Số nhánh: $n = 6$ (nhánh nguồn $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E}}$, và 5 nhánh $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_1}}\ldots \href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_5}}$) [Chuẩn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>: $b = 6$ <em>branches</em>].</p>
             <p>&bull; Số PT KCL độc lập: $d - 1 = 3$ PT. Số mắt lưới (KVL độc lập): $n - d + 1 = 6 - 4 + 1 = 3$ PT (tổng $= 6$ PT).</p>
             <p><strong>b) KCL cho mặt kín $S$:</strong></p>
-            <p>&bull; Dòng đi vào mặt kín $S$: $I_1$ (vào $B$) và $I_2$ (vào $D$). Dòng đi ra khỏi mặt kín $S$: $I_3$ (từ $B$ ra $C$) và $I_4$ (từ $D$ ra $C$). Dòng $I_5$ nằm hoàn toàn bên trong mặt $S$ nên tự triệt tiêu!</p>
-            <p>&rArr; Phương trình KCL cho mặt $S$: <strong>$I_1 + I_2 - I_3 - I_4 = 0$</strong> (hay $I_1 + I_2 = I_3 + I_4$).</p>
+            <p>&bull; Dòng đi vào mặt kín $S$: $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}}$ (vào $B$) và $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}}$ (vào $D$). Dòng đi ra khỏi mặt kín $S$: $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}}$ (từ $B$ ra $C$) và $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_4}}$ (từ $D$ ra $C$). Dòng $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_5}}$ nằm hoàn toàn bên trong mặt $S$ nên tự triệt tiêu!</p>
+            <p>&rArr; Phương trình KCL cho mặt $S$: <strong>$\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} - \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}} - \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_4}} = 0$</strong> (hay $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}} + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_4}}$).</p>
           </div>
         </article>
 
@@ -1564,8 +1566,8 @@
             <span class="exercise-diff">Trạm sạc 2 nguồn</span>
           </div>
           <p class="exercise-prompt">
-            Cho mạch điện 2 mắt lưới gồm <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> $J = 3 A$, <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> $E = 36 V$ và 3 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $R_1 = 4 \,\Omega$, $R_2 = 12 \,\Omega$, $R_3 = 6 \,\Omega$ (chiều dòng chọn như hình).
-            <br />a) Lập hệ phương trình KCL tại nút A và KVL cho 2 mắt lưới để tìm $I_1, I_2, I_3$.
+            Cho mạch điện 2 mắt lưới gồm <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> $\href{bo_tro/bo_tro_nguon_mach.html#nguon-dong}{\underline{J}} = 3\,\text{A}$, <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E}} = 36\,\text{V}$ và 3 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_1}} = 4 \,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}}$, $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_2}} = 12 \,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}}$, $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_3}} = 6 \,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}}$ (chiều dòng chọn như hình).
+            <br />a) Lập hệ phương trình KCL tại nút A và KVL cho 2 mắt lưới để tìm $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}}, \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}}, \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}}$.
             <br />b) Tính tổng <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất phát</a> ra bởi 2 nguồn và đối chiếu với tổng <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a> tiêu thụ trên 3 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a>.
           </p>
           <div class="exercise-svg">
@@ -1603,14 +1605,14 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>a) Lập hệ và giải dòng nhánh:</strong></p>
-            <p>&bull; KCL tại nút trên (nút $A$): dòng vào là $3\,\text{A}$ và $I_3$; dòng ra là $I_1$ và $I_2$ &rArr; $I_1 + I_2 - I_3 = 3\quad(1)$.</p>
-            <p>&bull; KVL mắt lưới trái (cùng chiều kim đồng hồ, chứa $R_1$ và $R_2$): $-4I_1 + 12I_2 = 0 \Rightarrow I_1 = 3I_2\quad(2)$.</p>
-            <p>&bull; KVL mắt lưới phải (cùng chiều kim đồng hồ, chứa $R_2, R_3, 36\,\text{V}$): $-12I_2 - 6I_3 = -36 \Rightarrow 2I_2 + I_3 = 6\quad(3)$.</p>
-            <p>&bull; Thế $(2)$ và $I_3 = 6 - 2I_2$ từ $(3)$ vào $(1)$: $3I_2 + I_2 - (6 - 2I_2) = 3 \Rightarrow 6I_2 = 9 \Rightarrow I_2 = 1.5\,\text{A}$.</p>
-            <p>&rArr; Suy ra: <strong>$I_1 = 4.5\,\text{A}$</strong>; <strong>$I_3 = 3.0\,\text{A}$</strong>.</p>
+            <p>&bull; KCL tại nút trên (nút $A$): dòng vào là $3\,\text{A}$ và $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}}$; dòng ra là $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}}$ và $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}}$ &rArr; $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} - \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}} = 3\quad(1)$.</p>
+            <p>&bull; KVL mắt lưới trái (cùng chiều kim đồng hồ, chứa $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_1}}$ và $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_2}}$): $-4I_1 + 12I_2 = 0 \Rightarrow \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} = 3I_2\quad(2)$.</p>
+            <p>&bull; KVL mắt lưới phải (cùng chiều kim đồng hồ, chứa $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_2}}, \href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_3}}, 36\,\text{V}$): $-12I_2 - 6I_3 = -36 \Rightarrow 2I_2 + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}} = 6\quad(3)$.</p>
+            <p>&bull; Thế $(2)$ và $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}} = 6 - 2I_2$ từ $(3)$ vào $(1)$: $3I_2 + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} - (6 - 2I_2) = 3 \Rightarrow 6I_2 = 9 \Rightarrow \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = 1.5\,\text{A}$.</p>
+            <p>&rArr; Suy ra: <strong>$\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} = 4.5\,\text{A}$</strong>; <strong>$\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}} = 3.0\,\text{A}$</strong>.</p>
             <p><strong>b) Kiểm tra cân bằng <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất</a>:</strong></p>
-            <p>&bull; <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> trên <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> $3\,\text{A}$ chính bằng áp trên $R_1$: $U_J = 4 \times 4.5 = 18\,\text{V}$ ($+$ ở trên) &rArr; <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> phát $P_J = 18 \times 3 = 54\,\text{W}$.</p>
-            <p>&bull; <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> $36\,\text{V}$ có dòng $I_3 = 3\,\text{A}$ đi ra cực ($+$): $P_E = 36 \times 3 = 108\,\text{W}$. Tổng phát $= 54 + 108 = 162\,\text{W}$.</p>
+            <p>&bull; <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> trên <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> $3\,\text{A}$ chính bằng áp trên $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_1}}$: $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{U_J}} = 4 \times 4.5 = 18\,\text{V}$ ($+$ ở trên) &rArr; <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> phát $\href{bo_tro/goc_cong_suat_nang_luong.html}{\underline{P_J}} = 18 \times 3 = 54\,\text{W}$.</p>
+            <p>&bull; <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> $36\,\text{V}$ có dòng $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_3}} = 3\,\text{A}$ đi ra cực ($+$): $\href{bo_tro/goc_cong_suat_nang_luong.html}{\underline{P_E}} = 36 \times 3 = 108\,\text{W}$. Tổng phát $= 54 + 108 = 162\,\text{W}$.</p>
             <p>&bull; Tổng tiêu thụ trên 3 <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a>: $4(4.5)^2 + 12(1.5)^2 + 6(3)^2 = 81 + 27 + 54 = 162\,\text{W}$ (Khớp 100%!).</p>
           </div>
         </article>
@@ -1622,8 +1624,8 @@
             <span class="exercise-diff">Tầng khuếch đại dòng</span>
           </div>
           <p class="exercise-prompt">
-            Một mạch khuếch đại dòng đơn giản gồm <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> đầu vào $E = 5 V$ nối tiếp <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $R_1 = 400 \,\Omega$ đưa dòng $I_1$ vào nút $a$. Tại nút $a$ có <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> phụ thuộc $19\cdot I_1$ bơm lên cùng vào nút $a$, tổng dòng gộp thành $I_2$ đi qua <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> tải $R_{L} = 30 \,\Omega$ xuống đất.
-            <br />Hãy dùng KCL và KVL tính dòng $I_1$, dòng tải $I_2$ và <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ra $U_{ra}$ trên tải $R_{L}$.
+            Một mạch khuếch đại dòng đơn giản gồm <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> đầu vào $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E}} = 5\,\text{V}$ nối tiếp <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_1}} = 400 \,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}}$ đưa dòng $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}}$ vào nút $a$. Tại nút $a$ có <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> phụ thuộc $19\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}}$ bơm lên cùng vào nút $a$, tổng dòng gộp thành $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}}$ đi qua <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> tải $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_{L}}} = 30 \,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}}$ xuống đất.
+            <br />Hãy dùng KCL và KVL tính dòng $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}}$, dòng tải $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}}$ và <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ra $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{U_{ra}}}$ trên tải $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_{L}}}$.
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 112" aria-label="Sơ đồ mạch khuếch đại CCCS bài tập 3">
@@ -1649,11 +1651,11 @@
           </div>
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
-            <p>1. <strong>Áp dụng KCL tại nút $a$:</strong> $I_1 + 19I_1 - I_2 = 0 \Rightarrow I_2 = 20I_1$.</p>
-            <p>2. <strong>Áp dụng KVL cho vòng ngoài lớn ($5\,\text{V} \to 400\,\Omega \to 30\,\Omega$):</strong></p>
-            <p>$400\cdot I_1 + 30\cdot I_2 = 5$.</p>
-            <p>3. <strong>Thế $I_1 = \frac{I_2}{20}$ vào PT KVL:</strong> $400\left(\frac{I_2}{20}\right) + 30I_2 = 5 \Rightarrow 20I_2 + 30I_2 = 5 \Rightarrow 50I_2 = 5$.</p>
-            <p>&rArr; <strong>$I_2 = 0.10\,\text{A}\;(100\,\text{mA})$</strong>; <strong>$I_1 = 0.005\,\text{A}\;(5\,\text{mA})$</strong>; <strong>$U_{\text{ra}} = 30 \times 0.10 = 3.0\,\text{V}$</strong>.</p>
+            <p>1. <strong>Áp dụng KCL tại nút $a$:</strong> $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} + 19I_1 - \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = 0 \Rightarrow \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = 20I_1$.</p>
+            <p>2. <strong>Áp dụng KVL cho vòng ngoài lớn ($5\,\text{V} \to 400\,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}} \to 30\,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}}$):</strong></p>
+            <p>$400\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} + 30\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = 5$.</p>
+            <p>3. <strong>Thế $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} = \frac{\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}}}{20}$ vào PT KVL:</strong> $400\left(\frac{\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}}}{20}\right) + 30I_2 = 5 \Rightarrow 20I_2 + 30I_2 = 5 \Rightarrow 50I_2 = 5$.</p>
+            <p>&rArr; <strong>$\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_2}} = 0.10\,\text{A}\;(100\,\text{mA})$</strong>; <strong>$\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I_1}} = 0.005\,\text{A}\;(5\,\text{mA})$</strong>; <strong>${\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{U}}}_{\text{ra}} = 30 \times 0.10 = 3.0\,\text{V}$</strong>.</p>
           </div>
         </article>
 
@@ -1661,12 +1663,12 @@
         <article class="exercise-card">
           <div class="exercise-head">
             <span class="exercise-badge">Bài 4 &bull; KVL chuẩn hóa với Tụ C</span>
-            <span class="exercise-diff">Lưu ý điều kiện đầu $u_C(0)$</span>
+            <span class="exercise-diff">Lưu ý điều kiện đầu $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_C(0)}}$</span>
           </div>
           <p class="exercise-prompt">
-            Đóng khóa K tại thời điểm $t = 0$ vào một vòng kín mắc nối tiếp gồm nguồn $E = 24\,\text{V}$, <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $R = 6\,\Omega$ và <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> $C = 0.25\,\text{F}$. Biết trước khi đóng khóa, <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> đã tích sẵn <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu $u_C(0) = 6\,\text{V}$ (cực $+$ hướng về phía <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $R$).
-            <br />a) Viết phương trình KVL chuẩn hóa dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> cho vòng mạch tại $t \ge 0$ (nhớ kèm hằng số $u_{C}(0)$!).
-            <br />b) Tính ngay <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> ban đầu $i(0^+)$ vừa lúc đóng khóa và tốc độ dâng <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> $\frac{du_C}{dt}$ tại $t = 0^+$.
+            Đóng khóa K tại thời điểm $t = 0$ vào một vòng kín mắc nối tiếp gồm nguồn $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E}} = 24\,\text{V}$, <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R}} = 6\,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}}$ và <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> $\href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C}} = 0.25\,\text{F}$. Biết trước khi đóng khóa, <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> đã tích sẵn <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_C(0)}} = 6\,\text{V}$ (cực $+$ hướng về phía <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R}}$).
+            <br />a) Viết phương trình KVL chuẩn hóa dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> cho vòng mạch tại $t \ge 0$ (nhớ kèm hằng số $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_{C}(0)}}$!).
+            <br />b) Tính ngay <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> ban đầu $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i(0^+)}}$ vừa lúc đóng khóa và tốc độ dâng <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> $\frac{d\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_C}}}{dt}$ tại $t = 0^+$.
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 108" aria-label="Vòng kín E, R, C có điện áp ban đầu uC(0)">
@@ -1685,11 +1687,11 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>a) Phương trình KVL chuẩn hóa dạng <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a>:</strong></p>
-            <p>$R\cdot i(t) + \frac{1}{C}\int_{0}^{t} i(\tau)\,d\tau + u_C(0) = E \;\Longleftrightarrow\; 6\cdot i(t) + 4\int_{0}^{t} i(\tau)\,d\tau + 6 = 24$.</p>
-            <p>(Nếu quên hạng tử $u_C(0) = 6\,\text{V}$ sẽ giải sai hoàn toàn!)</p>
+            <p>$\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R}}\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i(t)}} + \frac{1}{\href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C}}}\int_{0}^{t} \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}(\tau)\,d\tau + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_C(0)}} = \href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E}} \;\Longleftrightarrow\; 6\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i(t)}} + 4\int_{0}^{t} \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}(\tau)\,d\tau + 6 = 24$.</p>
+            <p>(Nếu quên hạng tử $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_C(0)}} = 6\,\text{V}$ sẽ giải sai hoàn toàn!)</p>
             <p><strong>b) Tại ngay thời điểm đóng khóa $t = 0^+$:</strong></p>
-            <p>&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a> từ $0$ đến $0^+$ bằng $0$, nhưng $u_C(0^+) = u_C(0) = 6\,\text{V}$ &rArr; $6\cdot i(0^+) + 6 = 24 \Rightarrow i(0^+) = 3\,\text{A}$.</p>
-            <p>&bull; Tốc độ dâng <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> trên tụ tại $t = 0^+$: $\frac{du_C}{dt} = \frac{i(0^+)}{C} = \frac{3}{0.25} = 12\,\text{V/s}$.</p>
+            <p>&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a> từ $0$ đến $0^+$ bằng $0$, nhưng $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_C(0^+)}} = \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_C(0)}} = 6\,\text{V}$ &rArr; $6\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i(0^+)}} + 6 = 24 \Rightarrow \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i(0^+)}} = 3\,\text{A}$.</p>
+            <p>&bull; Tốc độ dâng <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> trên tụ tại $t = 0^+$: $\frac{d\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_C}}}{dt} = \frac{\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i(0^+)}}}{\href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C}}} = \frac{3}{0.25} = 12\,\text{V/s}$.</p>
           </div>
         </article>
       </div>

@@ -138,4 +138,34 @@ Mọi bài giảng (`index.html`, `chuong*.html`, `bo_tro/*.html`) bắt buộc 
 3. **Bảo toàn liên kết Truy nguyên bên trong công thức LaTeX:**
    - Trong biểu thức LaTeX `$$...$$` hoặc `$...$`, dùng lệnh `\href{bo_tro/goc_....html}{ký\_hiệu}` để vừa giữ nguyên font Computer Modern liền mạch của phương trình vừa cho phép bấm trực tiếp vào từng ký hiệu thành phần để quay về trang Gốc rễ Nhân loại (hoặc bọc thẻ `<a class="fp-sym" ...>$...$</a>` đối với ký hiệu đơn lẻ trong dòng văn bản).
 
+---
+
+## 8. Quy tắc Đồng bộ 100% Liên kết Ký hiệu &amp; Thuật ngữ (Không bỏ sót)
+- Trong cùng một trang bài giảng (cả `chuong*.html` lẫn `bo_tro/*.html`), bất kỳ ký hiệu vật lý/toán học nào ($\lambda$, $\ell$, $c$, $f$, $u(t)$, $i(t)$, $\omega$, $\varphi$, $j$, $R$, $L$, $C$, $M$, $q$, $\Phi$, $\psi$, $P$, $Q$, $W$, $p$, $E$, $e$, $J$, $G$, $Z$...) hoặc thuật ngữ chuyên ngành đã có trong cây tri thức gốc (`cay_tri_thuc_goc.json`, `tu_dien_goc.json`, `bo_tro/*.html`) thì **MỌI LẦN XUẤT HIỆN** của nó — từ đoạn văn mô tả, bảng tổng hợp, bài tập, lời giải, chú thích hình vẽ (`figcaption` / chú thích text quanh SVG) cho tới **bên trong mọi công thức toán học LaTeX** — đều bắt buộc được gắn liên kết gạch chân tương tác đồng bộ, tuyệt đối không để chỗ có link chỗ không.
+- Trong công thức toán học KaTeX (`$$...$$` và `$...$`), sử dụng thống nhất cú pháp `\href{bo_tro/ten_file.html}{\underline{ký\_hiệu}}` (bật `trust: true` trong cấu hình KaTeX) để người học bấm trực tiếp vào từng biến số ngay trong công thức vẫn nhảy về đúng trang diễn giải gốc rễ.
+- Nếu gặp ký hiệu toán–lý cốt lõi nào xuất hiện lặp đi lặp lại (như $\lambda$, $c$, $f$, $\ell$, $\omega$, $\varphi$...) chưa được ánh xạ trong `cay_tri_thuc_goc.json`, phải tự động bổ sung vào bảng ánh xạ chuẩn và trỏ tới đúng file/neo `#anchor` tương ứng trong `bo_tro/`.
+
+---
+
+## 9. Quy tắc Quản lý Tiến độ Tự động (`TIEN_DO_387_TRANG.md`)
+- Duy trì tệp `TIEN_DO_387_TRANG.md` tại thư mục gốc `D:\Mach_Dien_1` để theo dõi mức độ bao phủ toàn bộ 387 trang học phần Mạch điện 1.
+- Ngay sau khi hoàn thành mỗi thư mục ảnh bài giảng và được người dùng duyệt **"OK"**, AI bắt buộc tự động cập nhật thêm một dòng vào bảng tiến độ trong `TIEN_DO_387_TRANG.md` gồm đúng 6 cột:
+  `[STT] | [Tên thư mục ảnh] | [Tên file HTML] | [Chủ đề chính] | [Số trang tài liệu đã phủ / 387 trang] | [Trạng thái]`
+
+---
+
+## 10. Quy tắc Tích lũy theo Cụm Vấn đề &amp; Tổng Biên tập sau 387 Trang
+1. **Giai đoạn làm từng mục (Incremental Cluster Building):**
+   - Mỗi thư mục ảnh chụp theo cụm vấn đề xuất ra 1 file HTML độc lập.
+   - Trong thẻ `<head>` của mọi file bài giảng HTML, bắt buộc chèn 2 thẻ `<meta>` phân loại ngay sau `<title>`:
+     ```html
+     <meta name="chu-de-chinh" content="[Tên nhóm kiến thức lớn]" />
+     <meta name="cap-do" content="[Cơ bản / Trung bình / Nâng cao]" />
+     ```
+2. **Giai đoạn Tổng Biên tập (Kích hoạt khi người dùng báo `"Đã hoàn thành 387 trang, hãy hệ thống hóa"`):**
+   - AI tự động quét toàn bộ các file HTML đã tạo cùng 2 thẻ `<meta name="chu-de-chinh">` và `<meta name="cap-do">`.
+   - Tự nhóm và sắp xếp lại toàn bộ bài học thành các **CHƯƠNG lớn** theo logic sư phạm chuẩn (từ nền tảng khái niệm $\rightarrow$ mạch 1 chiều $\rightarrow$ xoay chiều hình sin $\rightarrow$ phương pháp số phức $\rightarrow$ cộng hưởng $\rightarrow$ mạch 3 pha $\rightarrow$ mạng 2 cửa $\rightarrow$ quá trình quá độ $\rightarrow$ đường dây dài).
+   - Đánh số lại toàn bộ bài học cho mạch lạc, cập nhật lại đồng loạt mọi đường dẫn điều hướng (`Bài trước` / `Bài sau` / `Mục lục` / `.origin-ref` trong `tu_dien_goc.json` / `bo_tro/*.html`), kiểm tra `0` lỗi liên kết 404, và dựng lại trang chủ `index.html` hoàn chỉnh.
+
+
 

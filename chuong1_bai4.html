@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chương 1 - Bài 4: Phân loại mạch điện | Mạch điện 1</title>
+  <meta name="chu-de-chinh" content="Phân loại Mạch điện và Nguyên lý Xếp chồng" />
+  <meta name="cap-do" content="Trung bình" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -1008,7 +1010,7 @@
     <!-- ==================== SLIDE 1: LUMPED VS DISTRIBUTED ==================== -->
     <section class="slide active" data-title="1.5.1 Mạch thông số tập trung & Thông số rải">
       <div class="slide-header">
-        <div class="slide-kicker">Phân cảnh 1 / 5 &bull; Tiêu chí Không gian &amp; Bước sóng</div>
+        <div class="slide-kicker">Phân cảnh 1 / 5 &bull; Tiêu chí Không gian &amp; <a href="bo_tro/goc_tu_truong_faraday.html#song-dien-tu" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Bước sóng</a></div>
         <h2>Mạch Thông số Tập trung vs. Mạch Thông số Rải (Đường dây dài)</h2>
       </div>
 
@@ -1018,24 +1020,24 @@
           <ul class="concept-list">
             <li class="concept-item" id="goc-thong-so-tap-trung">
               <strong>1. Mạch thông số tập trung:</strong> Các <a href="chuong1_bai1.html#goc-phan-tu-ly-tuong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">phần tử lý tưởng</a> <em>R, L, C, M</em> được xem như gom gọn vào từng vùng riêng biệt. Dòng và áp <strong>chỉ phụ thuộc thời gian <em>t</em></strong>, sóng điện từ truyền đi gần như tức thời trong mạch.
-              <br /><strong>Điều kiện áp dụng thực tế:</strong> $l_{\text{max}} \le 0.01 \lambda$, trong đó $\lambda = \frac{v}{f}$ ($v \approx c = 3\times 10^{8} m/s$).
+              <br /><strong>Điều kiện áp dụng thực tế:</strong> ${\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l}}}_{\text{max}} \le 0.01 \href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}}$, trong đó $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}} = \frac{\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{v}}}{\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f}}}$ ($\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{v}} \approx \href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{c}} = 3\times 10^{8}\,\text{m/s}$).
             </li>
             <li class="concept-item violet" id="goc-thong-so-rai">
-              <strong>2. Mạch thông số rải (Đường dây dài):</strong> Khi chiều dài dây so được với bước sóng (như đường dây tải điện 50 Hz dài hàng trăm km với $\lambda = 6000 km$, hoặc dây dẫn tín hiệu cao tần dài vài chục mét), dòng và áp biến thiên theo <strong>cả không gian <em>x</em> lẫn thời gian <em>t</em></strong>: $i(x, t), u(x, t)$.
+              <strong>2. Mạch thông số rải (Đường dây dài):</strong> Khi chiều dài dây so được với <a href="bo_tro/goc_tu_truong_faraday.html#song-dien-tu" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bước sóng</a> (như đường dây tải điện 50 Hz dài hàng trăm km với $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}} = 6000\,\text{km}$, hoặc dây dẫn tín hiệu cao tần dài vài chục mét), dòng và áp biến thiên theo <strong>cả không gian <em>x</em> lẫn thời gian <em>t</em></strong>: $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}(x, t), \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}(x, t)$.
             </li>
             <li class="concept-item teal">
               <strong>Phương trình đường dây dài (<a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm riêng</a>):</strong>
-              <br />$-\href{bo_tro/goc_dien_ap_dong_dien.html}{\frac{\partial u}{\partial x}} = \href{bo_tro/goc_tu_truong_faraday.html}{L_0\frac{\partial i}{\partial t}} + \href{bo_tro/goc_dinh_luat_ohm.html}{R_0\cdot i}$ &nbsp;|&nbsp; $-\frac{\partial i}{\partial x} = C_0\frac{\partial u}{\partial t} + G_0\cdot u$
+              <br />$-\frac{\partial \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}}{\partial x} = \href{bo_tro/goc_tu_truong_faraday.html}{\underline{L_0}}\frac{\partial \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}{\partial t} + \href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_0}}\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}$ &nbsp;|&nbsp; $-\frac{\partial \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}{\partial x} = \href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C_0}}\frac{\partial \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}}{\partial t} + \href{bo_tro/goc_dinh_luat_ohm.html}{\underline{G_0}}\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}$
               <br />Đây là "<a href="chuong1_bai1.html#goc-mo-hinh-mach" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mô hình mạch</a> biến tướng" nằm giữa <a href="chuong1_bai1.html#goc-mo-hinh-mach" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mô hình trường</a> và <a href="chuong1_bai1.html#goc-mo-hinh-mach" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mô hình mạch</a>.
             </li>
           </ul>
           <div class="std-box">
-            <strong>Lưu ý chuẩn hóa kiến thức (<a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Transmission Line):</strong> Trong phương trình điện báo của đường dây thông số rải, các tham số $R_0, L_0, C_0, G_0$ là <strong>thông số phân bố trên một đơn vị chiều dài</strong> ($\,\Omega /m, H/m, F/m, S/m$), khác với thông số tổng tập trung $R, L, C$!
+            <strong>Lưu ý chuẩn hóa kiến thức (<a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Transmission Line):</strong> Trong phương trình điện báo của đường dây thông số rải, các tham số $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_0}}, \href{bo_tro/goc_tu_truong_faraday.html}{\underline{L_0}}, \href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C_0}}, \href{bo_tro/goc_dinh_luat_ohm.html}{\underline{G_0}}$ là <strong>thông số phân bố trên một đơn vị chiều dài</strong> ($\,\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}} /m, H/m, F/m, S/m$), khác với thông số tổng tập trung $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R}}, \href{bo_tro/goc_tu_truong_faraday.html}{\underline{L}}, \href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C}}$!
           </div>
           <details class="proof-chain">
             <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại (Maxwell + Ohm + Faraday &rarr; Đường dây dài)</summary>
             <div class="proof-steps">
-              <span><strong>Tầng 1 (Gốc rễ):</strong> Chia đường dây thành từng lát mỏng $\Delta x$; áp dụng định luật Ohm $u = (R_0\Delta x)i$, Faraday $u_{L} = (L_0\Delta x)\frac{\partial i}{\partial t}$ và tụ điện $i_{C} = (C_0\Delta x)\frac{\partial u}{\partial t}$.</span>
+              <span><strong>Tầng 1 (Gốc rễ):</strong> Chia đường dây thành từng lát mỏng $\Delta x$; áp dụng định luật Ohm $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}} = (\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R_0}}\Delta x)\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}$, Faraday $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u_{L}}} = (\href{bo_tro/goc_tu_truong_faraday.html}{\underline{L_0}}\Delta x)\frac{\partial \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}}{\partial t}$ và <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để xem diễn giải tụ điện" title="Nhấn để xem diễn giải tụ điện">tụ điện</a> $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i_{C}}} = (\href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C_0}}\Delta x)\frac{\partial \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}}{\partial t}$.</span>
               <span><strong>Tầng 2 (Cầu nối Giới hạn Vi phân):</strong> Chia hai vế KVL/KCL trên đoạn $\Delta x$ cho $\Delta x \to 0$.</span>
               <span><strong>Tầng 3 (Kết quả):</strong> Hệ Phương trình Điện báo đạo hàm riêng mô tả sóng truyền dọc dây dài!</span>
             </div>
@@ -1082,7 +1084,7 @@
           <div class="card-title">2 Điều kiện vàng của <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Mạch Tuyến tính</a></div>
           <ul class="concept-list">
             <li class="concept-item" id="goc-xep-chong">
-              <strong>Nguyên lý Xếp chồng (Superposition):</strong> Khi nhiều kích thích $f_1, f_2, \ldots ., f_n$ tác động đồng thời, đáp ứng tổng bằng tổng các đáp ứng khi từng kích thích tác động riêng rẽ: $y = y_1 + y_2 + \ldots . + y_n$.
+              <strong>Nguyên lý Xếp chồng (Superposition):</strong> Khi nhiều kích thích $f_1, f_2, \ldots ., \href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f_n}}$ tác động đồng thời, đáp ứng tổng bằng tổng các đáp ứng khi từng kích thích tác động riêng rẽ: $y = y_1 + y_2 + \ldots . + y_n$.
             </li>
             <li class="concept-item teal">
               <strong>Nguyên lý Tỉ lệ (Homogeneity):</strong> Nếu kích thích $f(t) \to y(t)$ thì khi nhân kích thích lên A lần, đáp ứng cũng tăng đúng A lần: $A\cdot f(t) \to A\cdot y(t)$.
@@ -1094,7 +1096,7 @@
             </li>
           </ul>
           <div class="note-banner">
-            <strong>Lưu ý quan trọng:</strong> Chỉ cần trong mạch có <strong>1 phần tử phi tuyến</strong> (như Diode) thì cả mạch trở thành <strong>mạch phi tuyến</strong> — không được dùng xếp chồng hay <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a>!
+            <strong>Lưu ý quan trọng:</strong> Chỉ cần trong mạch có <strong>1 phần tử <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">phi tuyến</a></strong> (như Diode) thì cả mạch trở thành <strong>mạch <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">phi tuyến</a></strong> — không được dùng xếp chồng hay <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a>!
           </div>
         </div>
 
@@ -1147,11 +1149,11 @@
           <div class="card-title">Bật công tắc lúc 8h sáng hay 8h tối có cho kết quả giống nhau?</div>
           <ul class="concept-list">
             <li class="concept-item teal">
-              <strong>Mạch dừng (Time-Invariant):</strong> Đáp ứng không phụ thuộc vào thời điểm đưa kích thích vào mạch. Nếu kích thích $f(t) \to x(t)$ thì khi trễ đi khoảng $\tau$, kích thích $f(t - \tau )$ sẽ cho đáp ứng y hệt chỉ bị trễ theo: $x(t - \tau )$.
+              <strong>Mạch dừng (Time-Invariant):</strong> Đáp ứng không phụ thuộc vào thời điểm đưa kích thích vào mạch. Nếu kích thích $f(t) \to x(t)$ thì khi trễ đi khoảng $\tau$, kích thích $\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f}}(t - \tau )$ sẽ cho đáp ứng y hệt chỉ bị trễ theo: $x(t - \tau )$.
               <br />&rArr; Xảy ra khi các thông số <em>R, L, C</em> là <strong>hằng số</strong> không đổi theo thời gian.
             </li>
             <li class="concept-item red">
-              <strong>Mạch không dừng (Time-Varying):</strong> Chứa ít nhất 1 phần tử có thông số biến thiên theo thời gian (ví dụ <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> trong micro rung theo sóng âm $C(t)$, hoặc <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> biến thiên theo nhiệt độ theo thời gian $R(t)$). Khi đó trễ kích thích đi $\tau$ sẽ tạo ra đáp ứng <em>khác hình dạng</em>!
+              <strong>Mạch không dừng (Time-Varying):</strong> Chứa ít nhất 1 phần tử có thông số biến thiên theo thời gian (ví dụ <a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> trong micro rung theo sóng âm $\href{bo_tro/bo_tro_linh_kien_rlc.html#tu-dien}{\underline{C(t)}}$, hoặc <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> biến thiên theo nhiệt độ theo thời gian $\href{bo_tro/goc_dinh_luat_ohm.html}{\underline{R(t)}}$). Khi đó trễ kích thích đi $\tau$ sẽ tạo ra đáp ứng <em>khác hình dạng</em>!
             </li>
             <li class="concept-item">
               <strong>Mô hình trọng tâm — Mạch TTD:</strong> Là mạch hội tụ cả 3 tính chất: <strong><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a> &ndash; Dừng &ndash; Thông số tập trung</strong>. Đây là lớp mạch phổ biến nhất, giải được bằng phương trình đại số hoặc <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vi phân</a> <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> hệ số hằng.
@@ -1222,7 +1224,7 @@
             <div class="analogy-card">
               <span class="analogy-tag" style="background:var(--teal-soft);color:var(--teal);">2. <a href="bo_tro/bo_tro_luong_giac.html#phan-vong-tron" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Lượng giác</a> &amp; <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a> (<em>j</em>)</span>
               <p style="font-size:0.84rem;">
-                Khi đưa sóng <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hình sin</a> $A\cdot \cos(\omega t + \varphi )$ vào mạch <strong><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a> Dừng (TTD)</strong>, ngõ ra chắc chắn vẫn là <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hình sin</a> <strong>cùng tần số &omega;</strong> (chỉ đổi biên độ và pha). Nhờ vậy mới biến được <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">phương trình vi phân</a> thành <strong><a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vector quay</a> / <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a> (j)</strong>! Nếu mạch <em>phi tuyến</em> (loa vỡ tiếng), <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sóng sin</a> bị bẻ méo thành nhiều tần số mới (hài bậc cao) &rarr; <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a> cơ bản bị phá sản!
+                Khi đưa sóng <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hình sin</a> $A\cdot \cos(\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{\omega}} t + \href{bo_tro/bo_tro_luong_giac.html#phan-goc-pha}{\underline{\varphi}} )$ vào mạch <strong><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a> Dừng (TTD)</strong>, ngõ ra chắc chắn vẫn là <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">hình sin</a> <strong>cùng <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tần số</a> &omega;</strong> (chỉ đổi biên độ và pha). Nhờ vậy mới biến được <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">phương trình vi phân</a> thành <strong><a href="bo_tro/bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vector quay</a> / <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a> (j)</strong>! Nếu mạch <em><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">phi tuyến</a></em> (loa vỡ tiếng), <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sóng sin</a> bị bẻ méo thành nhiều <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tần số</a> mới (hài bậc cao) &rarr; <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a> cơ bản bị phá sản!
               </p>
             </div>
             <div class="analogy-card">
@@ -1237,7 +1239,7 @@
 
         <div class="lab-panel">
           <div class="lab-header">
-            <span class="card-title" style="margin:0;">Phòng thí nghiệm <a href="bo_tro/bo_tro_luong_giac.html#phan-vong-tron" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Lượng giác</a> &amp; <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a>: <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a> vs. Phi tuyến</span>
+            <span class="card-title" style="margin:0;">Phòng thí nghiệm <a href="bo_tro/bo_tro_luong_giac.html#phan-vong-tron" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Lượng giác</a> &amp; <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a>: <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a> vs. <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Phi tuyến</a></span>
             <span class="lab-badge">Loa chuẩn vs. Loa méo</span>
           </div>
 
@@ -1307,21 +1309,21 @@
           <tbody>
             <tr>
               <td><strong>1. Phân bố không gian</strong></td>
-              <td><strong>Thông số tập trung</strong><br />$i(t), u(t)$ &mdash; PT thường</td>
-              <td><strong>Thông số rải (Đường dây dài)</strong><br />$i(x,t), u(x,t)$ &mdash; PT <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm riêng</a></td>
-              <td>Tập trung khi $l_{\text{max}} \le 0.01\lambda$ ($\lambda = \frac{v}{f}$).</td>
+              <td><strong>Thông số tập trung</strong><br />$\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i(t)}}, \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u(t)}}$ &mdash; PT thường</td>
+              <td><strong>Thông số rải (Đường dây dài)</strong><br />$\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}(x,t), \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}(x,t)$ &mdash; PT <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm riêng</a></td>
+              <td>Tập trung khi ${\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l}}}_{\text{max}} \le 0.01\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}}$ ($\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}} = \frac{\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{v}}}{\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f}}}$).</td>
             </tr>
             <tr>
               <td><strong>2. Tính chất phần tử</strong></td>
               <td><strong><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Mạch tuyến tính</a></strong><br />Dùng được <a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">số phức</a>, Laplace, <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a></td>
-              <td><strong>Mạch phi tuyến</strong><br />Chứa ít nhất 1 phần tử phi tuyến</td>
+              <td><strong>Mạch <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">phi tuyến</a></strong><br />Chứa ít nhất 1 phần tử <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">phi tuyến</a></td>
               <td><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a> &hArr; thỏa <strong>Xếp chồng</strong> &amp; <strong>Tỉ lệ</strong>.</td>
             </tr>
             <tr>
               <td><strong>3. Theo thời gian</strong></td>
               <td><strong>Mạch dừng</strong><br />R, L, C là hằng số</td>
               <td><strong>Mạch không dừng</strong><br />Chứa R(t), L(t), C(t) biến thiên</td>
-              <td>Dừng &hArr; $f(t - \tau ) \to x(t - \tau )$.</td>
+              <td>Dừng &hArr; $\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f}}(t - \tau ) \to x(t - \tau )$.</td>
             </tr>
             <tr>
               <td><strong>Mạch chuẩn (TTD)</strong></td>
@@ -1350,7 +1352,7 @@
           </div>
         </div>
         <div class="quiz-card">
-          <p>Câu 3: Một mạch kích thước l_max = 0.3 m làm việc ở tần số f = 1 MHz (c = 3&times;10^8 m/s). Ta có thể dùng mô hình thông số tập trung không?</p>
+          <p>Câu 3: Một mạch kích thước l_max = 0.3 m làm việc ở <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tần số</a> f = 1 MHz (c = 3&times;10^8 m/s). Ta có thể dùng mô hình thông số tập trung không?</p>
           <div class="quiz-opts">
             <button class="quiz-opt" data-correct="true">A. Có, vì &lambda; = 300 m nên 0.01&lambda; = 3 m &ge; 0.3 m</button>
             <button class="quiz-opt" data-correct="false">B. Không, bắt buộc dùng đường dây dài</button>
@@ -1373,10 +1375,10 @@
             <span class="exercise-diff">Bo mạch CPU vs. Đường dây cao thế</span>
           </div>
           <p class="exercise-prompt">
-            Xét hai hệ thống điện truyền trong không khí ($v \approx 3\times 10^{8} m/s$):
-            <br />&bull; <strong>Hệ thống A:</strong> Đường mạch đồng dài $l_{A} = 15 cm$ trên bo mạch máy tính truyền tín hiệu tần số $f_{A} = 2.5 GHz$.
-            <br />&bull; <strong>Hệ thống B:</strong> Đường dây tải điện tần số công nghiệp $f_{B} = 50 Hz$ có chiều dài $l_{B} = 120 km$.
-            <br />Tính bước sóng $\lambda$ của mỗi hệ thống và kiểm tra điều kiện $l_{\text{max}} \le 0.01\lambda$ để kết luận hệ nào xem là thông số tập trung, hệ nào phải tính như đường dây dài!
+            Xét hai hệ thống điện truyền trong không khí ($v \approx 3\times 10^{8}\,\text{m/s}$):
+            <br />&bull; <strong>Hệ thống A:</strong> Đường mạch đồng dài $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l_{A}}} = 15\,\text{cm}$ trên bo mạch máy tính truyền tín hiệu <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tần số</a> $\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f_{A}}} = 2.5\,\text{GHz}$.
+            <br />&bull; <strong>Hệ thống B:</strong> Đường dây tải điện <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tần số</a> công nghiệp $\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f_{B}}} = 50\,\text{Hz}$ có chiều dài $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l_{B}}} = 120\,\text{km}$.
+            <br />Tính <a href="bo_tro/goc_tu_truong_faraday.html#song-dien-tu" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bước sóng</a> $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}}$ của mỗi hệ thống và kiểm tra điều kiện ${\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l}}}_{\text{max}} \le 0.01\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}}$ để kết luận hệ nào xem là thông số tập trung, hệ nào phải tính như đường dây dài!
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 108" aria-label="So sánh kích thước bo mạch và đường dây tải điện">
@@ -1392,11 +1394,11 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>&bull; Hệ thống A (Bo mạch 2.5 GHz):</strong></p>
-            <p>$\lambda _{A} = \frac{c}{f_A} = \frac{3\times 10^{8}}{2.5\times 10^{9}} = 0.12 m = 12 cm$.</p>
-            <p>Ngưỡng tập trung: $0.01\lambda _{A} = 0.12 cm$. Vì $l_{A} = 15 cm > \lambda _{A}$ (thậm chí lớn hơn cả bước sóng!) &rArr; <strong>Hệ thống A bắt buộc phải xét theo mô hình THÔNG SỐ RẢI (đường dây dài)!</strong></p>
+            <p>$\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}} _{A} = \frac{\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{c}}}{\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f_A}}} = \frac{3\times 10^{8}}{2.5\times 10^{9}} = 0.12\,\text{m} = 12\,\text{cm}$.</p>
+            <p>Ngưỡng tập trung: $0.01\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}} _{A} = 0.12\,\text{cm}$. Vì $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l_{A}}} = 15\,\text{cm} > \href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}} _{A}$ (thậm chí lớn hơn cả <a href="bo_tro/goc_tu_truong_faraday.html#song-dien-tu" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bước sóng</a>!) &rArr; <strong>Hệ thống A bắt buộc phải xét theo mô hình THÔNG SỐ RẢI (đường dây dài)!</strong></p>
             <p><strong>&bull; Hệ thống B (Đường dây 50 Hz dài 120 km):</strong></p>
-            <p>$\lambda _{B} = \frac{3\times 10^{8}}{50} = 6.000.000 m = 6000 km$.</p>
-            <p>Ngưỡng tập trung: $0.01\lambda _{B} = 60 km$. Vì $l_{B} = 120 km > 60 km$ &rArr; <strong>Hệ thống B cũng cần mô hình đường dây dài</strong> (dù tần số rất thấp nhưng chiều dài quá lớn)!</p>
+            <p>$\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}} _{B} = \frac{3\times 10^{8}}{50} = 6.000.000\,\text{m} = 6000\,\text{km}$.</p>
+            <p>Ngưỡng tập trung: $0.01\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}} _{B} = 60\,\text{km}$. Vì $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l_{B}}} = 120\,\text{km} > 60\,\text{km}$ &rArr; <strong>Hệ thống B cũng cần mô hình đường dây dài</strong> (dù <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tần số</a> rất thấp nhưng chiều dài quá lớn)!</p>
           </div>
         </article>
 
@@ -1407,11 +1409,11 @@
             <span class="exercise-diff">Hệ thống 2 nguồn độc lập</span>
           </div>
           <p class="exercise-prompt">
-            Một mạch điện <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> hộp đen có hai nguồn kích thích độc lập là <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> $E_1$ và <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> $J_2$. Người ta thực hiện 2 phép đo <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> $I_{\text{tải}}$ qua một nhánh cố định:
-            <br />&bull; Khi $E_1 = 24 V$ và $J_2 = 0$ (hở mạch <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a>): đo được $I_{\text{tải}} = +6 A$.
-            <br />&bull; Khi $E_1 = 0$ (ngắn mạch <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a>) và $J_2 = 4 A$: đo được $I_{\text{tải}} = -2 A$.
-            <br />a) Tính $I_{\text{tải}}$ khi cấp đồng thời $E_1 = 36 V$ và $J_2 = 10 A$.
-            <br />b) Giữ nguyên $J_2 = 10 A$, muốn triệt tiêu hoàn toàn dòng qua tải ($I_{\text{tải}} = 0 A$) thì phải chỉnh $E_1$ bằng bao nhiêu Vôn?
+            Một mạch điện <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> hộp đen có hai nguồn kích thích độc lập là <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E_1}}$ và <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> $\href{bo_tro/bo_tro_nguon_mach.html#nguon-dong}{\underline{J_2}}$. Người ta thực hiện 2 phép đo <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> ${\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I}}}_{\text{tải}}$ qua một nhánh cố định:
+            <br />&bull; Khi $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E_1}} = 24\,\text{V}$ và $\href{bo_tro/bo_tro_nguon_mach.html#nguon-dong}{\underline{J_2}} = 0$ (hở mạch <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a>): đo được ${\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I}}}_{\text{tải}} = +6\,\text{A}$.
+            <br />&bull; Khi $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E_1}} = 0$ (ngắn mạch <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a>) và $\href{bo_tro/bo_tro_nguon_mach.html#nguon-dong}{\underline{J_2}} = 4\,\text{A}$: đo được ${\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I}}}_{\text{tải}} = -2\,\text{A}$.
+            <br />a) Tính ${\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I}}}_{\text{tải}}$ khi cấp đồng thời $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E_1}} = 36\,\text{V}$ và $\href{bo_tro/bo_tro_nguon_mach.html#nguon-dong}{\underline{J_2}} = 10\,\text{A}$.
+            <br />b) Giữ nguyên $\href{bo_tro/bo_tro_nguon_mach.html#nguon-dong}{\underline{J_2}} = 10\,\text{A}$, muốn triệt tiêu hoàn toàn dòng qua tải (${\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I}}}_{\text{tải}} = 0\,\text{A}$) thì phải chỉnh $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E_1}}$ bằng bao nhiêu Vôn?
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 108" aria-label="Sơ đồ hộp đen tuyến tính 2 nguồn bài tập 2">
@@ -1432,12 +1434,12 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>a) Áp dụng Nguyên lý Tỉ lệ &amp; Xếp chồng:</strong></p>
-            <p>&bull; Thành phần do $E_1 = 36 V$ gây ra: $I' = 6 \times \frac{36}{24} = +9 A$.</p>
-            <p>&bull; Thành phần do $J_2 = 10 A$ gây ra: $I'' = -2 \times \frac{10}{4} = -5 A$.</p>
-            <p>&bull; Theo nguyên lý xếp chồng: $I_{\text{tải}} = I' + I'' = 9 + (-5) = +4 A$.</p>
+            <p>&bull; Thành phần do $\href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E_1}} = 36\,\text{V}$ gây ra: $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I'}} = 6 \times \frac{36}{24} = +9\,\text{A}$.</p>
+            <p>&bull; Thành phần do $\href{bo_tro/bo_tro_nguon_mach.html#nguon-dong}{\underline{J_2}} = 10\,\text{A}$ gây ra: $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I''}} = -2 \times \frac{10}{4} = -5\,\text{A}$.</p>
+            <p>&bull; Theo nguyên lý xếp chồng: ${\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I}}}_{\text{tải}} = \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I'}} + \href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I''}} = 9 + (-5) = +4\,\text{A}$.</p>
             <p><strong>b) Tìm E₁ để I<sub>tải</sub> = 0 khi J₂ = 10 A:</strong></p>
-            <p>&bull; Để tổng bằng 0 thì $I' = -I'' = +5 A$ (mà hệ số tỉ lệ của E₁ là $\frac{6}{24} = 0.25 A/V$).</p>
-            <p>&bull; Suy ra $0.25 \times E_1 = 5$ &rArr; <strong>E₁ = 20 V</strong>.</p>
+            <p>&bull; Để tổng bằng 0 thì $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I'}} = -\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{I''}} = +5\,\text{A}$ (mà hệ số tỉ lệ của E₁ là $\frac{6}{24} = 0.25\,\text{A/V}$).</p>
+            <p>&bull; Suy ra $0.25 \times \href{bo_tro/bo_tro_nguon_mach.html#nguon-ap}{\underline{E_1}} = 5$ &rArr; <strong>E₁ = 20 V</strong>.</p>
           </div>
         </article>
 
@@ -1449,8 +1451,8 @@
           </div>
           <p class="exercise-prompt">
             Khi thử nghiệm một thiết bị điện (hộp đen), kỹ sư ghi nhận 3 kết quả kích thích &rarr; đáp ứng như sau:
-            <br />1) Đầu vào $f_1(t) = 2 V$ (tại t &ge; 0) &rarr; đầu ra $y_1(t) = 6 A$.
-            <br />2) Đầu vào $f_2(t) = 4 V$ (tại t &ge; 0) &rarr; đầu ra $y_2(t) = 16 A$.
+            <br />1) Đầu vào $f_1(t) = 2\,\text{V}$ (tại t &ge; 0) &rarr; đầu ra $y_1(t) = 6\,\text{A}$.
+            <br />2) Đầu vào $f_2(t) = 4\,\text{V}$ (tại t &ge; 0) &rarr; đầu ra $y_2(t) = 16\,\text{A}$.
             <br />3) Khi trễ kích thích $f_1$ đi 3 giây tức là $f_1(t - 3)$ &rarr; đầu ra đo được đúng bằng $y_1(t - 3)$.
             <br />Hỏi hộp đen này có phải là mạch <strong><a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a></strong> không? Có phải mạch <strong>Dừng</strong> không? Giải thích!
           </p>
@@ -1473,11 +1475,11 @@
           <div class="solution-box">
             <p><strong>1. Kiểm tra tính <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a> (Nguyên lý tỉ lệ):</strong></p>
             <p>&bull; Nhận thấy $f_2(t) = 2 \times f_1(t)$ (tăng đầu vào gấp 2 lần, từ 2 V lên 4 V).</p>
-            <p>&bull; Nếu <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mạch tuyến tính</a>, theo nguyên lý tỉ lệ đầu ra phải tăng đúng 2 lần: $2 \times 6 = 12 A$. Nhưng thực tế đo được $y_2 = 16 A \ne 12 A$!</p>
-            <p>&rArr; Kết luận: <strong>Đây là mạch PHI TUYẾN (không <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>).</strong></p>
+            <p>&bull; Nếu <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">mạch tuyến tính</a>, theo nguyên lý tỉ lệ đầu ra phải tăng đúng 2 lần: $2 \times 6 = 12\,\text{A}$. Nhưng thực tế đo được $y_2 = 16\,\text{A} \ne 12\,\text{A}$!</p>
+            <p>&rArr; Kết luận: <strong>Đây là mạch <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">PHI TUYẾN</a> (không <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>).</strong></p>
             <p><strong>2. Kiểm tra tính Dừng:</strong></p>
             <p>&bull; Khi dịch kích thích sang phải 3 giây ($f_1(t - 3)$), đáp ứng cũng chỉ dịch theo đúng 3 giây ($y_1(t - 3)$) mà không đổi giá trị hay hình dạng.</p>
-            <p>&rArr; Kết luận: <strong>Đây là mạch DỪNG (bất biến theo thời gian), tức thuộc loại "Phi tuyến &ndash; Dừng".</strong></p>
+            <p>&rArr; Kết luận: <strong>Đây là mạch DỪNG (bất biến theo thời gian), tức thuộc loại "<a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Phi tuyến</a> &ndash; Dừng".</strong></p>
           </div>
         </article>
 
@@ -1488,8 +1490,8 @@
             <span class="exercise-diff">Cáp đồng trục truyền hình</span>
           </div>
           <p class="exercise-prompt">
-            Một sợi cáp đồng trục truyền hình dài $l = 30 m$ truyền tín hiệu cao tần $f = 100 MHz$. Do vật liệu cách điện bên trong cáp, tốc độ truyền sóng điện từ dọc theo cáp là $v = 2 \times 10^{8} m/s$.
-            <br />a) Tính bước sóng $\lambda$ của tín hiệu trong sợi cáp này và cho biết dọc theo sợi cáp chứa bao nhiêu <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a> bước sóng.
+            Một sợi cáp đồng trục truyền hình dài $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l}} = 30\,\text{m}$ truyền tín hiệu cao tần $\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f}} = 100\,\text{MHz}$. Do vật liệu cách điện bên trong cáp, tốc độ truyền sóng điện từ dọc theo cáp là $v = 2 \times 10^{8}\,\text{m/s}$.
+            <br />a) Tính <a href="bo_tro/goc_tu_truong_faraday.html#song-dien-tu" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bước sóng</a> $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}}$ của tín hiệu trong sợi cáp này và cho biết dọc theo sợi cáp chứa bao nhiêu <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a> <a href="bo_tro/goc_tu_truong_faraday.html#song-dien-tu" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bước sóng</a>.
             <br />b) Tính thời gian trễ $\Delta t$ để tín hiệu đi từ đầu cáp tới cuối cáp, từ đó giải thích vì sao ta phải dùng mô hình thông số rải (hệ phương trình đường dây dài).
           </p>
           <div class="exercise-svg">
@@ -1503,12 +1505,12 @@
           </div>
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
-            <p><strong>a) Bước sóng trong cáp &amp; số <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a>:</strong></p>
-            <p>&bull; $\lambda = \frac{v}{f} = \frac{2 \times 10^{8}}{100 \times 10^{6}} = 2\,\text{m}$.</p>
-            <p>&bull; Số <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a> bước sóng dọc theo cáp dài 30 m: $N = \frac{l}{\lambda} = \frac{30}{2} = 15 bước sóng$!</p>
+            <p><strong>a) <a href="bo_tro/goc_tu_truong_faraday.html#song-dien-tu" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Bước sóng</a> trong cáp &amp; số <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a>:</strong></p>
+            <p>&bull; $\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}} = \frac{\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{v}}}{\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f}}} = \frac{2 \times 10^{8}}{100 \times 10^{6}} = 2\,\text{m}$.</p>
+            <p>&bull; Số <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a> <a href="bo_tro/goc_tu_truong_faraday.html#song-dien-tu" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bước sóng</a> dọc theo cáp dài 30 m: $N = \frac{\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l}}}{\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{\lambda}}} = \frac{30}{2} = 15 \text{\text{bước sóng}}$!</p>
             <p><strong>b) Thời gian trễ &amp; Kết luận mô hình:</strong></p>
-            <p>&bull; Thời gian truyền từ đầu tới cuối cáp: $\Delta t = \frac{l}{v} = \frac{30}{2\times 10^{8}} = 150\,\text{ns}$ (trong khi 1 <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a> sóng chỉ dài $T = 1/f = 10 ns$, tức trễ tới 15 <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a>!).</p>
-            <p>&bull; Tại cùng một thời điểm <em>t</em>, <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ở các vị trí <em>x</em> khác nhau dọc theo dây có độ lớn và dấu khác nhau hoàn toàn. Vì vậy không thể coi cả sợi dây là 1 điểm, mà bắt buộc phải dùng <strong>mô hình thông số rải (đường dây dài)</strong> với $u(x, t)$ và $i(x, t)$.</p>
+            <p>&bull; Thời gian truyền từ đầu tới cuối cáp: $\Delta t = \frac{\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{l}}}{\href{bo_tro/goc_tu_truong_faraday.html#song-dien-tu}{\underline{v}}} = \frac{30}{2\times 10^{8}} = 150\,\text{ns}$ (trong khi 1 <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a> sóng chỉ dài $\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{T}} = 1/\href{bo_tro/bo_tro_luong_giac.html#phan-song-sin}{\underline{f}} = 10\,\text{ns}$, tức trễ tới 15 <a href="bo_tro/bo_tro_luong_giac.html#phan-song-sin" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">chu kỳ</a>!).</p>
+            <p>&bull; Tại cùng một thời điểm <em>t</em>, <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ở các vị trí <em>x</em> khác nhau dọc theo dây có độ lớn và dấu khác nhau hoàn toàn. Vì vậy không thể coi cả sợi dây là 1 điểm, mà bắt buộc phải dùng <strong>mô hình thông số rải (đường dây dài)</strong> với $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{u}}(x, t)$ và $\href{bo_tro/goc_dien_ap_dong_dien.html}{\underline{i}}(x, t)$.</p>
           </div>
         </article>
       </div>
