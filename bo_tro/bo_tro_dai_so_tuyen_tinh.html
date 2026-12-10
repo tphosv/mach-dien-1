@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -494,7 +513,56 @@
     @keyframes gocPulse {
       0%, 100% { box-shadow: none; }
       20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
-    }  </style>
+    }  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -529,7 +597,7 @@
       <div class="hero-kicker">Kho Bài giảng Bổ trợ Trực quan Động &bull; Nền tảng #3</div>
       <h2>Từ Sơ đồ Mạch điện nhiều vòng đến Ma trận [Z]&middot;[I] = [U] và Định thức Cramer</h2>
       <p>
-        Mạch điện chứa toàn phần tử tuyến tính luôn tuân theo hai quy tắc vàng: <strong>Tỷ lệ (tăng nguồn k lần &rarr; dòng tăng k lần)</strong> và <strong><a href="../chuong1_bai4.html#goc-xep-chong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Xếp chồng</a></strong>. Chính điều đó giúp ta nén toàn bộ mạng lưới hàng chục nhánh dây thành một phương trình ma trận gọn gàng <span class="mono">[Z]&middot;[I] = [E]</span> để máy tính giải trong tích tắc.
+        Mạch điện chứa toàn phần tử tuyến tính luôn tuân theo hai quy tắc vàng: <strong>Tỷ lệ (tăng nguồn k lần &rarr; dòng tăng k lần)</strong> và <strong><a href="../chuong1_bai4.html#goc-xep-chong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Xếp chồng</a></strong>. Chính điều đó giúp ta nén toàn bộ mạng lưới hàng chục nhánh dây thành một phương trình ma trận gọn gàng $[Z]\cdot [I] = [E]$ để máy tính giải trong tích tắc.
       </p>
       <div class="quick-anchors">
         <a href="#mo-phong-matran" class="anchor-pill">Mô phỏng Mạch &harr; Ma trận sống</a>
@@ -557,7 +625,7 @@
           <button class="btn-action" id="mResetBtn">Đặt lại mặc định</button>
         </div>
         <div class="btn-row">
-          <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">Đổi R để xem ma trận &amp; tốc độ hạt dòng thay đổi tức thì!</span>
+          <span style="font-size:0.82rem;color:var(--text-muted);">Đổi $R$ để xem ma trận &amp; tốc độ hạt dòng thay đổi tức thì!</span>
         </div>
       </div>
 
@@ -594,11 +662,11 @@
         <h3><span class="tag-dot"></span> 1. Bản chất "Tuyến tính" &amp; Hệ phương trình tuyến tính</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong>Hàm bậc nhất thuần:</strong> <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> <span class="mono">u = R&middot;i</span>, <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cuộn cảm</a> <span class="mono">u = L&middot;di/dt</span>, <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> <span class="mono">i = C&middot;du/dt</span> đều chỉ chứa <strong>bậc 1</strong> của dòng và áp (không có <span class="mono">i&sup2;</span> hay <span class="mono">sin(u)</span>).
+            <strong>Hàm bậc nhất thuần:</strong> <a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> $u = R\cdot i$, <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cuộn cảm</a> $u = L\cdot \frac{di}{dt}$, <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">tụ điện</a> $i = C\cdot \frac{du}{dt}$ đều chỉ chứa <strong>bậc 1</strong> của dòng và áp (không có $i^2$ hay $\sin(u)$).
           </li>
           <li class="concept-item teal">
             <strong>Hai tính chất vàng của <a href="../chuong1_bai4.html#goc-mach-tuyen-tinh" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mạch tuyến tính</a>:</strong>
-            <br />&bull; <strong>Tỷ lệ (Đồng nhất):</strong> Tăng tất cả nguồn lên <span class="mono">k</span> lần &rArr; Mọi dòng, áp tăng đúng <span class="mono">k</span> lần (hãy thử bấm nút <em>"Nhân đôi E₁ &amp; E₂"</em> ở trên!).
+            <br />&bull; <strong>Tỷ lệ (Đồng nhất):</strong> Tăng tất cả nguồn lên $k$ lần &rArr; Mọi dòng, áp tăng đúng $k$ lần (hãy thử bấm nút <em>"Nhân đôi E₁ &amp; E₂"</em> ở trên!).
             <br />&bull; <strong><a href="../chuong1_bai4.html#goc-xep-chong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Xếp chồng</a> (Cộng tính):</strong> Tác động riêng từng nguồn rồi cộng đại số các nghiệm lại bằng kết quả khi đóng đồng thời mọi nguồn.
           </li>
         </ul>
@@ -614,14 +682,12 @@
           </li>
           <li class="concept-item amber" id="phan-dinh-thuc">
             <strong>Định thức &Delta; = det([Z]) và Quy tắc Cramer:</strong>
-            <br />Nghiệm dòng vòng là <span class="mono">I<sub>1</sub> = &Delta;<sub>1</sub> / &Delta;</span> và <span class="mono">I<sub>2</sub> = &Delta;<sub>2</sub> / &Delta;</span>. Khi mạch có <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a> gây triệt tiêu <span class="mono">&Delta; = 0</span>, ma trận bị <em>suy biến</em> (mất khả nghịch) &mdash; mạch xảy ra <a href="bo_tro_nang_luong_vat_ly.html#cong-huong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cộng hưởng</a> lý tưởng hoặc vô nghiệm!
+            <br />Nghiệm dòng vòng là $I_{1} = \frac{\Delta_1}{\Delta}$ và $I_{2} = \frac{\Delta_2}{\Delta}$. Khi mạch có <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a> gây triệt tiêu $\Delta = 0$, ma trận bị <em>suy biến</em> (mất khả nghịch) &mdash; mạch xảy ra <a href="bo_tro_nang_luong_vat_ly.html#cong-huong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cộng hưởng</a> lý tưởng hoặc vô nghiệm!
           </li>
         </ul>
         <div class="formula-box">
-          <span class="formula-chip">rank(A<sub><a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a></sub>) = d &minus; 1</span>
-          <span class="formula-chip">[Z]&middot;[I] = [E]</span>
-          <span class="formula-chip">I<sub>k</sub> = &Delta;<sub>k</sub> / &Delta;</span>
-        </div>
+            <div class="formula-chip">$$\operatorname{rank}(A_{\href{../chuong1_bai5.html#goc-kcl}{KCL}}) = d - 1 \qquad [Z]\cdot [I] = [E] \qquad I_{k} = \Delta _{k} / \Delta$$</div>
+          </div>
         <div class="std-box">
           <strong>Lưu ý chuẩn hóa kiến thức (Quy ước dấu Ma trận):</strong> Theo chuẩn <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>, khi chọn mọi <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng mắt lưới</a> cùng chiều kim đồng hồ, phần tử chung giữa 2 vòng luôn mang dấu <strong>trừ (&minus;R<sub>chung</sub>)</strong> ngoài đường chéo vì hai <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng mắt lưới</a> đi <em>ngược chiều nhau</em> qua nhánh chung đó.
         </div>

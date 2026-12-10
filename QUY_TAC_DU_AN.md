@@ -120,4 +120,22 @@ Không phụ thuộc thứ tự bài học trong tài liệu in, mọi công th�
      1. Gắn `.fp-sym` trực tiếp lên ký hiệu thành phần công thức dẫn tới trang `bo_tro/goc_*.html`.
      2. Đặt khung `<details class="proof-chain">` có tiêu đề **`🔍 Xem chuỗi chứng minh từ gốc rễ nhân loại`** giải thích từng bước từ định luật sơ khai đi lên công thức hiện tại.
 
+---
+
+## 7. Tiêu chuẩn Hiển thị Công thức Toán học Hàn lâm (LaTeX / KaTeX)
+
+Mọi bài giảng (`index.html`, `chuong*.html`, `bo_tro/*.html`) bắt buộc sử dụng chuẩn xuất bản khoa học:
+
+1. **Nhúng thư viện KaTeX (font Computer Modern chuẩn LaTeX):**
+   - Thẻ `<head>` của mọi trang HTML phải nhúng `katex.min.css`, `katex.min.js`, và `contrib/auto-render.min.js` (bản `0.16.11` trở lên), bật `trust: true` (hỗ trợ `\href` trong công thức) và cấu hình cặp dấu phân cách `$$...$$` (Display Math) và `$...$` (Inline Math), bỏ qua `<script>`, `<style>`, `<code>`, `<svg>`.
+2. **Tuyệt đối KHÔNG dùng kiểu chữ lập trình (`monospace` / `<code>`) màu mè cho công thức toán/vật lý:**
+   - Mọi công thức, phương trình, phân số, tích phân, tổng xích ma, chỉ số trên/dưới đều phải viết bằng cú pháp LaTeX chuẩn:
+     + Phân số dùng tử trên, mẫu dưới thẳng hàng (`\frac{di_k}{dt}`, `\frac{1}{C_k}`) — không viết ngang bằng dấu `/`.
+     + Tích phân, tổng xích ma, giới hạn dùng cận trên/dưới chuẩn (`\sum_{k=1}^{n}`, `\int_{t_0}^{t} i_k(\tau)\,d\tau`).
+     + Chỉ số dưới/trên chuẩn (`u_{C_k}(t_0)`, `e^{j\varphi}`).
+   - Công thức đóng khung (`.formula-box`) dùng nền sáng trang nhã, căn giữa trang trọng với Display Math `$$...$$`; ký hiệu/công thức trong văn bản dùng Inline Math `$...$`.
+   - Font `monospace` (`JetBrains Mono`) chỉ được dùng thuần túy cho con số thông số động tức thời của thanh trượt / đồng hồ đo trên Canvas/SVG.
+3. **Bảo toàn liên kết Truy nguyên bên trong công thức LaTeX:**
+   - Trong biểu thức LaTeX `$$...$$` hoặc `$...$`, dùng lệnh `\href{bo_tro/goc_....html}{ký\_hiệu}` để vừa giữ nguyên font Computer Modern liền mạch của phương trình vừa cho phép bấm trực tiếp vào từng ký hiệu thành phần để quay về trang Gốc rễ Nhân loại (hoặc bọc thẻ `<a class="fp-sym" ...>$...$</a>` đối với ký hiệu đơn lẻ trong dòng văn bản).
+
 

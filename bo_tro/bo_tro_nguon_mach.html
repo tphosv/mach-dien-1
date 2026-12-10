@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
@@ -181,7 +200,56 @@
     @keyframes gocPulse {
       0%, 100% { box-shadow: none; }
       20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
-    }  </style>
+    }  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -213,7 +281,7 @@
       <div class="hero-kicker">Kho Bách khoa Bổ trợ &bull; Nguồn Tích cực &amp; Điều khiển Điện tử</div>
       <h2>Nguồn áp, Nguồn dòng, Sức điện động &amp; Bí mật Khuếch đại của Nguồn phụ thuộc</h2>
       <p>
-        Nếu R, L, C là các <a href="../chuong1_bai3.html#goc-thu-dong-tich-cuc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">phần tử thụ động</a> chỉ tiêu thụ hoặc tạm giữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>, thì <strong>Nguồn</strong> chính là trái tim bơm <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> vào mạch điện. Hiểu đúng đường đặc tuyến <span class="mono">U–I</span> sẽ giúp bạn không bao giờ bị bẫy khi giải mạch có nguồn thực hay mạch khuếch đại <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Transistor</a> / <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Op-Amp</a>!
+        Nếu R, L, C là các <a href="../chuong1_bai3.html#goc-thu-dong-tich-cuc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">phần tử thụ động</a> chỉ tiêu thụ hoặc tạm giữ <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>, thì <strong>Nguồn</strong> chính là trái tim bơm <a href="bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> vào mạch điện. Hiểu đúng đường đặc tuyến $U–I$ sẽ giúp bạn không bao giờ bị bẫy khi giải mạch có nguồn thực hay mạch khuếch đại <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Transistor</a> / <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Op-Amp</a>!
       </p>
       <div class="quick-anchors">
         <a href="#mo-phong-nguon" class="anchor-pill">Đặc tuyến U–I Nguồn áp vs Nguồn dòng</a>
@@ -263,10 +331,10 @@
         <h3><span class="tag-dot"></span> 1. Nguồn áp &amp; <span id="suc-dien-dong">Sức điện động</span> E</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong><a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> lý tưởng (<span class="mono">u = e(t)</span>):</strong> Duy trì <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ở hai cực đúng bằng <span class="mono">e(t)</span> bất kể dòng tải <span class="mono">i</span> lớn hay nhỏ (<span class="mono">R<sub>0</sub> = 0</span>). <strong>Cấm</strong> nối tắt trực tiếp hai đầu <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> lý tưởng vì sẽ gây dòng vô hạn!
+            <strong><a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> lý tưởng ($u = e(t)$):</strong> Duy trì <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ở hai cực đúng bằng $e(t)$ bất kể dòng tải $i$ lớn hay nhỏ ($R_{0} = 0$). <strong>Cấm</strong> nối tắt trực tiếp hai đầu <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> lý tưởng vì sẽ gây dòng vô hạn!
           </li>
           <li class="concept-item blue">
-            <strong>Sức điện động E &amp; <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> thực tế:</strong> Một cục pin hay máy phát thật luôn có nội trở <span class="mono">R<sub>0</sub></span> mắc nối tiếp với nguồn lý tưởng <span class="mono">E</span>, nên <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> đầu cực bị sụt khi tải nặng: <span class="mono">U = E &minus; I&middot;R<sub>0</sub></span>.
+            <strong>Sức điện động E &amp; <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> thực tế:</strong> Một cục pin hay máy phát thật luôn có nội trở $R_{0}$ mắc nối tiếp với nguồn lý tưởng $E$, nên <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> đầu cực bị sụt khi tải nặng: $U = E - I\cdot R_{0}$.
           </li>
         </ul>
       </article>
@@ -275,10 +343,10 @@
         <h3><span class="tag-dot" style="background:var(--teal);"></span> 2. Nguồn dòng J (Current Source)</h3>
         <ul class="concept-list">
           <li class="concept-item teal">
-            <strong><a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> lý tưởng (<span class="mono">i = j(t)</span>):</strong> Bơm đúng một lưu lượng <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> <span class="mono">j(t)</span> ra mạch ngoài bất chấp tải nặng nhẹ (<span class="mono">G<sub>0</sub> = 0 &harr; R<sub>0</sub> &rarr; &infin;</span>). <strong>Cấm</strong> để hở mạch <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> lý tưởng vì <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> đầu cực sẽ vọt lên vô cùng!
+            <strong><a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> lý tưởng ($i = j(t)$):</strong> Bơm đúng một lưu lượng <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> $j(t)$ ra mạch ngoài bất chấp tải nặng nhẹ ($G_{0} = 0 \leftrightarrow R_{0} \to \infty$). <strong>Cấm</strong> để hở mạch <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> lý tưởng vì <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> đầu cực sẽ vọt lên vô cùng!
           </li>
           <li class="concept-item">
-            <strong>Chuyển đổi tương đương <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> &harr; <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> thực:</strong> Một <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> <span class="mono">(E nối tiếp R<sub>0</sub>)</span> tương đương hoàn toàn với <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> <span class="mono">(J = E/R<sub>0</sub> mắc song song R<sub>0</sub>)</span> ở hai cực ngoài.
+            <strong>Chuyển đổi tương đương <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> &harr; <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> thực:</strong> Một <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn áp</a> $(E nối tiếp R_{0})$ tương đương hoàn toàn với <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> $(J = \frac{E}{R_0} mắc song song R_{0})$ ở hai cực ngoài.
           </li>
         </ul>
       </article>
@@ -287,15 +355,15 @@
         <h3><span class="tag-dot" style="background:var(--violet);"></span> 3. Nguồn phụ thuộc (Controlled Sources) — Trái tim của Điện tử &amp; Điều khiển</h3>
         <ul class="concept-list">
           <li class="concept-item violet">
-            Khác nguồn độc lập hình tròn có giá trị cố định, <strong><a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a> (ký hiệu hình thoi theo <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>/<a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>)</strong> có áp hoặc dòng đầu ra tỷ lệ theo một <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> <span class="mono">u<sub>1</sub></span> hay <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> <span class="mono">i<sub>1</sub></span> ở nhánh khác trong mạch. Đây là mô hình <a href="bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> của <strong><a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Transistor</a> (<a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">BJT</a>, <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">MOSFET</a>) và Khuếch đại thuật toán (<a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Op-Amp</a>)</strong>:
-            <br />&bull; <strong>VCVS (<span class="mono">u<sub>2</sub> = &mu;&middot;u<sub>1</sub></span>):</strong> <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> điều khiển bằng áp (ví dụ <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Op-Amp</a>).
-            <br />&bull; <strong>VCCS (<span class="mono">i<sub>2</sub> = g<sub>m</sub>&middot;u<sub>1</sub></span>):</strong> <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> điều khiển bằng áp (ví dụ <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">MOSFET</a>).
-            <br />&bull; <strong>CCVS (<span class="mono">u<sub>2</sub> = r&middot;i<sub>1</sub></span>):</strong> <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> điều khiển bằng dòng (<a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> chuyển đổi <span class="mono">r</span> đo bằng &Omega;).
-            <br />&bull; <strong>CCCS (<span class="mono">i<sub>2</sub> = &beta;&middot;i<sub>1</sub></span>):</strong> <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> điều khiển bằng dòng (ví dụ <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">BJT</a> với hệ số <span class="mono">&beta;</span>).
+            Khác nguồn độc lập hình tròn có giá trị cố định, <strong><a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a> (ký hiệu hình thoi theo <a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>/<a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a>)</strong> có áp hoặc dòng đầu ra tỷ lệ theo một <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> $u_{1}$ hay <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> $i_{1}$ ở nhánh khác trong mạch. Đây là mô hình <a href="bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> của <strong><a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Transistor</a> (<a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">BJT</a>, <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">MOSFET</a>) và Khuếch đại thuật toán (<a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Op-Amp</a>)</strong>:
+            <br />&bull; <strong>VCVS ($u_{2} = \mu \cdot u_{1}$):</strong> <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> điều khiển bằng áp (ví dụ <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Op-Amp</a>).
+            <br />&bull; <strong>VCCS ($i_{2} = g_{m}\cdot u_{1}$):</strong> <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> điều khiển bằng áp (ví dụ <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">MOSFET</a>).
+            <br />&bull; <strong>CCVS ($u_{2} = r\cdot i_{1}$):</strong> <a href="../chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> điều khiển bằng dòng (<a href="../chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> chuyển đổi $r$ đo bằng &Omega;).
+            <br />&bull; <strong>CCCS ($i_{2} = \beta \cdot i_{1}$):</strong> <a href="../chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> điều khiển bằng dòng (ví dụ <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">BJT</a> với hệ số $\beta$).
           </li>
         </ul>
         <div class="std-box">
-          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong mạch có <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a>, <a href="bo_tro_linh_kien_rlc.html#tong-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tổng trở</a> nhìn từ hai đầu mạch có thể trở nên <strong>âm</strong> hoặc <a href="bo_tro_dai_so_tuyen_tinh.html#phan-dinh-thuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">định thức</a> <a href="bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> giảm về 0 — do đó khi chuyển tương đương Thevenin/Norton hoặc giải tay phải giữ nguyên biến điều khiển (<span class="mono">u<sub>1</sub>, i<sub>1</sub></span>) và tuyệt đối <strong>không được triệt tiêu</strong> <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a> khi dùng <a href="../chuong1_bai4.html#goc-xep-chong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">xếp chồng</a>!
+          <strong>Lưu ý chuẩn hóa kiến thức:</strong> Trong mạch có <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a>, <a href="bo_tro_linh_kien_rlc.html#tong-tro" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tổng trở</a> nhìn từ hai đầu mạch có thể trở nên <strong>âm</strong> hoặc <a href="bo_tro_dai_so_tuyen_tinh.html#phan-dinh-thuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">định thức</a> <a href="bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> giảm về 0 — do đó khi chuyển tương đương Thevenin/Norton hoặc giải tay phải giữ nguyên biến điều khiển ($u_{1}, i_{1}$) và tuyệt đối <strong>không được triệt tiêu</strong> <a href="../chuong1_bai2.html#goc-nguon-phu-thuoc" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn phụ thuộc</a> khi dùng <a href="../chuong1_bai4.html#goc-xep-chong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">xếp chồng</a>!
         </div>
       </article>
     </div>

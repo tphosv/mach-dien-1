@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
@@ -179,7 +198,56 @@
     @keyframes gocPulse {
       0%, 100% { box-shadow: none; }
       20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
-    }  </style>
+    }  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -254,10 +322,10 @@
         <h3><span class="tag-dot"></span> 1. Công suất (p, P, Q, S) &amp; <span id="nang-luong">Năng lượng</span> W</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong><a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Công suất tức thời</a> &amp; Năng lượng:</strong> <span class="mono">p(t) = u(t)&middot;i(t)</span> (Watt) đo tốc độ truyền năng lượng; tổng năng lượng <a href="bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> <span class="mono">W = &int; p(t)dt</span> (Joule).
+            <strong><a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Công suất tức thời</a> &amp; Năng lượng:</strong> $p(t) = u(t)\cdot i(t)$ (Watt) đo tốc độ truyền năng lượng; tổng năng lượng <a href="bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> $W = \int p(t)dt$ (Joule).
           </li>
           <li class="concept-item blue" id="bao-toan">
-            <strong>Định luật <span class="mono">Bảo toàn</span> (Định lý Tellegen):</strong> Trong mọi mạch điện tại mọi thời điểm <span class="mono">t</span>, tổng <a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất phát</a> ra của các nguồn luôn bằng tổng <a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất hấp thu</a> của toàn mạch: <span class="mono">&sum; u<sub>k</sub>(t)&middot;i<sub>k</sub>(t) = 0</span>!
+            <strong>Định luật $Bảo toàn$ (Định lý Tellegen):</strong> Trong mọi mạch điện tại mọi thời điểm $t$, tổng <a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất phát</a> ra của các nguồn luôn bằng tổng <a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất hấp thu</a> của toàn mạch: $\sum u_{k}(t)\cdot i_{k}(t) = 0$!
           </li>
         </ul>
       </article>
@@ -266,7 +334,7 @@
         <h3><span class="tag-dot" style="background:var(--violet);"></span> 2. Cộng hưởng, <span id="qua-do">Quá độ</span> &amp; <span id="thuy-luc">Tương tự Liên ngành</span></h3>
         <ul class="concept-list">
           <li class="concept-item violet">
-            <strong>Hiện tượng Cộng hưởng (<span class="mono">X<sub>L</sub> = X<sub>C</sub> &rArr; f₀ = 1/(2&pi;&radic;(LC))</span>):</strong> <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Cảm kháng</a> và <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dung kháng</a> triệt tiêu nhau hoàn toàn, năng lượng chỉ chạy nội bộ giữa L và C, dòng mạch chỉ còn phụ thuộc R!
+            <strong>Hiện tượng Cộng hưởng ($X_{L} = X_{C} \Rightarrow f_0 = \frac{1}{2\pi\sqrt{LC}}$):</strong> <a href="../chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Cảm kháng</a> và <a href="../chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dung kháng</a> triệt tiêu nhau hoàn toàn, năng lượng chỉ chạy nội bộ giữa L và C, dòng mạch chỉ còn phụ thuộc R!
           </li>
           <li class="concept-item teal">
             <strong>Quá trình Quá độ &amp; Tương tự Cơ – Thủy lực:</strong> Khi đóng/ngắt công tắc đột ngột, năng lượng trong L và C không đổi tức thì nên xuất hiện giai đoạn chuyển tiếp tắt dần qua R — hệt như <em>lò xo (C) – khối lượng (L) – giảm chấn dầu (R)</em> hay <em>bồn chứa nước (C) – ống có quán tính (L) – van tiết lưu (R)</em>!

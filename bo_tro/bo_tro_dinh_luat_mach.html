@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
@@ -175,7 +194,56 @@
     @keyframes gocPulse {
       0%, 100% { box-shadow: none; }
       20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
-    }  </style>
+    }  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -249,13 +317,13 @@
         <h3><span class="tag-dot"></span> 1. Định luật Ohm &amp; Hai Định luật Kirchhoff</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong><a href="../chuong1_bai2.html#goc-dinh-luat-ohm" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Ohm</a> (<span class="mono">u = R&middot;i</span> hay <span class="mono">U&#775; = Z&middot;I&#775;</span>):</strong> <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Hiệu điện thế</a> giữa hai đầu phần tử <a href="bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> tỷ lệ thuận với <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cường độ dòng điện</a> chạy qua nó. Khi xét chiều mũi tên <span class="mono">i</span> đi từ cực <span class="mono">(+)</span> sang cực <span class="mono">(&minus;)</span>, biểu thức mang dấu dương.
+            <strong><a href="../chuong1_bai2.html#goc-dinh-luat-ohm" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Ohm</a> ($u = R\cdot i$ hay $\dot{U} = Z\cdot \dot{I}$):</strong> <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Hiệu điện thế</a> giữa hai đầu phần tử <a href="bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> tỷ lệ thuận với <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">cường độ dòng điện</a> chạy qua nó. Khi xét chiều mũi tên $i$ đi từ cực $(+)$ sang cực $(-)$, biểu thức mang dấu dương.
           </li>
           <li class="concept-item teal" id="kcl">
-            <strong><a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Kirchhoff</a> 1 (<a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a> &ndash; Nút &amp; Mặt kín):</strong> Tổng đại số các <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> tại một nút (hoặc xuyên qua <a href="../chuong1_bai5.html#goc-nhanh-nut" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mặt kín S</a>) luôn bằng 0: <span class="mono">&sum; i<sub>vào</sub> = &sum; i<sub>ra</sub></span>. Bản chất là định luật <strong><a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn điện tích</a></strong>.
+            <strong><a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Kirchhoff</a> 1 (<a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a> &ndash; Nút &amp; Mặt kín):</strong> Tổng đại số các <a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> tại một nút (hoặc xuyên qua <a href="../chuong1_bai5.html#goc-nhanh-nut" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mặt kín S</a>) luôn bằng 0: $\sum i_{\text{vào}} = \sum i_{ra}$. Bản chất là định luật <strong><a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn điện tích</a></strong>.
           </li>
           <li class="concept-item amber" id="kvl">
-            <strong><a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Kirchhoff</a> 2 (<a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a> &ndash; Vòng kín):</strong> Tổng đại số các <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> dọc theo bất kỳ vòng kín nào tại mọi thời điểm luôn bằng 0: <span class="mono">&sum; u<sub>k</sub> = 0</span>. Bản chất là định luật <strong><a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn năng lượng</a></strong> (trường thế).
+            <strong><a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Định luật Kirchhoff</a> 2 (<a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a> &ndash; Vòng kín):</strong> Tổng đại số các <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> dọc theo bất kỳ vòng kín nào tại mọi thời điểm luôn bằng 0: $\sum u_{k} = 0$. Bản chất là định luật <strong><a href="bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn năng lượng</a></strong> (trường thế).
           </li>
         </ul>
       </article>
@@ -264,10 +332,10 @@
         <h3><span class="tag-dot" style="background:var(--violet);"></span> 2. Phương pháp Dòng mắt lưới &amp; <span id="dien-the-nut">Điện thế nút</span></h3>
         <ul class="concept-list">
           <li class="concept-item violet">
-            <strong>Phương pháp <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Dòng mắt lưới</a> (<span class="mono">n &minus; d + 1</span> ẩn):</strong> Gán một dòng giả tưởng chạy vòng quanh từng ô lưới của <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mạch phẳng</a>. Lợi ích lớn nhất: <em>tự động thỏa mãn <a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a></em> ở mọi nút, nên ta chỉ cần viết hệ <a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a> dạng <a href="bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> <span class="mono">[Z]&middot;[I<sub>vòng</sub>] = [E<sub>vòng</sub>]</span>!
+            <strong>Phương pháp <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Dòng mắt lưới</a> ($n - d + 1$ ẩn):</strong> Gán một dòng giả tưởng chạy vòng quanh từng ô lưới của <a href="../chuong1_bai5.html#goc-vong-mat-luoi" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">mạch phẳng</a>. Lợi ích lớn nhất: <em>tự động thỏa mãn <a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a></em> ở mọi nút, nên ta chỉ cần viết hệ <a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a> dạng <a href="bo_tro_dai_so_tuyen_tinh.html#phan-ma-tran" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ma trận</a> $[Z]\cdot [I_{\text{vòng}}] = [E_{\text{vòng}}]$!
           </li>
           <li class="concept-item blue">
-            <strong>Phương pháp Điện thế nút (<span class="mono">d &minus; 1</span> ẩn):</strong> Chọn 1 nút làm gốc đất <span class="mono">&varphi;<sub>0</sub> = 0 V</span>, đặt ẩn là điện thế <span class="mono">&varphi;<sub>1</sub>..&varphi;<sub>d-1</sub></span> ở các nút còn lại. Hệ phương trình tự động thỏa mãn <a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a>, chỉ cần viết <a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a> dạng <span class="mono">[Y]&middot;[&Phi;] = [J]</span> (rất mạnh cho mạch nhiều nhánh song song hoặc mạch điện tử!).
+            <strong>Phương pháp Điện thế nút ($d - 1$ ẩn):</strong> Chọn 1 nút làm gốc đất $\varphi _{0} = 0 V$, đặt ẩn là điện thế $\varphi _{1}\ldots \varphi _{d-1}$ ở các nút còn lại. Hệ phương trình tự động thỏa mãn <a href="../chuong1_bai5.html#goc-kvl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KVL</a>, chỉ cần viết <a href="../chuong1_bai5.html#goc-kcl" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">KCL</a> dạng $[Y]\cdot [\Phi ] = [J]$ (rất mạnh cho mạch nhiều nhánh song song hoặc mạch điện tử!).
           </li>
         </ul>
       </article>

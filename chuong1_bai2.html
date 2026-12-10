@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -915,6 +934,55 @@
       gap: 0.38rem;
       line-height: 1.55;
     }
+  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -956,28 +1024,27 @@
           <div class="card-title">Đặc tuyến Vôn–Ampe (V-A) &amp; Định luật Ohm</div>
           <ul class="concept-list">
             <li class="concept-item red" id="goc-dinh-luat-ohm">
-              <strong>Tổng quát (Phi tuyến vs. <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a>):</strong> Điện trở được đặc trưng bởi hàm liên tục <span class="mono">u = f<sub>R</sub>(i)</span> hoặc <span class="mono">i = &varphi;<sub>R</sub>(u)</span>. Nếu đồ thị cong (như đi-ốt bán dẫn), ta có <strong>điện trở phi tuyến</strong>. Nếu đồ thị là đường thẳng qua gốc tọa độ, ta có <strong>điện trở <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a></strong>.
+              <strong>Tổng quát (Phi tuyến vs. <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tuyến tính</a>):</strong> Điện trở được đặc trưng bởi hàm liên tục $u = f_{R}(i)$ hoặc $i = \varphi _{R}(u)$. Nếu đồ thị cong (như đi-ốt bán dẫn), ta có <strong>điện trở phi tuyến</strong>. Nếu đồ thị là đường thẳng qua gốc tọa độ, ta có <strong>điện trở <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a></strong>.
             </li>
             <li class="concept-item">
               <strong>Định luật Ohm &amp; Điện dẫn:</strong> Với điện trở <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a> (R &ge; 0):
-              <br /><span class="mono">u = R &middot; i</span> (R tính bằng Ohm &Omega;) &nbsp;|&nbsp; <span class="mono">i = G &middot; u</span> với <span class="mono">G = 1/R</span> gọi là <strong>điện dẫn</strong>, đơn vị Siemens (S) hay mho (&mho;).
+              <br />$u = R \cdot i$ (R tính bằng Ohm &Omega;) &nbsp;|&nbsp; $i = G \cdot u$ với $G = \frac{1}{R}$ gọi là <strong>điện dẫn</strong>, đơn vị Siemens (S) hay mho (&mho;).
             </li>
             <li class="concept-item teal">
               <strong>Hai trường hợp cực trị cực kỳ hay gặp:</strong>
-              <br />&bull; <strong>R = 0</strong> &rArr; <span class="mono">u = 0</span> với mọi dòng <em>i</em> &rarr; <strong>Ngắn mạch</strong> (mô hình dây dẫn lý tưởng).
-              <br />&bull; <strong>R = &infin; (G = 0)</strong> &rArr; <span class="mono">i = 0</span> với mọi áp <em>u</em> &rarr; <strong>Hở mạch</strong> (mạch bị đứt/ngắt).
+              <br />&bull; <strong>R = 0</strong> &rArr; $u = 0$ với mọi dòng <em>i</em> &rarr; <strong>Ngắn mạch</strong> (mô hình dây dẫn lý tưởng).
+              <br />&bull; <strong>R = &infin; (G = 0)</strong> &rArr; $i = 0$ với mọi áp <em>u</em> &rarr; <strong>Hở mạch</strong> (mạch bị đứt/ngắt).
             </li>
           </ul>
-          <div class="formula-box">
-            <span>Quan hệ <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>:</span>
-            <span class="formula-chip"><a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Công A = F·s &amp; u = A/q">u</a> = <a href="bo_tro/goc_dinh_luat_ohm.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Định luật Ohm &amp; R = ρl/S">R</a>&middot;<a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Lưu lượng I = dq/dt">i</a> &nbsp;|&nbsp; i = <a href="bo_tro/goc_dinh_luat_ohm.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Dẫn nạp G = 1/R">G</a>&middot;u &nbsp;|&nbsp; G = 1/R</span>
+          <div class="formula-box"><span class="formula-title">Quan hệ <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>:</span>
+            <div class="formula-chip">$$\href{bo_tro/goc_dien_ap_dong_dien.html}{u} = \href{bo_tro/goc_dinh_luat_ohm.html}{R}\cdot \href{bo_tro/goc_dien_ap_dong_dien.html}{i} \;\big|\; i = \href{bo_tro/goc_dinh_luat_ohm.html}{G}\cdot u \;\big|\; G = \frac{1}{R}$$</div>
           </div>
           <details class="proof-chain">
             <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại</summary>
             <div class="proof-steps">
-              <span><strong>Tầng 1 (Gốc rễ Ohm 1827 &amp; Drude 1900):</strong> Electron trôi dưới điện trường <span class="mono">E = u/l</span> đạt vận tốc tỉ lệ <span class="mono">J = &sigma;E</span>; hình học dây cho điện trở <span class="mono">R = &rho;&middot;l/S</span>.</span>
-              <span><strong>Tầng 2 (Cầu nối Vĩ mô):</strong> Tích phân mật độ dòng <span class="mono">i = J&middot;S = (&sigma;S/l)&middot;u = u/R</span>.</span>
-              <span><strong>Tầng 3 (Kết quả):</strong> <span class="mono">u(t) = R&middot;i(t)</span> và dạng đối ngẫu <span class="mono">i(t) = G&middot;u(t)</span>.</span>
+              <span><strong>Tầng 1 (Gốc rễ Ohm 1827 &amp; Drude 1900):</strong> Electron trôi dưới điện trường $E = \frac{u}{l}$ đạt vận tốc tỉ lệ $J = \sigma E$; hình học dây cho điện trở $R = \rho \cdot \frac{l}{S}$.</span>
+              <span><strong>Tầng 2 (Cầu nối Vĩ mô):</strong> Tích phân mật độ dòng $i = J\cdot S = \frac{\sigma S}{l}\cdot u = \frac{u}{R}$.</span>
+              <span><strong>Tầng 3 (Kết quả):</strong> $u(t) = R\cdot i(t)$ và dạng đối ngẫu $i(t) = G\cdot u(t)$.</span>
             </div>
           </details>
         </div>
@@ -1075,33 +1142,32 @@
           <div class="card-title">Cặp phần tử đối ngẫu có "Bộ nhớ" trạng thái đầu</div>
           <ul class="concept-list">
             <li class="concept-item teal" id="goc-tu-dien">
-              <strong>Phần tử Điện dung C (đơn vị Farad - F):</strong> Tích phóng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> <strong>trường điện</strong> qua điện tích <span class="mono">q = C&middot;u</span> (<a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>).
-              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vi phân</a>: <span class="mono">i(t) = dq/dt = C&middot;du(t)/dt</span>
-              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a>: <span class="mono">u(t) = (1/C)&int;<sub>t₀</sub><sup>t</sup> i(&tau;)d&tau; + u(t₀)</span>, với <span class="mono">u(t₀) = q(t₀)/C</span>.
+              <strong>Phần tử Điện dung C (đơn vị Farad - F):</strong> Tích phóng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> <strong>trường điện</strong> qua điện tích $q = C\cdot u$ (<a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>).
+              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vi phân</a>: $i(t) = \frac{dq}{dt} = C\cdot \frac{du(t)}{dt}$
+              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a>: $u(t) = \frac{1}{C}\int_{t_0}^{t} i(\tau )d\tau + u(t_0)$, với $u(t_0) = \frac{q(t_0)}{C}$.
             </li>
             <li class="concept-item" id="goc-cuon-cam">
-              <strong>Phần tử Điện cảm L (đơn vị Henry - H):</strong> Tích phóng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> <strong>trường từ</strong> qua <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> móc vòng <span class="mono">&psi; = L&middot;i</span> (<a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>).
-              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vi phân</a>: <span class="mono">u(t) = d&psi;/dt = &minus;e<sub>L</sub>(t) = L&middot;di(t)/dt</span>
-              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a>: <span class="mono">i(t) = (1/L)&int;<sub>t₀</sub><sup>t</sup> u(&tau;)d&tau; + i(t₀)</span>, với <span class="mono">i(t₀) = &psi;(t₀)/L</span>.
+              <strong>Phần tử Điện cảm L (đơn vị Henry - H):</strong> Tích phóng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> <strong>trường từ</strong> qua <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> móc vòng $\psi = L\cdot i$ (<a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html#phan-tuyen-tinh" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tuyến tính</a>).
+              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vi phân</a>: $u(t) = \frac{d\psi}{dt} = -e_{L}(t) = L\cdot \frac{di(t)}{dt}$
+              <br />&bull; <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a>: $i(t) = \frac{1}{L}\int_{t_0}^{t} u(\tau )d\tau + i(t_0)$, với $i(t_0) = \frac{\psi(t_0)}{L}$.
             </li>
             <li class="concept-item amber">
               <strong>Vì sao không thể nhảy vọt?</strong> Nếu <em>u<sub>C</sub>(t)</em> hoặc <em>i<sub>L</sub>(t)</em> nhảy vọt tức thời, <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm</a> tiến ra vô cùng &rArr; đòi hỏi dòng nạp hoặc áp cảm ứng vô hạn (vô lý về <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>). Do đó, tụ nhớ áp đầu <em>u(t₀)</em>, cuộn dây nhớ dòng đầu <em>i(t₀)</em>!
             </li>
           </ul>
-          <div class="formula-box">
-            <span>Tính đối ngẫu vàng:</span>
-            <span class="formula-chip"><a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Điện tích q = C·u &amp; i = dq/dt">C</a> &harr; <a href="bo_tro/goc_tu_truong_faraday.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Faraday e = −dΦ/dt &amp; ψ = Li">L</a> &nbsp;|&nbsp; <a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Điện áp U = A/q">u</a> &harr; <a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Dòng I = dq/dt">i</a> &nbsp;|&nbsp; q &harr; <a href="bo_tro/goc_tu_truong_faraday.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Từ thông móc vòng ψ = Li">&psi;</a></span>
+          <div class="formula-box"><span class="formula-title">Tính đối ngẫu vàng:</span>
+            <div class="formula-chip">$$\href{bo_tro/goc_dien_ap_dong_dien.html}{C} \leftrightarrow \href{bo_tro/goc_tu_truong_faraday.html}{L} \;\big|\; \href{bo_tro/goc_dien_ap_dong_dien.html}{u} \leftrightarrow \href{bo_tro/goc_dien_ap_dong_dien.html}{i} \;\big|\; q \leftrightarrow \href{bo_tro/goc_tu_truong_faraday.html}{\psi}$$</div>
           </div>
           <details class="proof-chain">
             <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại</summary>
             <div class="proof-steps">
-              <span><strong>Tầng 1 (Gốc rễ):</strong> Tụ điện giữ điện tích <span class="mono">q = C&middot;u</span>; cuộn cảm tạo từ thông móc vòng <span class="mono">&psi; = L&middot;i</span> (Amp&egrave;re &amp; Faraday).</span>
-              <span><strong>Tầng 2 (Cầu nối Đạo hàm):</strong> Lấy <span class="mono">d/dt</span> hai vế với <span class="mono">i = dq/dt</span> và định luật Faraday–Lenz <span class="mono">u = &minus;e = d&psi;/dt</span>.</span>
-              <span><strong>Tầng 3 (Kết quả):</strong> <span class="mono">i<sub>C</sub> = C&middot;du/dt</span> và <span class="mono">u<sub>L</sub> = L&middot;di/dt</span> (cùng dạng tích phân nhớ trạng thái đầu <span class="mono">u(t₀), i(t₀)</span>).</span>
+              <span><strong>Tầng 1 (Gốc rễ):</strong> Tụ điện giữ điện tích $q = C\cdot u$; cuộn cảm tạo từ thông móc vòng $\psi = L\cdot i$ (Amp&egrave;re &amp; Faraday).</span>
+              <span><strong>Tầng 2 (Cầu nối Đạo hàm):</strong> Lấy $\frac{d}{dt}$ hai vế với $i = \frac{dq}{dt}$ và định luật Faraday–Lenz $u = -e = \frac{d\psi}{dt}$.</span>
+              <span><strong>Tầng 3 (Kết quả):</strong> $i_{C} = C\cdot \frac{du}{dt}$ và $u_{L} = L\cdot \frac{di}{dt}$ (cùng dạng tích phân nhớ trạng thái đầu $u(t_0), i(t_0)$).</span>
             </div>
           </details>
           <div class="std-box">
-            <strong>Lưu ý chuẩn hóa kiến thức (Vật lý &harr; Mạch điện <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a>):</strong> Vật lý viết <a href="bo_tro/bo_tro_nguon_mach.html#suc-dien-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sức điện động</a> tự cảm <span class="mono">e<sub>L</sub> = &minus;d&psi;/dt</span> (dấu trừ theo định luật <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Lenz</a>), còn Lý thuyết mạch theo <a href="chuong1_bai3.html#goc-quy-uoc-thu-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">quy ước thụ động</a> <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a> viết <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> rơi trên hai cực cuộn dây là <span class="mono">u<sub>L</sub> = &minus;e<sub>L</sub> = +L&middot;di/dt</span>. Ngoài ra, trên bản vẽ <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a> / <a href="bo_tro/quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a> điện trở vẽ hình chữ nhật trơn, còn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#ansi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ANSI</a> vẽ đường ziczac.
+            <strong>Lưu ý chuẩn hóa kiến thức (Vật lý &harr; Mạch điện <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a>):</strong> Vật lý viết <a href="bo_tro/bo_tro_nguon_mach.html#suc-dien-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sức điện động</a> tự cảm $e_{L} = -\frac{d\psi}{dt}$ (dấu trừ theo định luật <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Lenz</a>), còn Lý thuyết mạch theo <a href="chuong1_bai3.html#goc-quy-uoc-thu-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">quy ước thụ động</a> <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a> viết <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> rơi trên hai cực cuộn dây là $u_{L} = -e_{L} = +L\cdot \frac{di}{dt}$. Ngoài ra, trên bản vẽ <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a> / <a href="bo_tro/quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a> điện trở vẽ hình chữ nhật trơn, còn <a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#ansi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ANSI</a> vẽ đường ziczac.
           </div>
         </div>
 
@@ -1174,12 +1240,12 @@
           <div class="card-title">Lý tưởng (Đường thẳng đứng/ngang) vs. Thực tế (Có nội trở)</div>
           <ul class="concept-list">
             <li class="concept-item amber" id="goc-nguon-ap">
-              <strong>Nguồn <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> độc lập:</strong> Giữ nguyên <span class="mono">u(t) = e(t)</span> bất kể dòng tải <em>i</em> (đặc tuyến ngoài nằm ngang).
-              <br /><strong>Nguồn áp thực:</strong> Nối tiếp thêm điện trở trong <span class="mono">R<sub>tr</sub></span> &rArr; <span class="mono">u(t) = e(t) &minus; R<sub>tr</sub>&middot;i(t)</span>.
+              <strong>Nguồn <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> độc lập:</strong> Giữ nguyên $u(t) = e(t)$ bất kể dòng tải <em>i</em> (đặc tuyến ngoài nằm ngang).
+              <br /><strong>Nguồn áp thực:</strong> Nối tiếp thêm điện trở trong $R_{tr}$ &rArr; $u(t) = e(t) - R_{tr}\cdot i(t)$.
             </li>
             <li class="concept-item violet" id="goc-nguon-dong">
-              <strong>Nguồn <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> độc lập:</strong> Giữ nguyên <span class="mono">i(t) = j(t)</span> bất kể áp hai cực <em>u</em> (đặc tuyến ngoài thẳng đứng).
-              <br /><strong>Nguồn dòng thực:</strong> Song song thêm điện trở trong <span class="mono">R<sub>tr</sub></span> (hoặc <span class="mono">G<sub>tr</sub></span>) &rArr; <span class="mono">i(t) = j(t) &minus; u(t)/R<sub>tr</sub> = j(t) &minus; G<sub>tr</sub>&middot;u(t)</span>.
+              <strong>Nguồn <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> độc lập:</strong> Giữ nguyên $i(t) = j(t)$ bất kể áp hai cực <em>u</em> (đặc tuyến ngoài thẳng đứng).
+              <br /><strong>Nguồn dòng thực:</strong> Song song thêm điện trở trong $R_{tr}$ (hoặc $G_{tr}$) &rArr; $i(t) = j(t) - \frac{u(t)}{R_{tr}} = j(t) - G_{tr}\cdot u(t)$.
             </li>
           </ul>
           <div class="note-banner">
@@ -1263,16 +1329,16 @@
           </p>
           <ul class="concept-list">
             <li class="concept-item teal">
-              <strong>a) VCCS (Nguồn dòng phụ thuộc áp):</strong> <span class="mono">i<sub>2</sub> = g &middot; u<sub>1</sub></span> &rarr; <em>g</em> có đơn vị <strong>Siemens (S)</strong> (độ dẫn truyền đạt).
+              <strong>a) VCCS (Nguồn dòng phụ thuộc áp):</strong> $i_{2} = g \cdot u_{1}$ &rarr; <em>g</em> có đơn vị <strong>Siemens (S)</strong> (độ dẫn truyền đạt).
             </li>
             <li class="concept-item amber">
-              <strong>b) CCVS (Nguồn áp phụ thuộc dòng):</strong> <span class="mono">u<sub>2</sub> = r &middot; i<sub>1</sub></span> &rarr; <em>r</em> có đơn vị <strong>Ohm (&Omega;)</strong> (điện trở truyền đạt).
+              <strong>b) CCVS (Nguồn áp phụ thuộc dòng):</strong> $u_{2} = r \cdot i_{1}$ &rarr; <em>r</em> có đơn vị <strong>Ohm (&Omega;)</strong> (điện trở truyền đạt).
             </li>
             <li class="concept-item">
-              <strong>c) VCVS (Nguồn áp phụ thuộc áp):</strong> <span class="mono">u<sub>2</sub> = &alpha; &middot; u<sub>1</sub></span> &rarr; <em>&alpha;</em> <strong>không thứ nguyên</strong> (hệ số khuếch đại áp).
+              <strong>c) VCVS (Nguồn áp phụ thuộc áp):</strong> $u_{2} = \alpha \cdot u_{1}$ &rarr; <em>&alpha;</em> <strong>không thứ nguyên</strong> (hệ số khuếch đại áp).
             </li>
             <li class="concept-item violet">
-              <strong>d) CCCS (Nguồn dòng phụ thuộc dòng):</strong> <span class="mono">i<sub>2</sub> = &beta; &middot; i<sub>1</sub></span> &rarr; <em>&beta;</em> <strong>không thứ nguyên</strong> (hệ số khuếch đại dòng).
+              <strong>d) CCCS (Nguồn dòng phụ thuộc dòng):</strong> $i_{2} = \beta \cdot i_{1}$ &rarr; <em>&beta;</em> <strong>không thứ nguyên</strong> (hệ số khuếch đại dòng).
             </li>
           </ul>
         </div>
@@ -1345,16 +1411,16 @@
           <div class="card-title">Bản chất hỗ cảm &amp; Mẹo nhớ dấu +M / &minus;M không bao giờ sai</div>
           <ul class="concept-list">
             <li class="concept-item">
-              <strong><a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Từ thông</a> &amp; <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> hỗ cảm:</strong> Hai cuộn dây đặt gần nhau có hệ số tự cảm <span class="mono">L₁, L₂</span> và hệ số hỗ cảm <span class="mono">M &gt; 0</span>. Hệ số ghép <span class="mono">k = M / &radic;(L₁L₂) &le; 1</span>.
-              <br /><span class="mono">u₁ = L₁(di₁/dt) &plusmn; M(di₂/dt)</span> &nbsp;|&nbsp; <span class="mono">u₂ = L₂(di₂/dt) &plusmn; M(di₁/dt)</span>
+              <strong><a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Từ thông</a> &amp; <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> hỗ cảm:</strong> Hai cuộn dây đặt gần nhau có hệ số tự cảm $L_1, L_2$ và hệ số hỗ cảm $M > 0$. Hệ số ghép $k = \frac{M}{\sqrt{L_1 L_2}} \le 1$.
+              <br />$u_1 = L_1(\frac{di_1}{dt}) \pm M(\frac{di_2}{dt})$ &nbsp;|&nbsp; $u_2 = L_2(\frac{di_2}{dt}) \pm M(\frac{di_1}{dt})$
             </li>
             <li class="concept-item amber">
-              <strong>Quy ước 2 dấu chấm (&bullet;):</strong> Hai cực đánh dấu chấm là hai cực cùng tên: nếu dòng <span class="mono">i₁, i₂</span> <strong>cùng đi vào</strong> (hoặc cùng đi ra) hai cực có chấm thì <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> do chúng sinh ra <strong>cùng chiều</strong>.
+              <strong>Quy ước 2 dấu chấm (&bullet;):</strong> Hai cực đánh dấu chấm là hai cực cùng tên: nếu dòng $i_1, i_2$ <strong>cùng đi vào</strong> (hoặc cùng đi ra) hai cực có chấm thì <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">từ thông</a> do chúng sinh ra <strong>cùng chiều</strong>.
               <br /><strong>Mẹo lấy dấu &plusmn;M:</strong> Nếu dòng gây ra đi vào (hoặc ra) cực <strong>có chấm</strong>, và cực (+) của áp xét cũng nằm ở cực <strong>có chấm</strong> của cuộn kia (tương ứng cặp không chấm) &rArr; lấy dấu <strong>+M</strong>. Ngược lại (1 vào chấm, + ở không chấm) &rArr; lấy dấu <strong>&minus;M</strong>!
             </li>
             <li class="concept-item teal">
-              <strong>Biến áp lý tưởng:</strong> Khi ghép lý tưởng (<span class="mono">k = 1</span>) và <span class="mono">L₁, L₂ &rarr; &infin;</span> với tỉ số vòng <span class="mono">n = w₂/w₁ = &radic;(L₂/L₁)</span> hữu hạn:
-              <br /><span class="mono">u₂ = n&middot;u₁</span> &nbsp;|&nbsp; <span class="mono">i₂ = &minus;(1/n)&middot;i₁</span> (khi i₁, i₂ cùng vào cực chấm).
+              <strong>Biến áp lý tưởng:</strong> Khi ghép lý tưởng ($k = 1$) và $L_1, L_2 \to \infty$ với tỉ số vòng $n = \frac{w_2}{w_1} = \sqrt{\frac{L_2}{L_1}}$ hữu hạn:
+              <br />$u_2 = n\cdot u_1$ &nbsp;|&nbsp; $i_2 = -\frac{1}{n}\cdot i_1$ (khi i₁, i₂ cùng vào cực chấm).
             </li>
           </ul>
         </div>
@@ -1432,7 +1498,7 @@
             </div>
             <div class="analogy-card">
               <span class="analogy-tag" style="background:var(--primary-soft);color:var(--primary-dark);">Cuộn cảm L &harr; Xe tải chở nặng</span>
-              <p style="font-size:0.84rem;">Tốc độ xe tải là <strong><a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> i<sub>L</sub></strong>. Xe nặng có <strong>quán tính (m &harr; L)</strong>: đạp ga xe tăng tốc từ từ; còn nếu <em>phanh gấp</em> (ngắt điện đột ngột) sẽ tạo cú giật cực mạnh &mdash; đó là lý do rút phích cắm quạt/tủ lạnh hay <strong>tóe tia lửa điện</strong> (<span class="mono">u = L&middot;di/dt</span>)!</p>
+              <p style="font-size:0.84rem;">Tốc độ xe tải là <strong><a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> i<sub>L</sub></strong>. Xe nặng có <strong>quán tính (m &harr; L)</strong>: đạp ga xe tăng tốc từ từ; còn nếu <em>phanh gấp</em> (ngắt điện đột ngột) sẽ tạo cú giật cực mạnh &mdash; đó là lý do rút phích cắm quạt/tủ lạnh hay <strong>tóe tia lửa điện</strong> ($u = L\cdot \frac{di}{dt}$)!</p>
             </div>
             <div class="analogy-card">
               <span class="analogy-tag" style="background:var(--amber-soft);color:#b45309;">Nguồn phụ thuộc &amp; Biến áp &harr; Chân ga &amp; Líp xe đạp</span>
@@ -1513,43 +1579,43 @@
             <tr>
               <td><strong>Điện trở R</strong></td>
               <td>2 cực thụ động</td>
-              <td class="mono">u = R&middot;i &nbsp;|&nbsp; i = G&middot;u (G = 1/R)</td>
+              <td>$u = R\cdot i \;\big|\; i = G\cdot u (G = \frac{1}{R})$</td>
               <td>R = 0 &rArr; ngắn mạch (u = 0); R = &infin; &rArr; hở mạch (i = 0).</td>
             </tr>
             <tr>
               <td><strong>Điện dung C</strong></td>
               <td>2 cực thụ động</td>
-              <td class="mono">i = C&middot;du/dt &nbsp;|&nbsp; u(t) = (1/C)&int;i d&tau; + u(t₀)</td>
+              <td>$i = C\cdot \frac{du}{dt} \;\big|\; u(t) = \frac{1}{C}\int i d\tau + u(t_0)$</td>
               <td>Tích trữ trường điện (q = C&middot;u). Áp u(t) liên tục theo thời gian.</td>
             </tr>
             <tr>
               <td><strong>Điện cảm L</strong></td>
               <td>2 cực thụ động</td>
-              <td class="mono">u = L&middot;di/dt &nbsp;|&nbsp; i(t) = (1/L)&int;u d&tau; + i(t₀)</td>
+              <td>$u = L\cdot \frac{di}{dt} \;\big|\; i(t) = \frac{1}{L}\int u d\tau + i(t_0)$</td>
               <td>Tích trữ trường từ (&psi; = L&middot;i). Dòng i(t) liên tục theo thời gian.</td>
             </tr>
             <tr>
               <td><strong>Nguồn áp / dòng thực</strong></td>
               <td>2 cực tích cực</td>
-              <td class="mono">u = e &minus; R<sub>tr</sub>i &nbsp;|&nbsp; i = j &minus; G<sub>tr</sub>u</td>
+              <td>$u = e - R_{tr}i \;\big|\; i = j - G_{tr}u$</td>
               <td>Lý tưởng khi R<sub>tr</sub> = 0 (nguồn áp) hoặc R<sub>tr</sub> = &infin; (nguồn dòng).</td>
             </tr>
             <tr>
               <td><strong>4 Nguồn phụ thuộc</strong></td>
               <td>4 cực tích cực</td>
-              <td class="mono">VCCS: gu₁ | CCVS: ri₁ | VCVS: &alpha;u₁ | CCCS: &beta;i₁</td>
+              <td>$VCCS: gu_1 | CCVS: ri_1 | VCVS: \alpha u_1 | CCCS: \beta i_1$</td>
               <td>Đơn vị: g (S), r (&Omega;), &alpha; và &beta; không thứ nguyên.</td>
             </tr>
             <tr>
               <td><strong>Ghép Hỗ cảm</strong></td>
               <td>4 cực từ tính</td>
-              <td class="mono">u₁ = L₁di₁/dt &plusmn; Mdi₂/dt; k = M/&radic;(L₁L₂) &le; 1</td>
+              <td>$u_1 = L_1\frac{di_1}{dt} \pm M\frac{di_2}{dt}; k = \frac{M}{\sqrt{L_1 L_2}} \le 1$</td>
               <td>Dấu +M khi dòng vào chấm ở cuộn kia và cực (+) ở chấm cuộn này.</td>
             </tr>
             <tr>
               <td><strong>Biến áp lý tưởng</strong></td>
               <td>4 cực từ tính</td>
-              <td class="mono">u₂ = n&middot;u₁ &nbsp;|&nbsp; i₂ = &minus;(1/n)&middot;i₁ (n = w₂/w₁)</td>
+              <td>$u_2 = n\cdot u_1 \;\big|\; i_2 = -\frac{1}{n}\cdot i_1 (n = \frac{w_2}{w_1})$</td>
               <td>k = 1 và L₁, L₂ &rarr; &infin;; <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#bao-toan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">bảo toàn</a> <a href="chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất tức thời</a> (u₁i₁ + u₂i₂ = 0).</td>
             </tr>
           </tbody>
@@ -1598,9 +1664,9 @@
             <span class="exercise-diff">Vận dụng mô hình nguồn áp/dòng thực</span>
           </div>
           <p class="exercise-prompt">
-            Một kỹ sư đo kiểm tra bộ pin <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> mặt trời mini ở điều kiện ánh sáng ổn định: khi <strong>hở mạch</strong> đo được <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> đầu cực <span class="mono">u<sub>hm</sub> = 18 V</span>; khi nối vào tải thuần trở <span class="mono">R<sub>tải</sub> = 7 &Omega;</span> thì đo được <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> trên tải là <span class="mono">u = 14 V</span>.
-            <br />a) Xác định <a href="bo_tro/bo_tro_nguon_mach.html#suc-dien-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sức điện động</a> <span class="mono">e</span> và nội trở <span class="mono">R<sub>tr</sub></span> trong mô hình nguồn áp thực.
-            <br />b) Chuyển bộ pin này sang mô hình <strong>nguồn dòng thực</strong> tương đương (tìm <span class="mono">j</span> và điện dẫn <span class="mono">G<sub>tr</sub></span>).
+            Một kỹ sư đo kiểm tra bộ pin <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> mặt trời mini ở điều kiện ánh sáng ổn định: khi <strong>hở mạch</strong> đo được <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> đầu cực $u_{hm} = 18 V$; khi nối vào tải thuần trở $R_{\text{tải}} = 7 \,\Omega$ thì đo được <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> trên tải là $u = 14 V$.
+            <br />a) Xác định <a href="bo_tro/bo_tro_nguon_mach.html#suc-dien-dong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">sức điện động</a> $e$ và nội trở $R_{tr}$ trong mô hình nguồn áp thực.
+            <br />b) Chuyển bộ pin này sang mô hình <strong>nguồn dòng thực</strong> tương đương (tìm $j$ và điện dẫn $G_{tr}$).
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 120" aria-label="Sơ đồ bài tập 1">
@@ -1628,12 +1694,12 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>a) Tìm mô hình nguồn áp thực:</strong></p>
-            <p>&bull; Khi hở mạch (<span class="mono">i = 0</span>), phương trình nguồn áp thực cho <span class="mono">u<sub>hm</sub> = e &minus; R<sub>tr</sub>&middot;0 = e</span> &rArr; <strong>e = 18 V</strong>.</p>
-            <p>&bull; Khi nối tải <span class="mono">R<sub>tải</sub> = 7 &Omega;</span>, <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> qua tải là <span class="mono">i = u / R<sub>tải</sub> = 14 / 7 = 2 A</span>.</p>
-            <p>&bull; Áp dụng <span class="mono">u = e &minus; R<sub>tr</sub>&middot;i</span> &rArr; <span class="mono">14 = 18 &minus; R<sub>tr</sub>&middot;2</span> &rArr; <strong>R<sub>tr</sub> = 2 &Omega;</strong>.</p>
+            <p>&bull; Khi hở mạch ($i = 0$), phương trình nguồn áp thực cho $u_{hm} = e - R_{tr}\cdot 0 = e$ &rArr; <strong>e = 18 V</strong>.</p>
+            <p>&bull; Khi nối tải $R_{\text{tải}} = 7 \,\Omega$, <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> qua tải là $i = \frac{u}{R_{\text{tải}}} = \frac{14}{7} = 2 A$.</p>
+            <p>&bull; Áp dụng $u = e - R_{tr}\cdot i$ &rArr; $14 = 18 - R_{tr}\cdot 2$ &rArr; <strong>R<sub>tr</sub> = 2 &Omega;</strong>.</p>
             <p><strong>b) Quy đổi sang mô hình nguồn dòng thực:</strong></p>
-            <p>&bull; Điện dẫn trong: <span class="mono">G<sub>tr</sub> = 1 / R<sub>tr</sub> = 1 / 2 = 0.5 S</span>.</p>
-            <p>&bull; Khi ngắn mạch hai cực nguồn (<span class="mono">u = 0</span>), dòng nguồn dòng thực bằng dòng ngắn mạch: <span class="mono">j = e / R<sub>tr</sub> = 18 / 2 = 9 A</span>. Kiểm tra lại với tải <span class="mono">u = 14 V</span>: <span class="mono">i = j &minus; G<sub>tr</sub>u = 9 &minus; 0.5&times;14 = 2 A</span> (chính xác!).</p>
+            <p>&bull; Điện dẫn trong: $G_{tr} = \frac{1}{R_{tr}} = \frac{1}{2} = 0.5\,\text{S}$.</p>
+            <p>&bull; Khi ngắn mạch hai cực nguồn ($u = 0$), dòng nguồn dòng thực bằng dòng ngắn mạch: $j = \frac{e}{R_{tr}} = \frac{18}{2} = 9\,\text{A}$. Kiểm tra lại với tải $u = 14 V$: $i = j - G_{tr}u = 9 - 0.5\times 14 = 2 A$ (chính xác!).</p>
           </div>
         </article>
 
@@ -1644,10 +1710,10 @@
             <span class="exercise-diff">Xung nạp siêu tụ điện</span>
           </div>
           <p class="exercise-prompt">
-            Một tụ điện có điện dung <span class="mono">C = 0.25 F</span> mang <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu tại <span class="mono">t₀ = 0</span> là <span class="mono">u(0) = 2 V</span>. Người ta nạp tụ bằng một <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> dạng xung chữ nhật:
-            <br />&bull; Trong khoảng <span class="mono">0 &le; t &lt; 2 s</span>: <span class="mono">i(t) = +1.5 A</span>.
-            <br />&bull; Trong khoảng <span class="mono">2 &le; t &le; 5 s</span>: <span class="mono">i(t) = &minus;0.5 A</span>.
-            <br />Hãy tìm biểu thức <span class="mono">u(t)</span> trên từng đoạn thời gian và tính <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> <span class="mono">u(5 s)</span>.
+            Một tụ điện có điện dung $C = 0.25 F$ mang <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ban đầu tại $t_0 = 0$ là $u(0) = 2 V$. Người ta nạp tụ bằng một <a href="chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện</a> dạng xung chữ nhật:
+            <br />&bull; Trong khoảng $0 \le t < 2 s$: $i(t) = +1.5 A$.
+            <br />&bull; Trong khoảng $2 \le t \le 5 s$: $i(t) = -0.5 A$.
+            <br />Hãy tìm biểu thức $u(t)$ trên từng đoạn thời gian và tính <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> $u(5 s)$.
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 120" aria-label="Đồ thị dòng nạp tụ bài tập 2">
@@ -1664,12 +1730,12 @@
           </div>
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
-            <p>Áp dụng công thức <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> cho phần tử điện dung <span class="mono">u(t) = (1/C)&int;<sub>t₀</sub><sup>t</sup> i(&tau;)d&tau; + u(t₀)</span> với <span class="mono">1/C = 1 / 0.25 = 4 F⁻¹</span>:</p>
-            <p>&bull; <strong>Đoạn 1 (0 &le; t &le; 2 s):</strong> <span class="mono">u(t) = 4 &int;<sub>0</sub><sup>t</sup> 1.5 d&tau; + 2 = 6t + 2 (V)</span>.</p>
-            <p>Tại thời điểm chuyển tiếp <span class="mono">t = 2 s</span> (áp tụ liên tục): <span class="mono">u(2) = 6(2) + 2 = 14 V</span>.</p>
-            <p>&bull; <strong>Đoạn 2 (2 &le; t &le; 5 s):</strong> Lấy mốc mới <span class="mono">t₀ = 2 s</span> với <span class="mono">u(2) = 14 V</span>:
-            <br /><span class="mono">u(t) = 4 &int;<sub>2</sub><sup>t</sup> (&minus;0.5) d&tau; + 14 = &minus;2(t &minus; 2) + 14 = &minus;2t + 18 (V)</span>.</p>
-            <p>&bull; Tại <span class="mono">t = 5 s</span>: <strong>u(5) = &minus;2(5) + 18 = 8 V</strong>.</p>
+            <p>Áp dụng công thức <a href="bo_tro/bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> cho phần tử điện dung $u(t) = \frac{1}{C}\int_{t_0}^{t} i(\tau )d\tau + u(t_0)$ với $\frac{1}{C} = \frac{1}{0.25} = 4 F^{-1}$:</p>
+            <p>&bull; <strong>Đoạn 1 (0 &le; t &le; 2 s):</strong> $u(t) = 4 \int_{0}^{t} 1.5 d\tau + 2 = 6t + 2 (V)$.</p>
+            <p>Tại thời điểm chuyển tiếp $t = 2 s$ (áp tụ liên tục): $u(2) = 6(2) + 2 = 14 V$.</p>
+            <p>&bull; <strong>Đoạn 2 (2 &le; t &le; 5 s):</strong> Lấy mốc mới $t_0 = 2 s$ với $u(2) = 14 V$:
+            <br />$u(t) = 4 \int_{2}^{t} (-0.5) d\tau + 14 = -2(t - 2) + 14 = -2t + 18 (V)$.</p>
+            <p>&bull; Tại $t = 5 s$: <strong>u(5) = &minus;2(5) + 18 = 8 V</strong>.</p>
           </div>
         </article>
 
@@ -1680,8 +1746,8 @@
             <span class="exercise-diff">Phân tích mạch khuếch đại CCVS</span>
           </div>
           <p class="exercise-prompt">
-            Cho mạch cảm biến gồm nguồn áp độc lập <span class="mono">e = 10 V</span> nối tiếp điện trở ngõ vào <span class="mono">R₁ = 5 &Omega;</span> tạo ra dòng <span class="mono">i₁</span>. Dòng <span class="mono">i₁</span> điều khiển một nguồn áp phụ thuộc dòng (CCVS) có giá trị <span class="mono">u<sub>dep</sub> = r&middot;i₁</span> (với <span class="mono">r = 12 &Omega;</span>) cấp cho điện trở tải <span class="mono">R₂ = 8 &Omega;</span> nối tiếp với điện trở <span class="mono">R₃ = 4 &Omega;</span>.
-            <br />Tính dòng <span class="mono">i₁</span>, <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> nguồn phụ thuộc <span class="mono">u<sub>dep</sub></span> và <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> <span class="mono">u<sub>ra</sub></span> trên tải <span class="mono">R₂</span>.
+            Cho mạch cảm biến gồm nguồn áp độc lập $e = 10 V$ nối tiếp điện trở ngõ vào $R_1 = 5 \,\Omega$ tạo ra dòng $i_1$. Dòng $i_1$ điều khiển một nguồn áp phụ thuộc dòng (CCVS) có giá trị $u_{dep} = r\cdot i_1$ (với $r = 12 \,\Omega$) cấp cho điện trở tải $R_2 = 8 \,\Omega$ nối tiếp với điện trở $R_3 = 4 \,\Omega$.
+            <br />Tính dòng $i_1$, <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> nguồn phụ thuộc $u_{dep}$ và <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> $u_{ra}$ trên tải $R_2$.
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 120" aria-label="Sơ đồ mạch nguồn phụ thuộc bài tập 3">
@@ -1722,9 +1788,9 @@
           </div>
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
-            <p>1. <strong>Ở vòng điều khiển (bên trái):</strong> Áp nguồn <span class="mono">e = 10 V</span> đặt hoàn toàn lên <span class="mono">R₁ = 5 &Omega;</span>, nên <span class="mono">i₁ = 10 / 5 = 2 A</span>.</p>
-            <p>2. <strong><a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> nguồn phụ thuộc (CCVS):</strong> <span class="mono">u<sub>dep</sub> = r&middot;i₁ = 12 &times; 2 = 24 V</span>.</p>
-            <p>3. <strong>Ở vòng ngõ ra (bên phải):</strong> <span class="mono">R₂</span> và <span class="mono">R₃</span> mắc nối tiếp nên dòng ngõ ra là <span class="mono">i₂ = u<sub>dep</sub> / (R₂ + R₃) = 24 / (8 + 4) = 2 A</span>.</p>
+            <p>1. <strong>Ở vòng điều khiển (bên trái):</strong> Áp nguồn $e = 10 V$ đặt hoàn toàn lên $R_1 = 5 \,\Omega$, nên $i_1 = \frac{10}{5} = 2\,\text{A}$.</p>
+            <p>2. <strong><a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> nguồn phụ thuộc (CCVS):</strong> $u_{dep} = r\cdot i_1 = 12 \times 2 = 24 V$.</p>
+            <p>3. <strong>Ở vòng ngõ ra (bên phải):</strong> $R_2$ và $R_3$ mắc nối tiếp nên dòng ngõ ra là $i_2 = \frac{u_{\text{dep}}}{R_2 + R_3} = \frac{24}{8 + 4} = 2\,\text{A}$.</p>
             <p>4. <strong><a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện áp</a> ngõ ra trên tải R₂:</strong> <strong>u<sub>ra</sub> = i₂ &middot; R₂ = 2 &times; 8 = 16 V</strong> (tăng 1.6 lần so với tín hiệu vào 10 V!).</p>
           </div>
         </article>
@@ -1736,9 +1802,9 @@
             <span class="exercise-diff">Hệ thống sạc không dây</span>
           </div>
           <p class="exercise-prompt">
-            Hai cuộn dây của bộ sạc không dây có <span class="mono">L₁ = 40 mH</span>, <span class="mono">L₂ = 90 mH</span> và hệ số ghép <span class="mono">k = 0.75</span>. Dấu chấm (&bullet;) đặt ở cực <strong>trên (1)</strong> của cuộn 1 và cực <strong>dưới (2')</strong> của cuộn 2. Chọn cực tính <span class="mono">(+)</span> của <span class="mono">u₁, u₂</span> đều ở phía trên; dòng <span class="mono">i₁</span> đi vào cực trên (1), dòng <span class="mono">i₂</span> đi vào cực trên (2).
-            <br />a) Tính hệ số hỗ cảm <span class="mono">M</span>.
-            <br />b) Viết hệ phương trình <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> <span class="mono">u₁(t), u₂(t)</span> đúng dấu. Tại thời điểm tốc độ biến thiên dòng là <span class="mono">di₁/dt = +100 A/s</span> và <span class="mono">di₂/dt = +40 A/s</span>, tính giá trị <span class="mono">u₁</span> và <span class="mono">u₂</span>.
+            Hai cuộn dây của bộ sạc không dây có $L_1 = 40 mH$, $L_2 = 90 mH$ và hệ số ghép $k = 0.75$. Dấu chấm (&bullet;) đặt ở cực <strong>trên (1)</strong> của cuộn 1 và cực <strong>dưới (2')</strong> của cuộn 2. Chọn cực tính $(+)$ của $u_1, u_2$ đều ở phía trên; dòng $i_1$ đi vào cực trên (1), dòng $i_2$ đi vào cực trên (2).
+            <br />a) Tính hệ số hỗ cảm $M$.
+            <br />b) Viết hệ phương trình <a href="chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> $u_1(t), u_2(t)$ đúng dấu. Tại thời điểm tốc độ biến thiên dòng là $\frac{di_1}{dt} = +100 A/s$ và $\frac{di_2}{dt} = +40 A/s$, tính giá trị $u_1$ và $u_2$.
           </p>
           <div class="exercise-svg">
             <svg viewBox="0 0 440 125" aria-label="Sơ đồ hai cuộn dây hỗ cảm bài tập 4">
@@ -1779,11 +1845,11 @@
           <button class="solution-toggle" onclick="toggleSol(this)">Xem lời giải chi tiết</button>
           <div class="solution-box">
             <p><strong>a) Tính hệ số hỗ cảm M:</strong></p>
-            <p><span class="mono">M = k &middot; &radic;(L₁ &middot; L₂) = 0.75 &times; &radic;(40 &times; 90) = 0.75 &times; 60 = 45 mH = 0.045 H</span>.</p>
+            <p>$M = k \cdot \sqrt{L_1 \cdot L_2} = 0.75 \times \sqrt{40 \times 90} = 0.75 \times 60 = 45 mH = 0.045 H$.</p>
             <p><strong>b) Xác định dấu &plusmn;M và tính u₁, u₂:</strong></p>
-            <p>&bull; Ở cuộn 1: <span class="mono">i₁</span> vào cực có chấm (1), nhưng ở cuộn 2 cực (+) lại nằm ở cực <em>không có chấm</em> (2) &rArr; thành phần hỗ cảm ở cuộn 2 mang dấu <strong>&minus;M</strong>.</p>
-            <p>&bull; Ở cuộn 2: <span class="mono">i₂</span> vào cực <em>không có chấm</em> (2), còn ở cuộn 1 cực (+) lại nằm ở cực <em>có chấm</em> (1) &rArr; thành phần hỗ cảm ở cuộn 1 cũng mang dấu <strong>&minus;M</strong>.</p>
-            <p>&bull; Vậy hệ phương trình là: <span class="mono">u₁ = L₁(di₁/dt) &minus; M(di₂/dt)</span> và <span class="mono">u₂ = L₂(di₂/dt) &minus; M(di₁/dt)</span>.</p>
+            <p>&bull; Ở cuộn 1: $i_1$ vào cực có chấm (1), nhưng ở cuộn 2 cực (+) lại nằm ở cực <em>không có chấm</em> (2) &rArr; thành phần hỗ cảm ở cuộn 2 mang dấu <strong>&minus;M</strong>.</p>
+            <p>&bull; Ở cuộn 2: $i_2$ vào cực <em>không có chấm</em> (2), còn ở cuộn 1 cực (+) lại nằm ở cực <em>có chấm</em> (1) &rArr; thành phần hỗ cảm ở cuộn 1 cũng mang dấu <strong>&minus;M</strong>.</p>
+            <p>&bull; Vậy hệ phương trình là: $u_1 = L_1(\frac{di_1}{dt}) - M(\frac{di_2}{dt})$ và $u_2 = L_2(\frac{di_2}{dt}) - M(\frac{di_1}{dt})$.</p>
             <p>&bull; Thay số (đổi sang Henry):
             <br /><strong>u₁ = 0.04&times;100 &minus; 0.045&times;40 = 4.0 &minus; 1.8 = +2.2 V</strong>
             <br /><strong>u₂ = 0.09&times;40 &minus; 0.045&times;100 = 3.6 &minus; 4.5 = &minus;0.9 V</strong></p>

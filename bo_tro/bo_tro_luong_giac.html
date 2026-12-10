@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -612,7 +631,56 @@
     @keyframes gocPulse {
       0%, 100% { box-shadow: none; }
       20%, 60% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.35); border-radius: 12px; }
-    }  </style>
+    }  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -718,29 +786,27 @@
         <h3><span class="tag-dot"></span> 1. Bản chất hình học của sin(&theta;) và cos(&theta;)</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong>Điểm quay &amp; Hình chiếu:</strong> Khi một bán kính dài <span class="mono">U<sub>m</sub></span> quay ngược chiều kim đồng hồ tạo với trục hoành góc <span class="mono">&theta; = &omega;t + &varphi;</span>, tọa độ của đầu mút <a href="bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector</a> chính là:
-            <br />&bull; Hình chiếu lên trục <strong>tung (đứng)</strong> = <span class="mono">U<sub>m</sub> &middot; sin(&omega;t + &varphi;)</span>
-            <br />&bull; Hình chiếu lên trục <strong>hoành (ngang)</strong> = <span class="mono">U<sub>m</sub> &middot; cos(&omega;t + &varphi;)</span>
+            <strong>Điểm quay &amp; Hình chiếu:</strong> Khi một bán kính dài $U_{m}$ quay ngược chiều kim đồng hồ tạo với trục hoành góc $\theta = \omega t + \varphi$, tọa độ của đầu mút <a href="bo_tro_so_phuc.html#phan-phasor" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">vector</a> chính là:
+            <br />&bull; Hình chiếu lên trục <strong>tung (đứng)</strong> = $U_{m} \cdot \sin(\omega t + \varphi )$
+            <br />&bull; Hình chiếu lên trục <strong>hoành (ngang)</strong> = $U_{m} \cdot \cos(\omega t + \varphi )$
           </li>
           <li class="concept-item teal" id="phan-song-sin">
             <strong>Tần số góc &omega;, Tần số f và Chu kỳ T:</strong>
-            <br />&bull; <strong>Chu kỳ <span class="mono">T</span> (giây):</strong> Thời gian kim quay hết đúng 1 vòng (<span class="mono">2&pi; rad = 360&deg;</span>).
-            <br />&bull; <strong>Tần số <span class="mono">f = 1/T</span> (Hz):</strong> Số vòng quay được trong mỗi giây. Điện lưới Việt Nam là <span class="mono">50 Hz</span> (50 vòng/giây!).
-            <br />&bull; <strong>Tần số góc <span class="mono">&omega; = 2&pi;f = 2&pi;/T</span> (rad/s):</strong> Tốc độ góc kim quay nhanh hay chậm.
+            <br />&bull; <strong>Chu kỳ $T$ (giây):</strong> Thời gian kim quay hết đúng 1 vòng ($2\pi rad = 360^\circ$).
+            <br />&bull; <strong>Tần số $f = \frac{1}{T}$ (Hz):</strong> Số vòng quay được trong mỗi giây. Điện lưới Việt Nam là $50 Hz$ (50 vòng/giây!).
+            <br />&bull; <strong>Tần số góc $\omega = 2\pi f = \frac{2\pi}{T}$ (rad/s):</strong> Tốc độ góc kim quay nhanh hay chậm.
           </li>
         </ul>
         <div class="formula-box">
-          <span class="formula-chip">&omega; = 2&pi;f = 2&pi;/T</span>
-          <span class="formula-chip">U<sub>rms</sub> = U<sub>m</sub> / &radic;2</span>
-          <span class="formula-chip">sin(&theta;) = cos(&theta; &minus; 90&deg;)</span>
-        </div>
+            <div class="formula-chip">$$\omega = 2\pi f = \frac{2\pi}{T} \qquad U_{\text{rms}} = \frac{U_m}{\sqrt{2}} \qquad \sin(\theta ) = \cos(\theta - 90^\circ)$$</div>
+          </div>
       </article>
 
       <article class="card" id="phan-goc-pha">
         <h3><span class="tag-dot" style="background:var(--amber);"></span> 2. Góc pha &varphi; &amp; Ý nghĩa Sớm pha – Trễ pha</h3>
         <ul class="concept-list">
           <li class="concept-item amber">
-            <strong>Pha ban đầu &varphi;:</strong> Là góc xuất phát của kim quay tại đúng thời điểm bấm giờ <span class="mono">t = 0</span>. Nếu &varphi; &gt; 0, kim đã đứng trước mốc ngang nên đỉnh sóng xuất hiện sớm hơn!
+            <strong>Pha ban đầu &varphi;:</strong> Là góc xuất phát của kim quay tại đúng thời điểm bấm giờ $t = 0$. Nếu &varphi; &gt; 0, kim đã đứng trước mốc ngang nên đỉnh sóng xuất hiện sớm hơn!
           </li>
           <li class="concept-item violet">
             <strong>Độ lệch pha &Delta;&varphi; = &varphi;<sub>u</sub> &minus; &varphi;<sub>i</sub>:</strong>
@@ -750,12 +816,10 @@
           </li>
         </ul>
         <div class="formula-box">
-          <span class="formula-chip">R: &Delta;&varphi; = 0&deg;</span>
-          <span class="formula-chip">L: u sớm i 90&deg;</span>
-          <span class="formula-chip">C: i sớm u 90&deg;</span>
-        </div>
+            <div class="formula-chip">$$R: \Delta \varphi = 0^\circ \qquad L: u sớm i 90^\circ \qquad C: i sớm u 90^\circ$$</div>
+          </div>
         <div class="std-box">
-          <strong>Lưu ý chuẩn hóa kiến thức (<a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> vs <a href="quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a>/<a href="quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a>):</strong> Tài liệu chuẩn Mỹ (<a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>) thường viết biểu thức hình sin theo hàm <strong>cosin</strong> (<span class="mono">u = U_m cos(&omega;t + &varphi;)</span>), trong khi tài liệu <a href="quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a>/<a href="quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a> truyền thống hay viết theo <strong>sin</strong> (<span class="mono">u = U_m sin(&omega;t + &psi;)</span>). Luôn nhớ <span class="mono">sin(&theta;) = cos(&theta; &minus; 90&deg;)</span> — độ lệch pha tương đối <span class="mono">&Delta;&varphi; = &varphi;<sub>u</sub> &minus; &varphi;<sub>i</sub></span> thì hoàn toàn bất biến ở mọi quy chuẩn!
+          <strong>Lưu ý chuẩn hóa kiến thức (<a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> vs <a href="quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a>/<a href="quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a>):</strong> Tài liệu chuẩn Mỹ (<a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a>) thường viết biểu thức hình sin theo hàm <strong>cosin</strong> ($u = U_m \cos(\omega t + \varphi )$), trong khi tài liệu <a href="quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a>/<a href="quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a> truyền thống hay viết theo <strong>sin</strong> ($u = U_m \sin(\omega t + \psi )$). Luôn nhớ $\sin(\theta ) = \cos(\theta - 90^\circ)$ — độ lệch pha tương đối $\Delta \varphi = \varphi _{u} - \varphi _{i}$ thì hoàn toàn bất biến ở mọi quy chuẩn!
         </div>
       </article>
     </div>
@@ -775,28 +839,28 @@
           </thead>
           <tbody>
             <tr>
-              <td class="mono">0&deg;</td>
-              <td class="mono">0</td>
+              <td>$0^\circ$</td>
+              <td>$0$</td>
               <td>Hai kim chập làm một, hai đỉnh sóng trùng khớp</td>
-              <td>Cùng pha: Tải thuần trở R hoặc mạch đạt <a href="bo_tro_nang_luong_vat_ly.html#cong-huong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cộng hưởng</a> (<span class="mono">&cos;&varphi; = 1</span>).</td>
+              <td>Cùng pha: Tải thuần trở R hoặc mạch đạt <a href="bo_tro_nang_luong_vat_ly.html#cong-huong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">cộng hưởng</a> ($\cos \varphi = 1$).</td>
             </tr>
             <tr>
-              <td class="mono">+90&deg;</td>
-              <td class="mono">+&pi;/2</td>
+              <td>$+90^\circ$</td>
+              <td>$+\frac{\pi}{2}$</td>
               <td>Kim u đi trước kim i một góc vuông</td>
               <td>Thuần cảm L: Khi dòng i qua 0, tốc độ biến thiên di/dt lớn nhất nên u đạt đỉnh!</td>
             </tr>
             <tr>
-              <td class="mono">-90&deg;</td>
-              <td class="mono">-&pi;/2</td>
+              <td>$-90^\circ$</td>
+              <td>$-\frac{\pi}{2}$</td>
               <td>Kim i đi trước kim u một góc vuông</td>
-              <td>Thuần dung C: Dòng nạp cực đại lúc tụ chưa có <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> (<span class="mono">u<sub>C</sub> = 0</span>).</td>
+              <td>Thuần dung C: Dòng nạp cực đại lúc tụ chưa có <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> ($u_{C} = 0$).</td>
             </tr>
             <tr>
-              <td class="mono">&plusmn;180&deg;</td>
-              <td class="mono">&plusmn;&pi;</td>
+              <td>$\pm 180^\circ$</td>
+              <td>$\pm \pi$</td>
               <td>Hai kim đối xứng qua tâm, một lên đỉnh thì một xuống đáy</td>
-              <td>Ngược pha hoàn toàn: Gặp ở <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> hai đầu L và C khi <span class="mono">X<sub>L</sub></span> và <span class="mono">X<sub>C</sub></span> triệt tiêu nhau.</td>
+              <td>Ngược pha hoàn toàn: Gặp ở <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> hai đầu L và C khi $X_{L}$ và $X_{C}$ triệt tiêu nhau.</td>
             </tr>
           </tbody>
         </table>
@@ -814,7 +878,7 @@
           <button class="quiz-opt" data-correct="false">C. Không thay đổi</button>
         </div>
         <div class="quiz-card">
-          <p>Câu 2: Trên mặt đồng hồ lượng giác quay ngược chiều kim đồng hồ, <span class="mono">u(t) = 10sin(&omega;t + 30&deg;)</span> và <span class="mono">i(t) = 5sin(&omega;t &minus; 30&deg;)</span>. Nhận xét nào đúng?</p>
+          <p>Câu 2: Trên mặt đồng hồ lượng giác quay ngược chiều kim đồng hồ, $u(t) = 10\sin(\omega t + 30^\circ)$ và $i(t) = 5\sin(\omega t - 30^\circ)$. Nhận xét nào đúng?</p>
           <button class="quiz-opt" data-correct="true">A. u sớm pha hơn i một góc 60&deg; (tính chất cảm kháng)</button>
           <button class="quiz-opt" data-correct="false">B. i sớm pha hơn u một góc 60&deg;</button>
           <button class="quiz-opt" data-correct="false">C. Hai sóng ngược pha nhau</button>

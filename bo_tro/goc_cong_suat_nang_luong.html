@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
@@ -60,6 +79,55 @@
     .concept-item { background: var(--surface-soft); border-left: 4px solid var(--red); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 0.75rem 0.95rem; font-size: 0.89rem; }
     .concept-item.amber { border-left-color: var(--amber); }
     .std-box { margin-top: 0.85rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-md); background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--violet); color: #4c1d95; font-size: 0.84rem; }
+  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -89,7 +157,7 @@
       <div class="hero-kicker">Tầng 1: Gốc Rễ Tri thức Nhân loại (First Principles) &bull; James Watt (1782) &ndash; James Joule (1841)</div>
       <h2>Vì sao p(t) = u(t)&middot;i(t) và P = U&middot;I&middot;cos&varphi;? Truy nguyên từ Công suất Cơ học P = A/t!</h2>
       <p>
-        Công suất không phải phép nhân ngẫu nhiên! Xuất phát từ định nghĩa nguyên thủy của James Watt về tốc độ sinh công <strong><span class="mono">P = dA/dt</span></strong>, chỉ cần thế <span class="mono">dA = u&middot;dq</span> (định nghĩa điện áp) ta khử được biến điện tích <span class="mono">dq</span> và thu ngay phép biến đổi kinh điển: <strong><span class="mono">p = (dA/dq)&middot;(dq/dt) = u&middot;i</span></strong>!
+        Công suất không phải phép nhân ngẫu nhiên! Xuất phát từ định nghĩa nguyên thủy của James Watt về tốc độ sinh công <strong>$P = \frac{dA}{dt}$</strong>, chỉ cần thế $dA = u\cdot dq$ (định nghĩa điện áp) ta khử được biến điện tích $dq$ và thu ngay phép biến đổi kinh điển: <strong>$p = (\frac{dA}{dq})\cdot (\frac{dq}{dt}) = u\cdot i$</strong>!
       </p>
     </section>
 
@@ -105,7 +173,7 @@
         <div>
           <button class="btn-action primary" id="pwPlayBtn">Tạm dừng</button>
         </div>
-        <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">Kéo góc lệch pha &varphi; tới 90&deg; để thấy P_avg = UI&middot;cos(90&deg;) = 0 (năng lượng chạy đi rồi trả về hết!)</span>
+        <span style="font-size:0.82rem;color:var(--text-muted);">Kéo góc lệch pha $\varphi$ tới $90^\circ$ để thấy $P_{\text{avg}} = UI\cos(90^\circ) = 0$ (năng lượng chạy đi rồi trả về hết!)</span>
       </div>
       <div class="slider-grid">
         <div class="slider-item">
@@ -182,17 +250,17 @@
         <h3>1. Nguồn gốc Lịch sử (Watt &amp; Joule)</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong>Mã lực &rarr; Watt:</strong> Để bán máy hơi nước, James Watt đo tốc độ ngựa kéo nặng (công A chia thời gian t). Đơn vị Watt ra đời: <span class="mono">1 W = 1 J/s</span>.
+            <strong>Mã lực &rarr; Watt:</strong> Để bán máy hơi nước, James Watt đo tốc độ ngựa kéo nặng (công A chia thời gian t). Đơn vị Watt ra đời: $1 W = 1 J/s$.
           </li>
           <li class="concept-item amber">
-            <strong>Tương đương Nhiệt – Điện (Joule, 1841):</strong> James Prescott Joule chứng minh dòng điện sinh nhiệt lượng tỉ lệ đúng bằng <span class="mono">R&middot;I&sup2;&middot;t</span>, đặt nền móng cho Định luật Bảo toàn Năng lượng giữa cơ, nhiệt và điện!
+            <strong>Tương đương Nhiệt – Điện (Joule, 1841):</strong> James Prescott Joule chứng minh dòng điện sinh nhiệt lượng tỉ lệ đúng bằng $R\cdot I^2\cdot t$, đặt nền móng cho Định luật Bảo toàn Năng lượng giữa cơ, nhiệt và điện!
           </li>
         </ul>
       </article>
       <article class="card">
         <h3>2. Ý nghĩa của cos(&varphi;) trong P = U&middot;I&middot;cos(&varphi;)</h3>
         <div class="std-box" style="margin-top:0;">
-          <strong>Lưu ý chuẩn hóa kiến thức (IEEE / IEC 60027):</strong> Trong mạch xoay chiều, biên độ <span class="mono">U<sub>m</sub> = &radic;2&middot;U</span> và <span class="mono">I<sub>m</sub> = &radic;2&middot;I</span>, nên <span class="mono">&frac12;&middot;U<sub>m</sub>&middot;I<sub>m</sub> = U&middot;I</span>. Công thức chuẩn cho công suất trung bình (Active Power) là <span class="mono">P = U&middot;I&middot;cos&varphi;</span> (Watt), còn phần dao động mượn–trả không sinh công là Công suất phản kháng <span class="mono">Q = U&middot;I&middot;sin&varphi;</span> (var)!
+          <strong>Lưu ý chuẩn hóa kiến thức (IEEE / IEC 60027):</strong> Trong mạch xoay chiều, biên độ $U_{m} = \sqrt{2}\cdot U$ và $I_{m} = \sqrt{2}\cdot I$, nên $\frac{1}{2}\cdot U_{m}\cdot I_{m} = U\cdot I$. Công thức chuẩn cho công suất trung bình (Active Power) là $P = U\cdot I\cdot \cos\varphi$ (Watt), còn phần dao động mượn–trả không sinh công là Công suất phản kháng $Q = U\cdot I\cdot \sin\varphi$ (var)!
         </div>
       </article>
     </div>

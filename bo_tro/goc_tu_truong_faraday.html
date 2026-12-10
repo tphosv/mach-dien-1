@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
@@ -56,6 +75,55 @@
     .slider-item input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
     .readout-bar { margin-top: 0.85rem; padding: 0.78rem 1rem; border-radius: 10px; background: var(--primary-soft); border: 1px solid #bfdbfe; font-size: 0.86rem; color: #1e3a8a; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; justify-content: space-between; }
     .std-box { margin-top: 0.85rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-md); background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--violet); color: #4c1d95; font-size: 0.84rem; }
+  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -85,7 +153,7 @@
       <div class="hero-kicker">Tầng 1: Định luật Cảm ứng Điện từ &bull; Michael Faraday (1831) &ndash; Heinrich Lenz (1834) &ndash; Maxwell (1865)</div>
       <h2>Từ Thí nghiệm Đưa Nam châm qua Cuộn dây đến u<sub>L</sub> = L&middot;di/dt, Hỗ cảm M &amp; Sóng Đường dây</h2>
       <p>
-        Năm 1831, Michael Faraday khám phá ra rằng chỉ cần <strong>Từ thông &Phi; xuyên qua vòng dây thay đổi theo thời gian</strong> là lập tức xuất hiện điện áp cảm ứng <span class="mono">e = &minus;d&Phi;/dt</span>. Khi chính dòng điện <span class="mono">i(t)</span> tự tạo ra từ thông <span class="mono">&psi; = L&middot;i</span> móc vòng qua chính nó, định luật Faraday biến ngay thành phương trình cuộn cảm <strong><span class="mono">u<sub>L</sub> = L&middot;di/dt</span></strong>!
+        Năm 1831, Michael Faraday khám phá ra rằng chỉ cần <strong>Từ thông &Phi; xuyên qua vòng dây thay đổi theo thời gian</strong> là lập tức xuất hiện điện áp cảm ứng $e = -\frac{d\Phi}{dt}$. Khi chính dòng điện $i(t)$ tự tạo ra từ thông $\psi = L\cdot i$ móc vòng qua chính nó, định luật Faraday biến ngay thành phương trình cuộn cảm <strong>$u_{L} = L\cdot \frac{di}{dt}$</strong>!
       </p>
     </section>
 
@@ -101,7 +169,7 @@
         <div>
           <button class="btn-action primary" id="farPlayBtn">Tạm dừng nam châm</button>
         </div>
-        <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">Kéo tốc độ f cao lên &rarr; |d&Phi;/dt| tăng vọt &rarr; điện áp cảm ứng cực đại!</span>
+        <span style="font-size:0.82rem;color:var(--text-muted);">Kéo tốc độ $f$ cao lên &rarr; $\left|\frac{d\Phi}{dt}\right|$ tăng vọt &rarr; điện áp cảm ứng cực đại!</span>
       </div>
       <div class="slider-grid">
         <div class="slider-item">
@@ -161,7 +229,7 @@
         </svg>
       </div>
       <div class="std-box">
-        <strong>Lưu ý chuẩn hóa kiến thức (Faraday vs Passive Sign Convention):</strong> Dấu trừ trong <span class="mono">e = &minus;d&Phi;/dt</span> biểu thị sức điện động cảm ứng chống lại nguyên nhân sinh ra nó (Định luật Lenz), còn điện áp hai đầu cuộn cảm trong quy ước thụ động IEEE / IEC là <span class="mono">u<sub>L</sub> = &minus;e = +L&middot;di/dt</span>.
+        <strong>Lưu ý chuẩn hóa kiến thức (Faraday vs Passive Sign Convention):</strong> Dấu trừ trong $e = -\frac{d\Phi}{dt}$ biểu thị sức điện động cảm ứng chống lại nguyên nhân sinh ra nó (Định luật Lenz), còn điện áp hai đầu cuộn cảm trong quy ước thụ động IEEE / IEC là $u_{L} = -e = +L\cdot \frac{di}{dt}$.
       </div>
     </section>
   </main>

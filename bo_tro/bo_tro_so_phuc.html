@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -507,6 +526,55 @@
     details.proof-chain summary { cursor: pointer; font-weight: 700; color: #92400e; list-style: none; }
     details.proof-chain summary::-webkit-details-marker { display: none; }
     details.proof-chain .proof-steps { margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed #fcd34d; display: flex; flex-direction: column; gap: 0.35rem; }
+  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -542,7 +610,7 @@
       <div class="hero-kicker">Kho Bài giảng Bổ trợ Trực quan Động &bull; Nền tảng #2</div>
       <h2>Số ảo j là Phép Xoay 90&deg; — Vũ khí biến Vi Tích Phân thành Đại số</h2>
       <p>
-        Quên đi định nghĩa khô khan "số không có thật". Trên mặt phẳng phức, số ảo <strong>j</strong> thực chất là một <strong>toán tử xoay ngược chiều kim đồng hồ 90&deg;</strong>! Nhờ công thức Euler <span class="mono">e<sup>j&varphi;</sup> = cos&varphi; + j&middot;sin&varphi;</span>, mọi sóng xoay chiều và phép <a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm</a>/<a href="bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> phức tạp biến thành cộng trừ nhân chia vector quay (Phasor) cực kỳ gọn nhẹ.
+        Quên đi định nghĩa khô khan "số không có thật". Trên mặt phẳng phức, số ảo <strong>j</strong> thực chất là một <strong>toán tử xoay ngược chiều kim đồng hồ 90&deg;</strong>! Nhờ công thức Euler $e^{j\varphi } = \cos\varphi + j\cdot \sin\varphi$, mọi sóng xoay chiều và phép <a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm</a>/<a href="bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">tích phân</a> phức tạp biến thành cộng trừ nhân chia vector quay (Phasor) cực kỳ gọn nhẹ.
       </p>
       <div class="quick-anchors">
         <a href="#mo-phong-phuc" class="anchor-pill">Hoạt hình Xoay 90&deg; &amp; Phasor</a>
@@ -600,10 +668,10 @@
         <h3><span class="tag-dot"></span> 1. Tại sao nhân với j lại xoay đúng 90&deg;?</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong>Ký hiệu riêng của Kỹ thuật Điện:</strong> Toán học dùng chữ <span class="mono">i</span> cho <span class="mono">&radic;-1</span>, nhưng Kỹ thuật Điện đã dùng <span class="mono">i</span> cho <strong><a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện tức thời</a></strong> nên dùng chữ <span class="mono">j</span> (<span class="mono">j&sup2; = &minus;1</span>).
+            <strong>Ký hiệu riêng của Kỹ thuật Điện:</strong> Toán học dùng chữ $i$ cho $\sqrt{-1}$, nhưng Kỹ thuật Điện đã dùng $i$ cho <strong><a href="../chuong1_bai1.html#goc-dong-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">dòng điện tức thời</a></strong> nên dùng chữ $j$ ($j^2 = -1$).
           </li>
           <li class="concept-item blue" id="phan-mat-phang-phuc">
-            <strong>Bản chất hình học:</strong> Nhân số thực dương với <span class="mono">&minus;1</span> là quay <span class="mono">180&deg;</span> sang phía đối diện trên trục số. Vì <span class="mono">j &middot; j = &minus;1</span>, phép nhân với <span class="mono">j</span> một lần phải là <strong>một nửa phép quay 180&deg;</strong> — tức là quay ngược chiều kim đồng hồ đúng <strong>+90&deg;</strong>!
+            <strong>Bản chất hình học:</strong> Nhân số thực dương với $-1$ là quay $180^\circ$ sang phía đối diện trên trục số. Vì $j \cdot j = -1$, phép nhân với $j$ một lần phải là <strong>một nửa phép quay 180&deg;</strong> — tức là quay ngược chiều kim đồng hồ đúng <strong>+90&deg;</strong>!
           </li>
           <li class="concept-item teal">
             <strong>Phân chia 2 trục vuông góc (Re, Im):</strong>
@@ -618,31 +686,28 @@
         <h3><span class="tag-dot" style="background:var(--primary);"></span> 2. Công thức Euler &amp; Phasor (Vector quay)</h3>
         <ul class="concept-list">
           <li class="concept-item blue">
-            <strong>Cầu nối thần kỳ của Euler:</strong> Mọi điểm nằm trên vòng tròn bán kính đơn vị ở góc <span class="mono">&varphi;</span> đều viết được gọn bằng hàm mũ:
-            <br /><span class="mono">e<sup>j&varphi;</sup> = cos(&varphi;) + j&middot;sin(&varphi;)</span>
+            <strong>Cầu nối thần kỳ của Euler:</strong> Mọi điểm nằm trên vòng tròn bán kính đơn vị ở góc $\varphi$ đều viết được gọn bằng hàm mũ:
+            <br />$e^{j\varphi } = \cos(\varphi ) + j\cdot \sin(\varphi )$
           </li>
           <li class="concept-item amber" id="phan-phasor">
             <strong>Tại sao Phasor biến <a href="bo_tro_vi_tich_phan.html#phan-vi-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Vi phân</a> thành Nhân đại số?</strong>
-            <br />Vì <span class="mono">u(t) = Re{ U&#775;<sub>m</sub> &middot; e<sup>j&omega;t</sup> }</span>, khi lấy <a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm</a> theo thời gian <span class="mono">d/dt</span> của <span class="mono">e<sup>j&omega;t</sup></span> ta rơi thẳng thừa số <span class="mono">j&omega;</span> xuống!
-            <br />&rArr; <strong><a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm</a> <span class="mono">d/dt &harr; &times; j&omega;</span></strong> (xoay +90&deg;), còn <strong><a href="bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a> <span class="mono">&int; dt &harr; &divide; j&omega;</span></strong> (xoay &minus;90&deg;)!
+            <br />Vì $u(t) = \operatorname{Re}\{ \dot{U}_{m} \cdot e^{j\omega t} }$, khi lấy <a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">đạo hàm</a> theo thời gian $\frac{d}{dt}$ của $e^{j\omega t}$ ta rơi thẳng thừa số $j\omega$ xuống!
+            <br />&rArr; <strong><a href="bo_tro_vi_tich_phan.html#phan-dao-ham" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Đạo hàm</a> $\frac{d}{dt} \leftrightarrow \times j\omega$</strong> (xoay +90&deg;), còn <strong><a href="bo_tro_vi_tich_phan.html#phan-tich-phan" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Tích phân</a> $\int dt \leftrightarrow \div j\omega$</strong> (xoay &minus;90&deg;)!
           </li>
         </ul>
         <div class="formula-box">
-          <span class="formula-chip">e<sup>j&varphi;</sup> = cos&varphi; + j sin&varphi;</span>
-          <span class="formula-chip">1/j = &minus;j</span>
-          <span class="formula-chip">d/dt &rarr; j&omega;</span>
-          <span class="formula-chip">Z = <a href="goc_dinh_luat_ohm.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Định luật Ohm R = ρl/S">R</a> + j(&omega;<a href="goc_tu_truong_faraday.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Faraday e = −dΦ/dt">L</a> &minus; 1/&omega;<a href="goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Tụ C tích điện tích q = Cu">C</a>)</span>
-        </div>
+            <div class="formula-chip">$$e^{j\varphi } = \cos\varphi + j \sin\varphi \qquad \frac{1}{j} = -j \qquad \frac{d}{dt} \to j\omega \qquad Z = \href{goc_dinh_luat_ohm.html}{R} + j(\omega \href{goc_tu_truong_faraday.html}{L} - \frac{1}{\omega \href{goc_dien_ap_dong_dien.html}{C}})$$</div>
+          </div>
         <details class="proof-chain">
           <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại (Euler &rarr; Đạo hàm j&omega;)</summary>
           <div class="proof-steps">
-            <span><strong>Tầng 1 (Gốc rễ):</strong> Định luật Ohm <span class="mono">u=Ri</span>, Faraday <span class="mono">u=L di/dt</span>, Điện tích <span class="mono">i=C du/dt</span>.</span>
-            <span><strong>Tầng 2 (Euler):</strong> Biểu diễn sóng sin bằng phần thực của <span class="mono">e<sup>j&omega;t</sup></span>, khi lấy <span class="mono">d/dt(e<sup>j&omega;t</sup>) = j&omega; e<sup>j&omega;t</sup></span>.</span>
-            <span><strong>Tầng 3 (Kết quả):</strong> Phép vi tích phân biến thành nhân/chia đại số với <span class="mono">Z = R + j(&omega;L &minus; 1/(&omega;C))</span>.</span>
+            <span><strong>Tầng 1 (Gốc rễ):</strong> Định luật Ohm $u=Ri$, Faraday $u=L \frac{di}{dt}$, Điện tích $i=C \frac{du}{dt}$.</span>
+            <span><strong>Tầng 2 (Euler):</strong> Biểu diễn sóng sin bằng phần thực của $e^{j\omega t}$, khi lấy $\frac{d}{dt}(e^{j\omega t}) = j\omega e^{j\omega t}$.</span>
+            <span><strong>Tầng 3 (Kết quả):</strong> Phép vi tích phân biến thành nhân/chia đại số với $Z = R + j(\omega L - \frac{1}{\omega C})$.</span>
           </div>
         </details>
         <div class="std-box">
-          <strong>Lưu ý chuẩn hóa kiến thức (<a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Phasor):</strong> Kỹ thuật điện phân biệt hai dạng độ dài Phasor: <strong>Phasor biên độ</strong> <span class="mono">U&#775;<sub>m</sub> = U<sub>m</sub>&angle;&varphi;</span> và <strong>Phasor hiệu dụng (RMS)</strong> <span class="mono">U&#775; = (U<sub>m</sub>/&radic;2)&angle;&varphi;</span>. Khi tính <a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất tác dụng</a> P dùng trực tiếp Phasor hiệu dụng sẽ đỡ quên hệ số <span class="mono">1/2</span>!
+          <strong>Lưu ý chuẩn hóa kiến thức (<a href="quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> Phasor):</strong> Kỹ thuật điện phân biệt hai dạng độ dài Phasor: <strong>Phasor biên độ</strong> $\dot{U}_{m} = U_{m}\angle \varphi$ và <strong>Phasor hiệu dụng (RMS)</strong> $\dot{U} = \frac{U_m}{\sqrt{2}}\angle \varphi$. Khi tính <a href="../chuong1_bai3.html#goc-cong-suat" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">công suất tác dụng</a> P dùng trực tiếp Phasor hiệu dụng sẽ đỡ quên hệ số $\frac{1}{2}$!
         </div>
       </article>
     </div>
@@ -651,13 +716,13 @@
       <h3><span class="tag-dot" style="background:var(--teal);"></span> 3. Tự kiểm tra nhanh về Số ảo j &amp; Phasor</h3>
       <div class="quiz-grid">
         <div class="quiz-card">
-          <p>Câu 1: Một vector <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> <span class="mono">U&#775; = 10&angle;0&deg;</span> (nằm ngang sang phải). Khi nhân với <span class="mono">j&sup3;</span> kết quả chỉ về hướng nào?</p>
+          <p>Câu 1: Một vector <a href="../chuong1_bai1.html#goc-dien-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện áp</a> $\dot{U} = 10\angle 0^\circ$ (nằm ngang sang phải). Khi nhân với $j^3$ kết quả chỉ về hướng nào?</p>
           <button class="quiz-opt" data-correct="false">A. Hướng lên trên (+90&deg;)</button>
           <button class="quiz-opt" data-correct="false">B. Hướng sang trái (180&deg;)</button>
           <button class="quiz-opt" data-correct="true">C. Hướng xuống dưới (&minus;90&deg; / 270&deg;), vì j&sup3; = &minus;j</button>
         </div>
         <div class="quiz-card">
-          <p>Câu 2: Trong mạch RL nối tiếp, <span class="mono">U&#775;<sub>R</sub> = 3 V</span> (góc 0&deg;) và <span class="mono">U&#775;<sub>L</sub> = j4 V</span> (góc +90&deg;). Biên độ tổng <span class="mono">|U&#775;|</span> là bao nhiêu?</p>
+          <p>Câu 2: Trong mạch RL nối tiếp, $\dot{U}_{R} = 3 V$ (góc 0&deg;) và $\dot{U}_{L} = j4 V$ (góc +90&deg;). Biên độ tổng $|\dot{U}|$ là bao nhiêu?</p>
           <button class="quiz-opt" data-correct="false">A. 3 + 4 = 7 V</button>
           <button class="quiz-opt" data-correct="true">B. &radic;(3&sup2; + 4&sup2;) = 5 V (định lý Pythagore trên mặt phẳng phức)</button>
           <button class="quiz-opt" data-correct="false">C. 4 &minus; 3 = 1 V</button>

@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
@@ -61,6 +80,55 @@
     .concept-item.blue { border-left-color: var(--primary); }
     .concept-item.amber { border-left-color: var(--amber); }
     .std-box { margin-top: 0.85rem; padding: 0.78rem 0.95rem; border-radius: var(--radius-md); background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--violet); color: #4c1d95; font-size: 0.84rem; }
+  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -90,7 +158,7 @@
       <div class="hero-kicker">Tầng 1: Gốc Rễ Tri thức Nhân loại (First Principles) &bull; Coulomb (1785) &ndash; Volta (1800) &ndash; Amp&egrave;re (1820)</div>
       <h2>Vì sao Điện áp đo bằng Công trên một Điện tích (U = A/q) và Dòng điện là Tốc độ dòng chảy (I = dq/dt)?</h2>
       <p>
-        Trước khi có bất kỳ mạch điện nào, nhân loại bắt đầu từ Cơ học: đẩy một vật đi quãng đường <span class="mono">s</span> bằng lực <span class="mono">F</span> sinh ra <strong>Công cơ học <span class="mono">A = F&middot;s</span></strong>. Khi đặt một hạt điện tích <span class="mono">q</span> vào điện trường, lực Coulomb đẩy nó đi tạo ra công &mdash; chia công đó cho lượng điện tích ta được <strong>Hiệu điện thế (Điện áp) U</strong>!
+        Trước khi có bất kỳ mạch điện nào, nhân loại bắt đầu từ Cơ học: đẩy một vật đi quãng đường $s$ bằng lực $F$ sinh ra <strong>Công cơ học $A = F\cdot s$</strong>. Khi đặt một hạt điện tích $q$ vào điện trường, lực Coulomb đẩy nó đi tạo ra công &mdash; chia công đó cho lượng điện tích ta được <strong>Hiệu điện thế (Điện áp) U</strong>!
       </p>
     </section>
 
@@ -108,7 +176,7 @@
           <button class="btn-action primary" id="uiPlayBtn">Tạm dừng dòng điện tích</button>
           <button class="btn-action" id="uiResetBtn">Đếm lại điện tích Q = 0</button>
         </div>
-        <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">Kéo cường độ điện trường E hoặc điện tích q để thấy Công A &amp; Dòng I biến đổi!</span>
+        <span style="font-size:0.82rem;color:var(--text-muted);">Kéo cường độ điện trường $E$ hoặc điện tích $q$ để thấy Công $A$ &amp; Dòng $I$ biến đổi!</span>
       </div>
       <div class="slider-grid">
         <div class="slider-item">
@@ -193,11 +261,11 @@
         <h3>1. Lịch sử &amp; Bản chất Sơ khai của Điện áp (U)</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            <strong>Từ lực tĩnh điện đến Vôn (Volta, 1800):</strong> Alessandro Volta chế tạo pin điện hóa đầu tiên và nhận ra hai cực kim loại khác nhau tạo ra một "áp lực đẩy điện tích". Sau này người ta định nghĩa chuẩn hóa: <strong>1 Vôn</strong> là hiệu điện thế giữa hai điểm nếu dịch chuyển <strong>+1 Coulomb</strong> điện tích giữa chúng thực hiện đúng <strong>1 Joule</strong> công cơ học (<span class="mono">1 V = 1 J/C</span>).
+            <strong>Từ lực tĩnh điện đến Vôn (Volta, 1800):</strong> Alessandro Volta chế tạo pin điện hóa đầu tiên và nhận ra hai cực kim loại khác nhau tạo ra một "áp lực đẩy điện tích". Sau này người ta định nghĩa chuẩn hóa: <strong>1 Vôn</strong> là hiệu điện thế giữa hai điểm nếu dịch chuyển <strong>+1 Coulomb</strong> điện tích giữa chúng thực hiện đúng <strong>1 Joule</strong> công cơ học ($1 V = 1 J/C$).
           </li>
         </ul>
         <div class="std-box">
-          <strong>Lưu ý chuẩn hóa kiến thức (IEEE &amp; IEC):</strong> Dấu hiệu điện thế trong trường tĩnh điện là tích phân đường công: <span class="mono">u<sub>AB</sub> = &phi;<sub>A</sub> &minus; &phi;<sub>B</sub> = &int;<sub>A</sub><sup>B</sup> E&middot;dl</span>. Vì lực điện trường là lực thế (giống trọng lực khi leo núi), công dịch chuyển không phụ thuộc đường đi mà chỉ phụ thuộc điểm đầu A và điểm cuối B!
+          <strong>Lưu ý chuẩn hóa kiến thức (IEEE &amp; IEC):</strong> Dấu hiệu điện thế trong trường tĩnh điện là tích phân đường công: $u_{AB} = \varphi _{A} - \varphi _{B} = \int_{A}^{B} E\cdot dl$. Vì lực điện trường là lực thế (giống trọng lực khi leo núi), công dịch chuyển không phụ thuộc đường đi mà chỉ phụ thuộc điểm đầu A và điểm cuối B!
         </div>
       </article>
 
@@ -205,7 +273,7 @@
         <h3>2. Bản chất Sơ khai của Dòng điện (I)</h3>
         <ul class="concept-list">
           <li class="concept-item blue">
-            <strong>Từ dòng chảy thủy lực đến Ampe (Amp&egrave;re, 1820):</strong> Giống như đo lưu lượng nước bằng số lít chảy qua tiết diện ống mỗi giây, Andr&eacute;-Marie Amp&egrave;re định nghĩa cường độ dòng điện là lượng điện tích xuyên qua tiết diện dây dẫn trong một giây (<span class="mono">1 A = 1 C/s</span>). Với dòng thay đổi theo thời gian, lấy giới hạn cực nhỏ <span class="mono">&Delta;t &rarr; 0</span> ta thu được đạo hàm <span class="mono">i(t) = dq/dt</span>.
+            <strong>Từ dòng chảy thủy lực đến Ampe (Amp&egrave;re, 1820):</strong> Giống như đo lưu lượng nước bằng số lít chảy qua tiết diện ống mỗi giây, Andr&eacute;-Marie Amp&egrave;re định nghĩa cường độ dòng điện là lượng điện tích xuyên qua tiết diện dây dẫn trong một giây ($1 A = 1 C/s$). Với dòng thay đổi theo thời gian, lấy giới hạn cực nhỏ $\Delta t \to 0$ ta thu được đạo hàm $i(t) = \frac{dq}{dt}$.
           </li>
         </ul>
       </article>

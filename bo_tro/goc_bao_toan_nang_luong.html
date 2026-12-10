@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb; --surface: #ffffff; --surface-soft: #f1f5f9;
@@ -56,6 +75,55 @@
     .concept-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
     .concept-item { background: var(--surface-soft); border-left: 4px solid var(--violet); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 0.75rem 0.95rem; font-size: 0.89rem; }
     .concept-item.teal { border-left-color: var(--teal); }
+  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -170,7 +238,7 @@
         <h3>1. Bảo toàn Điện tích &rarr; KCL (và Mặt kín S)</h3>
         <ul class="concept-list">
           <li class="concept-item">
-            Theo định luật Bảo toàn điện tích của vũ trụ, một nút nối dây lý tưởng có điện dung bằng 0 không thể "tích trữ" hay "nuốt mất" hạt điện tích. Do đó lượng điện tích chảy vào nút trong mỗi giây bắt buộc bằng lượng chảy ra khỏi nút (<span class="mono">i<sub>1</sub> + i<sub>2</sub> = i<sub>3</sub></span>).
+            Theo định luật Bảo toàn điện tích của vũ trụ, một nút nối dây lý tưởng có điện dung bằng 0 không thể "tích trữ" hay "nuốt mất" hạt điện tích. Do đó lượng điện tích chảy vào nút trong mỗi giây bắt buộc bằng lượng chảy ra khỏi nút ($i_{1} + i_{2} = i_{3}$).
           </li>
         </ul>
       </article>
@@ -178,7 +246,7 @@
         <h3>2. Trường thế Bảo toàn &rarr; KVL</h3>
         <ul class="concept-list">
           <li class="concept-item teal">
-            Khi kích thước mạch rất nhỏ hơn bước sóng (<span class="mono">l &ll; &lambda;</span>), từ trường biến thiên không xuyên qua không gian dây nối, nên điện trường mang tính <strong>trường thế</strong> giống trọng lực: đi một vòng khép kín trở lại điểm xuất phát thì độ tăng điện thế ròng <strong>luôn bằng 0</strong>!
+            Khi kích thước mạch rất nhỏ hơn bước sóng ($l \ll \lambda$), từ trường biến thiên không xuyên qua không gian dây nối, nên điện trường mang tính <strong>trường thế</strong> giống trọng lực: đi một vòng khép kín trở lại điểm xuất phát thì độ tăng điện thế ròng <strong>luôn bằng 0</strong>!
           </li>
         </ul>
       </article>

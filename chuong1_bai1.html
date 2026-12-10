@@ -7,6 +7,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+          throwOnError: false,
+          strict: false,
+          trust: true
+        });
+      }
+    });
+  </script>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -800,6 +819,55 @@
       gap: 0.38rem;
       line-height: 1.55;
     }
+  
+    /* Academic LaTeX / KaTeX Publishing Style */
+    .formula-box {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-left: 4px solid var(--primary, #2563eb) !important;
+      border-radius: 12px !important;
+      padding: 0.95rem 1.25rem !important;
+      display: block !important;
+      text-align: center !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .formula-box .formula-title {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .formula-box .formula-chip {
+      font-family: "Be Vietnam Pro", system-ui, serif !important;
+      color: #0f172a !important;
+      font-weight: 500 !important;
+      font-size: 1.04rem !important;
+      display: block;
+    }
+    .katex { font-size: 1.08em; }
+    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
+    .katex a[href*="goc_"] {
+      color: #92400e !important;
+      border-bottom: 1.5px dotted #d97706;
+      border-radius: 2px;
+      padding: 0 1px;
+      text-decoration: none;
+    }
+    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
+    .katex a[href*="bo_tro"] {
+      color: #1d4ed8 !important;
+      border-bottom: 1.5px dashed #7c3aed;
+      text-decoration: none;
+    }
+    .katex a[href*="chuong"] {
+      color: #0f766e !important;
+      border-bottom: 1.5px solid #14b8a6;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -849,16 +917,15 @@
               <strong>Lợi thế của mô hình mạch:</strong> Biến không phụ thuộc không gian mà chỉ phụ thuộc thời gian <em>t</em> gồm <strong>dòng điện i(t)</strong> và <strong>điện áp u(t)</strong> tại các cực, giải bằng 2 định luật <a href="bo_tro/bo_tro_dinh_luat_mach.html#kcl" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Kirchhoff</a> và phương trình phần tử.
             </li>
           </ul>
-          <div class="formula-box">
-            <span>Điều kiện dùng Lý thuyết Mạch:</span>
-            <span class="formula-chip">ℓ ≪ <a href="bo_tro/goc_tu_truong_faraday.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Sóng điện từ Maxwell &amp; Faraday">λ</a> = c / f</span>
+          <div class="formula-box"><span class="formula-title">Điều kiện dùng Lý thuyết Mạch:</span>
+            <div class="formula-chip">$$\ell \ll \href{bo_tro/goc_tu_truong_faraday.html}{\lambda} = \frac{c}{f}$$</div>
           </div>
           <details class="proof-chain">
             <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại</summary>
             <div class="proof-steps">
-              <span><strong>Tầng 1 (Gốc rễ Maxwell 1865):</strong> Tín hiệu điện từ lan truyền với vận tốc hữu hạn <span class="mono">v &approx; c</span>, có bước sóng <span class="mono">&lambda; = c/f</span>.</span>
-              <span><strong>Tầng 2 (Cầu nối Sóng &amp; Pha):</strong> Độ trễ pha dọc dây dài ℓ là <span class="mono">&Delta;&varphi; = 2&pi;(ℓ/&lambda;)</span>.</span>
-              <span><strong>Tầng 3 (Kết luận Mạch điện):</strong> Khi <span class="mono">ℓ &le; 0.01&lambda;</span> thì <span class="mono">&Delta;&varphi; &approx; 0</span> &rArr; dòng và áp không phụ thuộc không gian, chỉ còn hàm theo <em>t</em>!</span>
+              <span><strong>Tầng 1 (Gốc rễ Maxwell 1865):</strong> Tín hiệu điện từ lan truyền với vận tốc hữu hạn $v \approx c$, có bước sóng $\lambda = \frac{c}{f}$.</span>
+              <span><strong>Tầng 2 (Cầu nối Sóng &amp; Pha):</strong> Độ trễ pha dọc dây dài ℓ là $\Delta \varphi = 2\pi \left(\frac{\ell}{\lambda}\right)$.</span>
+              <span><strong>Tầng 3 (Kết luận Mạch điện):</strong> Khi $\ell \le 0.01\lambda$ thì $\Delta \varphi \approx 0$ &rArr; dòng và áp không phụ thuộc không gian, chỉ còn hàm theo <em>t</em>!</span>
             </div>
           </details>
         </div>
@@ -931,23 +998,22 @@
               <strong>Quy ước dấu (Hình 1.1 &amp; 1.2):</strong> Trên sơ đồ đặt dấu <strong>(+) ở phía A</strong> và dấu <strong>(&minus;) ở phía B</strong>. Đảo vị trí dấu (+), (&minus;) thì giá trị điện áp đổi dấu!
             </li>
           </ul>
-          <div class="formula-box">
-            <span>Tính chất đối xứng chỉ số:</span>
-            <span class="formula-chip"><a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Công A = F·s &amp; u = A/q">u<sub>AB</sub></a> = &minus;<a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Công A = F·s &amp; u = A/q">u<sub>BA</sub></a></span>
+          <div class="formula-box"><span class="formula-title">Tính chất đối xứng chỉ số:</span>
+            <div class="formula-chip">$$\href{bo_tro/goc_dien_ap_dong_dien.html}{u_{AB}} = -\href{bo_tro/goc_dien_ap_dong_dien.html}{u_{BA}}$$</div>
           </div>
           <details class="proof-chain">
             <summary>&#128269; Xem chuỗi chứng minh từ gốc rễ nhân loại</summary>
             <div class="proof-steps">
-              <span><strong>Tầng 1 (Gốc rễ Coulomb &amp; Volta):</strong> Công lực trường thế đẩy <span class="mono">+1 C</span> từ A sang B là <span class="mono">A<sub>AB</sub> = &int;<sub>A</sub><sup>B</sup> F&middot;dl</span>; đi ngược lại B &rarr; A đổi dấu <span class="mono">A<sub>BA</sub> = &minus;A<sub>AB</sub></span>.</span>
-              <span><strong>Tầng 2 (Cầu nối Định nghĩa):</strong> Chia cho <span class="mono">q = +1 C</span>: <span class="mono">u<sub>AB</sub> = A<sub>AB</sub>/q = &phi;<sub>A</sub> &minus; &phi;<sub>B</sub></span>.</span>
-              <span><strong>Tầng 3 (Kết quả):</strong> <span class="mono">u<sub>AB</sub> = &minus;(&phi;<sub>B</sub> &minus; &phi;<sub>A</sub>) = &minus;u<sub>BA</sub></span>.</span>
+              <span><strong>Tầng 1 (Gốc rễ Coulomb &amp; Volta):</strong> Công lực trường thế đẩy $+1 C$ từ A sang B là $A_{AB} = \int_{A}^{B} F\cdot dl$; đi ngược lại B &rarr; A đổi dấu $A_{BA} = -A_{AB}$.</span>
+              <span><strong>Tầng 2 (Cầu nối Định nghĩa):</strong> Chia cho $q = +1 C$: $u_{AB} = \frac{A_{AB}}{q} = \varphi _{A} - \varphi _{B}$.</span>
+              <span><strong>Tầng 3 (Kết quả):</strong> $u_{AB} = -(\varphi _{B} - \varphi _{A}) = -u_{BA}$.</span>
             </div>
           </details>
           <div class="note-banner blue">
             Hình 1.2a (cực + tại A, cực &minus; tại B, ghi 5 V) và Hình 1.2b (cực &minus; tại A, cực + tại B, ghi &minus;5 V) biểu diễn <strong>cùng một trạng thái điện áp vật lý</strong>.
           </div>
           <div class="std-box">
-            <strong>Lưu ý chuẩn hóa kiến thức (<a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#ansi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ANSI</a> vs <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a> / <a href="bo_tro/quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a>):</strong> Tài liệu chuẩn Mỹ (<a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#ansi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ANSI</a>) đặt rõ cặp dấu <strong>(+)</strong> và <strong>(&minus;)</strong> hai đầu phần tử, trong khi chuẩn Châu Âu &amp; Nga (<a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#din" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">DIN</a> / <a href="bo_tro/quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a>) hay dùng <strong>mũi tên điện áp</strong> đặt dọc theo phần tử. Bản chất toán học hoàn toàn tương đương: <span class="mono">u<sub>AB</sub> = &minus;u<sub>BA</sub></span>!
+            <strong>Lưu ý chuẩn hóa kiến thức (<a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#ansi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ANSI</a> vs <a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a> / <a href="bo_tro/quy_chuan_quoc_te.html#tcvn" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">TCVN</a>):</strong> Tài liệu chuẩn Mỹ (<a href="bo_tro/quy_chuan_quoc_te.html#ieee" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEEE</a> / <a href="bo_tro/quy_chuan_quoc_te.html#ansi" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">ANSI</a>) đặt rõ cặp dấu <strong>(+)</strong> và <strong>(&minus;)</strong> hai đầu phần tử, trong khi chuẩn Châu Âu &amp; Nga (<a href="bo_tro/quy_chuan_quoc_te.html#iec" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">IEC</a> / <a href="bo_tro/quy_chuan_quoc_te.html#din" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">DIN</a> / <a href="bo_tro/quy_chuan_quoc_te.html#gost" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">GOST</a>) hay dùng <strong>mũi tên điện áp</strong> đặt dọc theo phần tử. Bản chất toán học hoàn toàn tương đương: $u_{AB} = -u_{BA}$!
           </div>
         </div>
 
@@ -1042,9 +1108,8 @@
               <br />&bull; Nếu dòng thực tế <strong>ngược</strong> mũi tên &rarr; <strong>i &lt; 0</strong>.
             </li>
           </ul>
-          <div class="formula-box">
-            <span>Hình 1.4a &harr; Hình 1.4b:</span>
-            <span class="formula-chip"><a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Lưu lượng điện tích I = dq/dt">i<sub>AB</sub></a> = +2 A &hArr; <a href="bo_tro/goc_dien_ap_dong_dien.html" class="fp-sym" data-tip="Truy nguyên Gốc rễ: Lưu lượng điện tích I = dq/dt">i<sub>BA</sub></a> = &minus;2 A</span>
+          <div class="formula-box"><span class="formula-title">Hình 1.4a &harr; Hình 1.4b:</span>
+            <div class="formula-chip">$$\href{bo_tro/goc_dien_ap_dong_dien.html}{i_{AB}} = +2 A \Leftrightarrow \href{bo_tro/goc_dien_ap_dong_dien.html}{i_{BA}} = -2 A$$</div>
           </div>
         </div>
 
@@ -1123,16 +1188,16 @@
           <div class="card-title">2 Hiện tượng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> &amp; 5 Thông số cơ bản</div>
           <ul class="concept-list">
             <li class="concept-item red">
-              <strong><a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> R (Tiêu tán <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>):</strong> Biến điện năng thành <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nhiệt năng</a> không hoàn trả. Quan hệ: <strong class="mono">u = R&middot;i</strong>.
+              <strong><a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> R (Tiêu tán <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a>):</strong> Biến điện năng thành <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">nhiệt năng</a> không hoàn trả. Quan hệ: <strong>$u = R\cdot i$</strong>.
             </li>
             <li class="concept-item">
-              <strong><a href="chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện cảm</a> L (Tích phóng trường từ):</strong> Tích <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> từ trường khi dòng tăng và trả lại khi dòng giảm: <strong class="mono">u = L&middot;di/dt</strong>.
+              <strong><a href="chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện cảm</a> L (Tích phóng trường từ):</strong> Tích <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> từ trường khi dòng tăng và trả lại khi dòng giảm: <strong>$u = L\cdot \frac{di}{dt}$</strong>.
             </li>
             <li class="concept-item teal">
-              <strong><a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện dung</a> C (Tích phóng trường điện):</strong> Tích <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> điện trường giữa hai bản cực: <strong class="mono">i = C&middot;du/dt</strong>.
+              <strong><a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện dung</a> C (Tích phóng trường điện):</strong> Tích <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> điện trường giữa hai bản cực: <strong>$i = C\cdot \frac{du}{dt}$</strong>.
             </li>
             <li class="concept-item amber">
-              <strong><a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> e(t) &amp; <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> j(t):</strong> <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> duy trì <strong class="mono">u(t) = e(t)</strong> bất kể dòng <em>i</em>. <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> duy trì <strong class="mono">i(t) = j(t)</strong> bất kể áp <em>u</em>.
+              <strong><a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> e(t) &amp; <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> j(t):</strong> <a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> duy trì <strong>$u(t) = e(t)$</strong> bất kể dòng <em>i</em>. <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a> duy trì <strong>$i(t) = j(t)$</strong> bất kể áp <em>u</em>.
             </li>
           </ul>
           <div class="note-banner">
@@ -1243,9 +1308,8 @@
               <br />&bull; <strong>Đèn sợi nung</strong> = <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> tiêu tán <strong>r</strong> (bỏ qua <a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">điện trở</a> dây nối).
             </li>
           </ul>
-          <div class="formula-box">
-            <span>Khi khóa K đóng:</span>
-            <span class="formula-chip">i = E / (r<sub>n</sub> + r)</span>
+          <div class="formula-box"><span class="formula-title">Khi khóa K đóng:</span>
+            <div class="formula-chip">$$i = \frac{E}{r_n + r}$$</div>
           </div>
           <div class="note-banner blue">
             Thử đóng/ngắt khóa <strong>K</strong> và thay đổi <strong>E, r<sub>n</sub>, r</strong> bên phải để quan sát độ sáng đèn, dòng hạt điện tích và sụt áp trong nguồn <em>r<sub>n</sub>&middot;i</em>.
@@ -1368,50 +1432,50 @@
           <tbody>
             <tr>
               <td><strong>Điều kiện mô hình mạch</strong></td>
-              <td class="mono">&ell;, &lambda;, f</td>
-              <td class="mono">&ell; &ll; &lambda; = c / f</td>
+              <td>$\ell , \lambda , f$</td>
+              <td>$\ell  \ll \lambda = \frac{c}{f}$</td>
               <td>Bỏ qua sự phân bố không gian; chỉ xét biến theo thời gian <em>t</em>.</td>
             </tr>
             <tr>
               <td><strong>Điện áp</strong></td>
-              <td class="mono">u, u<sub>AB</sub> (V)</td>
-              <td class="mono">u<sub>AB</sub> = &minus;u<sub>BA</sub></td>
+              <td>$u, u_{AB} (V)$</td>
+              <td>$u_{AB} = -u_{BA}$</td>
               <td>Công dịch chuyển +1 C từ A (+ ) đến B (&minus;).</td>
             </tr>
             <tr>
               <td><strong>Dòng điện</strong></td>
-              <td class="mono">i (A)</td>
-              <td class="mono">i &gt; 0 (trùng chiều dương), i &lt; 0 (ngược)</td>
+              <td>$i (A)$</td>
+              <td>$i > 0 (trùng chiều dương), i < 0 (ngược)$</td>
               <td>Chiều chuyển động điện tích dương (ngược chiều electron).</td>
             </tr>
             <tr>
               <td><strong><a href="chuong1_bai2.html#goc-dien-tro" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện trở</a> lý tưởng</strong></td>
-              <td class="mono">R (&Omega;)</td>
-              <td class="mono">u = R &middot; i</td>
+              <td>$R (\,\Omega )$</td>
+              <td>$u = R \cdot i$</td>
               <td>Đặc trưng hiện tượng <strong>tiêu tán <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a></strong> thành nhiệt.</td>
             </tr>
             <tr>
               <td><strong><a href="chuong1_bai2.html#goc-cuon-cam" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện cảm</a> lý tưởng</strong></td>
-              <td class="mono">L (H)</td>
-              <td class="mono">u = L &middot; di/dt</td>
+              <td>$L (H)$</td>
+              <td>$u = L \cdot \frac{di}{dt}$</td>
               <td>Đặc trưng <strong>tích phóng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> trường từ</strong>.</td>
             </tr>
             <tr>
               <td><strong><a href="chuong1_bai2.html#goc-tu-dien" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Điện dung</a> lý tưởng</strong></td>
-              <td class="mono">C (F)</td>
-              <td class="mono">i = C &middot; du/dt</td>
+              <td>$C (F)$</td>
+              <td>$i = C \cdot \frac{du}{dt}$</td>
               <td>Đặc trưng <strong>tích phóng <a href="bo_tro/bo_tro_nang_luong_vat_ly.html#nang-luong" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">năng lượng</a> trường điện</strong>.</td>
             </tr>
             <tr>
               <td><strong><a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> / <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn dòng</a></strong></td>
-              <td class="mono">e(t) (V) / j(t) (A)</td>
-              <td class="mono">u(t) = e(t) &nbsp;|&nbsp; i(t) = j(t)</td>
+              <td>$e(t) (V) / j(t) (A)$</td>
+              <td>$u(t) = e(t) \;\big|\; i(t) = j(t)$</td>
               <td><a href="chuong1_bai2.html#goc-nguon-ap" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">Nguồn áp</a> giữ áp cố định; <a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> giữ dòng cố định.</td>
             </tr>
             <tr>
               <td><strong>Chuẩn bị Chương 2 (<a href="bo_tro/bo_tro_so_phuc.html#phan-mat-phang-phuc" class="math-ref" data-tip="Nhấn để xem bài giảng &amp; mô phỏng trực quan" title="Nhấn để xem bài giảng &amp; mô phỏng trực quan">Số phức</a>)</strong></td>
-              <td class="mono">U&#775;, I&#775;, Z, j = &radic;&minus;1</td>
-              <td class="mono">U&#775; = Z &middot; I&#775;</td>
+              <td>$\dot{U}, \dot{I}, Z, j = \sqrt{-1}$</td>
+              <td>$\dot{U} = Z \cdot \dot{I}$</td>
               <td>Phân biệt ký hiệu <em>j(t)</em> (<a href="chuong1_bai2.html#goc-nguon-dong" class="origin-ref" data-tip="Nhấn để quay về bài học gốc giảng giải khái niệm này" title="Nhấn để quay về bài học gốc giảng giải khái niệm này">nguồn dòng</a> Ch.1) với đơn vị ảo <em>j</em> (Ch.2).</td>
             </tr>
           </tbody>
