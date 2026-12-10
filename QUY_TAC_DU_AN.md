@@ -167,5 +167,24 @@ Mọi bài giảng (`index.html`, `chuong*.html`, `bo_tro/*.html`) bắt buộc 
    - Tự nhóm và sắp xếp lại toàn bộ bài học thành các **CHƯƠNG lớn** theo logic sư phạm chuẩn (từ nền tảng khái niệm $\rightarrow$ mạch 1 chiều $\rightarrow$ xoay chiều hình sin $\rightarrow$ phương pháp số phức $\rightarrow$ cộng hưởng $\rightarrow$ mạch 3 pha $\rightarrow$ mạng 2 cửa $\rightarrow$ quá trình quá độ $\rightarrow$ đường dây dài).
    - Đánh số lại toàn bộ bài học cho mạch lạc, cập nhật lại đồng loạt mọi đường dẫn điều hướng (`Bài trước` / `Bài sau` / `Mục lục` / `.origin-ref` trong `tu_dien_goc.json` / `bo_tro/*.html`), kiểm tra `0` lỗi liên kết 404, và dựng lại trang chủ `index.html` hoàn chỉnh.
 
+---
+
+## 11. Chuẩn Thiết kế Giao diện Trang chủ "Luxury Engineering" (`index.html`)
+Mọi lần cập nhật tự động cho trang chủ `D:\Mach_Dien_1\index.html` về sau (khi thêm bài mới, cập nhật chỉ số tiến độ / 387 trang, hoặc giai đoạn Tổng Biên tập) bắt buộc giữ nguyên hệ thống thẩm mỹ **Luxury Engineering**:
+1. **Bảng màu &amp; Vật liệu Kính mờ (Dark Luxury + Copper/Cyan Precision):**
+   - Nền chủ đạo xanh đêm sâu `#090D16` kết hợp lưới tọa độ kỹ thuật (`28px` / `140px`) và hoa văn đường mạch in PCB SVG (`opacity: 0.06`).
+   - Màu nhấn: Vàng đồng kỹ thuật (`#F59E0B` / `#D97706`) cho nút hành động chính, nhãn `MODULE XX`, và các thẻ Gốc rễ Nhân loại (`TIER 01`); Xanh tín hiệu (`#38BDF8`) cho sóng dao động, tìm kiếm và liên kết tương tác; Xanh ngọc lục bảo (`#10B981`) cho trạng thái bài đã hoàn thiện.
+   - Bề mặt thẻ Glassmorphism: nền bán trong suốt `rgba(15, 23, 42, 0.70)`, `backdrop-filter: blur(12px)`, viền kim loại mảnh `1px solid rgba(148, 163, 184, 0.16)` và hiệu ứng phát sáng nhẹ khi hover.
+   - Bộ font chuẩn: `Plus Jakarta Sans` / `Inter` cho tiêu đề và nội dung; `JetBrains Mono` / `Fira Code` cho mã Module, thông số tần số, tiến độ và số liệu kỹ thuật.
+2. **Navbar &amp; Logo vector:**
+   - Logo vector kết hợp cuộn cảm và sóng sin (`#F59E0B` $\rightarrow$ `#38BDF8`), tiêu đề **`MẠCH ĐIỆN 1`** | *Hệ thống Học liệu Mô phỏng &amp; Chuẩn hóa Kỹ thuật*, không bôi nền xanh quanh khối thương hiệu góc trái.
+   - Menu bên phải dẫn tới từng Chương và giữ nút viền vàng đồng nổi bật **`Cây Tri Thức Gốc (Toán – Lý)`** (`#bo-tro`).
+3. **Hero Section &amp; Máy hiện sóng Kỹ thuật số (`#heroScopeCanvas`):**
+   - Cột trái: Nhãn chuẩn `CHUẨN HÓA THEO IEC 60050 • IEEE • TCVN`, tiêu đề chuyển sắc ánh kim + vàng đồng, 2 nút hành động (`.btn-copper` &amp; `.btn-glass`).
+   - Cột phải: Khung máy hiện sóng Canvas 60 FPS chạy thực tế với nút chuyển chế độ **`3-Phase AC` / `Phasor Vector` / `RUN-HOLD`**, kèm 3 thẻ thông số thực tế cập nhật đồng bộ theo `TIEN_DO_387_TRANG.md` (`Chuyên đề đã xuất bản`, `Trang đã phủ / 387`, `Kho Toán–Lý & Mô phỏng`).
+4. **Khu vực Mục lục &amp; Kho Tri thức:**
+   - Thanh lọc kiểu bảng điều khiển `.console-search` (`FIND:`) lọc tức thì theo tên bài, công thức hoặc mã module.
+   - Lưới thẻ `.chapters-grid` đánh mã `MODULE 01`, `MODULE 02`... bảo toàn 100% đường dẫn tới bài giảng và 14 trang `bo_tro/*.html`.
+
 
 

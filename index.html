@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mạch điện 1 — Học liệu Tương tác</title>
-  <meta name="description" content="Trang web học tập và mô phỏng tương tác môn Mạch điện 1." />
+  <title>MẠCH ĐIỆN 1 — Hệ thống Học liệu Mô phỏng &amp; Chuẩn hóa Kỹ thuật</title>
+  <meta name="description" content="Cổng học tập và mô phỏng tương tác môn Mạch điện 1 theo chuẩn quốc tế IEC 60050, IEEE và TCVN." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script>
@@ -29,27 +29,28 @@
   </script>
   <style>
     :root {
-      --bg: #f6f8fc;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-light: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --teal: #0d9488;
-      --teal-soft: #f0fdfa;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --violet: #7c3aed;
-      --violet-soft: #f5f3ff;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --bg-deep: #090D16;
+      --bg-elevated: #0F172A;
+      --glass: rgba(15, 23, 42, 0.70);
+      --glass-strong: rgba(15, 23, 42, 0.86);
+      --border-metal: rgba(148, 163, 184, 0.16);
+      --border-metal-bright: rgba(148, 163, 184, 0.30);
+      --copper: #F59E0B;
+      --copper-deep: #D97706;
+      --copper-glow: rgba(245, 158, 11, 0.24);
+      --cyan: #38BDF8;
+      --cyan-glow: rgba(56, 189, 248, 0.22);
+      --emerald: #10B981;
+      --violet: #A78BFA;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --max-width: 1200px;
       --radius-lg: 18px;
       --radius-md: 12px;
-      --max-width: 1120px;
+      --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      --font-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
     }
 
     * {
@@ -60,244 +61,485 @@
 
     html {
       scroll-behavior: smooth;
+      background: var(--bg-deep);
+      color-scheme: dark;
     }
 
     body {
-      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      position: relative;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Header / Navbar */
+    /* Engineering Coordinate Grid & Subtle PCB Trace Layer */
+    .pcb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.11), transparent 36%),
+        radial-gradient(circle at 12% 24%, rgba(245, 158, 11, 0.08), transparent 38%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to right, rgba(245, 158, 11, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 158, 11, 0.05) 1px, transparent 1px);
+      background-size:
+        100% 100%,
+        100% 100%,
+        28px 28px,
+        28px 28px,
+        140px 140px,
+        140px 140px;
+    }
+
+    .pcb-traces-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ================= TOP NAVBAR ================= */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      z-index: 60;
+      background: rgba(9, 13, 22, 0.80);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-metal);
     }
 
     .topbar-inner {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 0.8rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.25rem;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
+      gap: 0.85rem;
+      background: transparent !important;
+      border: none;
+      outline: none;
+      user-select: none;
+      padding: 0.15rem 0;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
+    .brand:focus-visible {
+      outline: 1px solid rgba(56, 189, 248, 0.5);
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #38bdf8);
-      color: #ffffff;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.45);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.25), 0 0 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      background: transparent !important;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-divider {
+      color: rgba(245, 158, 11, 0.65);
+      font-family: var(--font-mono);
+      font-weight: 400;
     }
 
     .brand-sub {
-      display: block;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 500;
-      color: var(--text-light);
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
+      flex-wrap: wrap;
     }
 
-    .nav-links a {
-      padding: 0.45rem 0.8rem;
-      border-radius: 999px;
-      font-size: 0.875rem;
+    .nav-link {
+      padding: 0.45rem 0.78rem;
+      border-radius: 9px;
+      font-size: 0.84rem;
       font-weight: 500;
-      color: var(--text-muted);
-      transition: background-color 0.2s, color 0.2s;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
     }
 
-    .nav-links a:hover {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(30, 41, 59, 0.55);
+      border-color: var(--border-metal);
     }
 
-    /* Hero */
+    .nav-link.knowledge-cta {
+      margin-left: 0.35rem;
+      padding: 0.48rem 0.95rem;
+      color: #FCD34D;
+      font-weight: 600;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(217, 119, 6, 0.06));
+      border: 1px solid rgba(245, 158, 11, 0.50);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.12);
+    }
+
+    .nav-link.knowledge-cta:hover {
+      color: #FEF3C7;
+      border-color: var(--copper);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.12));
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.25);
+    }
+
+    /* ================= HERO SECTION ================= */
     .hero {
       position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
-        radial-gradient(circle at 10% 80%, rgba(37, 99, 235, 0.1), transparent 45%),
-        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 32px 32px;
-      pointer-events: none;
+      border-bottom: 1px solid var(--border-metal);
     }
 
     .hero-inner {
-      position: relative;
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 3.25rem 1.25rem 2.75rem;
+      padding: 3.5rem 1.5rem 3.25rem;
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 2rem;
+      grid-template-columns: 1.08fr 1.12fr;
+      gap: 2.5rem;
       align-items: center;
     }
 
-    .badge {
+    .std-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.85rem;
+      gap: 0.55rem;
+      padding: 0.38rem 0.9rem;
       border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 600;
-      margin-bottom: 1rem;
-      border: 1px solid rgba(37, 99, 235, 0.15);
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 1.15rem;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.1);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-family: var(--font-sans);
+      font-size: clamp(2rem, 3.8vw, 3.05rem);
       font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.9rem;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.05rem;
+      background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 52%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .hero h1 span {
-      color: var(--primary);
+    .hero h1 .copper-accent {
+      background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 48%, #EA580C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
-    .hero p {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      max-width: 60ch;
-      margin-bottom: 1.5rem;
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 56ch;
+      margin-bottom: 1.75rem;
+      line-height: 1.72;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.85rem;
+      align-items: center;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.72rem 1.25rem;
+      gap: 0.55rem;
+      padding: 0.82rem 1.38rem;
       border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: transform 0.15s, box-shadow 0.2s, background-color 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface-soft);
-    }
-
-    /* Quick stats card in Hero */
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.4rem;
-      box-shadow: var(--shadow-md);
-    }
-
-    .hero-card-title {
-      font-size: 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
       font-weight: 700;
-      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copper {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #090D16;
+      border: 1px solid rgba(252, 211, 77, 0.5);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-copper:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.35);
+      filter: brightness(1.06);
+    }
+
+    .btn-glass {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      border: 1px solid var(--border-metal-bright);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-glass:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--cyan);
+      background: rgba(15, 23, 42, 0.9);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.14);
+      transform: translateY(-2px);
+    }
+
+    /* ================= DIGITAL OSCILLOSCOPE PANEL ================= */
+    .scope-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .scope-instrument {
+      background: var(--glass-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-metal-bright);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem 1.05rem 1rem;
+      box-shadow:
+        0 24px 50px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .scope-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .scope-id {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-secondary);
       letter-spacing: 0.04em;
-      color: var(--text-light);
-      margin-bottom: 1rem;
     }
 
-    .stat-grid {
+    .scope-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .scope-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .scope-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.28rem 0.62rem;
+      border-radius: 7px;
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-metal);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .scope-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-metal-bright);
+    }
+
+    .scope-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .scope-screen-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: #050811;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+    }
+
+    #heroScopeCanvas {
+      display: block;
+      width: 100%;
+      height: 224px;
+    }
+
+    .scope-telemetry {
+      margin-top: 0.68rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+    }
+
+    .ch-badges {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .ch-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ch-swatch {
+      width: 9px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .telemetry-cards {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
     }
 
-    .stat-item {
-      background: var(--surface-soft);
+    .tele-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-metal);
       border-radius: var(--radius-md);
-      padding: 0.85rem 1rem;
+      padding: 0.82rem 0.9rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.2s, transform 0.2s;
     }
 
-    .stat-value {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
+    .tele-card:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+      transform: translateY(-2px);
     }
 
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
+    .tele-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
     }
 
-    /* Main Content */
+    .tele-val.copper { color: #FBBF24; }
+    .tele-val.cyan { color: var(--cyan); }
+    .tele-val.emerald { color: #34D399; }
+
+    .tele-lbl {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 0.22rem;
+    }
+
+    /* ================= MAIN WORKSPACE ================= */
     .container {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 2.25rem 1.25rem 4rem;
+      padding: 2.75rem 1.5rem 4.5rem;
     }
 
     .section-head {
@@ -305,125 +547,191 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      gap: 1.25rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 0.35rem;
     }
 
     .section-head h2 {
-      font-size: 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 1.6rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
     .section-head p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-top: 0.2rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      margin-top: 0.25rem;
     }
 
-    .search-box {
+    /* Instrument Control Panel Search */
+    .console-search {
       position: relative;
       width: 100%;
-      max-width: 320px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      max-width: 390px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-metal-bright);
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--text);
-      outline: none;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(56, 189, 248, 0);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .search-box input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    .console-search:focus-within {
+      border-color: var(--cyan);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.18);
     }
 
-    .search-box svg {
+    .console-search .search-prefix {
       position: absolute;
       left: 0.85rem;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--copper);
       pointer-events: none;
     }
 
-    /* Chapter Cards Grid */
+    .console-search input {
+      width: 100%;
+      padding: 0.78rem 1rem 0.78rem 4.35rem;
+      border: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .console-search input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* ================= MODULE CARDS GRID ================= */
     .chapters-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.35rem;
+      gap: 1.4rem;
     }
 
     .chapter-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-metal);
       border-radius: var(--radius-lg);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      padding: 1.55rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .chapter-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 22px 46px -12px rgba(0, 0, 0, 0.75), 0 0 26px rgba(245, 158, 11, 0.10);
+    }
+
+    .chapter-card.theme-cyan:hover {
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 22px 46px -12px rgba(0, 0, 0, 0.75), 0 0 26px rgba(56, 189, 248, 0.12);
     }
 
     .chapter-header {
       display: flex;
       align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .chapter-head-left {
+      display: flex;
+      align-items: flex-start;
       gap: 0.95rem;
     }
 
+    .module-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.34rem 0.68rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.10);
+      color: #FBBF24;
+    }
+
+    .theme-cyan .module-badge {
+      border-color: rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.10);
+      color: var(--cyan);
+    }
+
+    .theme-emerald .module-badge {
+      border-color: rgba(16, 185, 129, 0.38);
+      background: rgba(16, 185, 129, 0.10);
+      color: #34D399;
+    }
+
+    .theme-violet .module-badge {
+      border-color: rgba(167, 139, 250, 0.38);
+      background: rgba(167, 139, 250, 0.10);
+      color: var(--violet);
+    }
+
     .chapter-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-
-    .theme-blue .chapter-icon { background: var(--primary-soft); color: var(--primary); }
-    .theme-teal .chapter-icon { background: var(--teal-soft); color: var(--teal); }
-    .theme-amber .chapter-icon { background: var(--amber-soft); color: var(--amber); }
-    .theme-violet .chapter-icon { background: var(--violet-soft); color: var(--violet); }
-
-    .chapter-tag {
-      display: inline-block;
-      font-size: 0.75rem;
+      font-family: var(--font-mono);
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-light);
-      margin-bottom: 0.15rem;
+      font-size: 0.95rem;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border-metal-bright);
+      color: #FBBF24;
     }
+
+    .theme-cyan .chapter-icon { color: var(--cyan); }
+    .theme-emerald .chapter-icon { color: #34D399; }
+    .theme-violet .chapter-icon { color: var(--violet); }
 
     .chapter-title {
-      font-size: 1.15rem;
+      font-family: var(--font-sans);
+      font-size: 1.14rem;
       font-weight: 700;
       line-height: 1.35;
-      color: var(--text);
+      color: var(--text-primary);
     }
 
     .chapter-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
     }
 
-    /* Lesson List inside each chapter */
     .lesson-list {
       list-style: none;
       display: flex;
@@ -437,149 +745,247 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.7rem 0.9rem;
+      padding: 0.72rem 0.95rem;
       border-radius: var(--radius-md);
-      background: var(--surface-soft);
-      border: 1px solid transparent;
-      font-size: 0.88rem;
+      background: rgba(9, 13, 22, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.10);
+      font-size: 0.87rem;
       font-weight: 500;
-      transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
     }
 
     .lesson-link:hover {
-      background: #ffffff;
-      border-color: var(--primary);
-      color: var(--primary-dark);
-      transform: translateX(2px);
+      background: rgba(30, 41, 59, 0.72);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: var(--text-primary);
+      transform: translateX(3px);
+    }
+
+    .lesson-link.ready {
+      color: var(--text-primary);
+      border-color: rgba(16, 185, 129, 0.24);
+    }
+
+    .lesson-link.ready:hover {
+      border-color: rgba(245, 158, 11, 0.58);
+      background: rgba(245, 158, 11, 0.08);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.10);
     }
 
     .lesson-name {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.62rem;
     }
 
     .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #94a3b8;
+      background: #475569;
       flex-shrink: 0;
     }
 
     .lesson-link.ready .dot {
-      background: #10b981;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
     }
 
     .status-pill {
-      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 600;
-      padding: 0.2rem 0.55rem;
+      padding: 0.22rem 0.62rem;
       border-radius: 999px;
-      background: #e2e8f0;
+      background: rgba(51, 65, 85, 0.55);
       color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.14);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .lesson-link.ready .status-pill {
-      background: #dcfce7;
-      color: #15803d;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34D399;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .lesson-link.ready:hover .status-pill {
+      background: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .empty-state {
       display: none;
       text-align: center;
-      padding: 2.5rem 1rem;
-      background: var(--surface);
-      border: 1px dashed var(--border);
+      padding: 2.5rem 1.25rem;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px dashed var(--border-metal-bright);
       border-radius: var(--radius-lg);
-      color: var(--text-muted);
-      margin-top: 1rem;
+      color: var(--text-secondary);
+      margin-top: 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
     }
 
-    /* Kho Bài giảng Bổ trợ Toán - Lý */
+    /* ================= KNOWLEDGE TREE & SUPPLEMENTS ================= */
     .bo-tro-section {
-      margin-top: 2.75rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
+      margin-top: 3.4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border-metal);
+    }
+
+    .tier-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1.65rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FCD34D;
+    }
+
+    .tier-heading.tier-2 {
+      color: var(--cyan);
+      margin-top: 2.2rem;
+    }
+
+    .tier-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #FBBF24;
+    }
+
+    .tier-heading.tier-2 .tier-code {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
     }
 
     .bo-tro-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 1.1rem;
-      margin-top: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
     }
 
     .bo-tro-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-metal);
       border-radius: var(--radius-lg);
-      padding: 1.25rem;
+      padding: 1.3rem;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
-      text-decoration: none;
+      gap: 0.65rem;
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bo-tro-card.fp-card {
+      border-color: rgba(245, 158, 11, 0.24);
     }
 
     .bo-tro-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--primary);
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.7), 0 0 22px rgba(56, 189, 248, 0.12);
+    }
+
+    .bo-tro-card.fp-card:hover {
+      border-color: rgba(245, 158, 11, 0.62);
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.7), 0 0 24px rgba(245, 158, 11, 0.15);
     }
 
     .bo-tro-pill {
       align-self: flex-start;
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 0.22rem 0.62rem;
+      padding: 0.24rem 0.62rem;
       border-radius: 999px;
+      border: 1px solid;
     }
 
-    .bo-tro-pill.teal { background: var(--teal-soft); color: var(--teal); border: 1px solid #99f6e4; }
-    .bo-tro-pill.violet { background: var(--violet-soft); color: var(--violet); border: 1px solid #ddd6fe; }
-    .bo-tro-pill.blue { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #bfdbfe; }
-    .bo-tro-pill.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .bo-tro-pill.copper { background: rgba(245, 158, 11, 0.12); color: #FBBF24; border-color: rgba(245, 158, 11, 0.35); }
+    .bo-tro-pill.cyan { background: rgba(56, 189, 248, 0.12); color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
+    .bo-tro-pill.emerald { background: rgba(16, 185, 129, 0.12); color: #34D399; border-color: rgba(16, 185, 129, 0.35); }
+    .bo-tro-pill.violet { background: rgba(167, 139, 250, 0.12); color: var(--violet); border-color: rgba(167, 139, 250, 0.35); }
 
     .bo-tro-card h3 {
+      font-family: var(--font-sans);
       font-size: 1rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--text-primary);
+      line-height: 1.38;
     }
 
     .bo-tro-card p {
       font-size: 0.85rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       flex-grow: 1;
+      line-height: 1.58;
     }
 
     .bo-tro-cta {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--primary-dark);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cyan);
       margin-top: 0.2rem;
     }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 1.5rem 1.25rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-light);
+    .fp-card .bo-tro-cta {
+      color: #FBBF24;
     }
 
-    /* Responsive Mobile & Tablet */
-    @media (max-width: 860px) {
+    /* KaTeX Dark Theme Tuning */
+    .katex { font-size: 1.03em; color: #F1F5F9; }
+    .katex a[href*="goc_"],
+    .katex a[href*="bo_tro"],
+    .katex a[href*="chuong"] {
+      color: #FBBF24 !important;
+      text-decoration: none;
+      border-bottom: none;
+      border-radius: 3px;
+    }
+    .katex a[href*="goc_"]:not(:has(.underline-line)),
+    .katex a[href*="bo_tro"]:not(:has(.underline-line)),
+    .katex a[href*="chuong"]:not(:has(.underline-line)) {
+      border-bottom: 1.5px solid #38BDF8;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      border-top: 1px solid var(--border-metal);
+      background: rgba(9, 13, 22, 0.9);
+      padding: 1.65rem 1.5rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    footer span.hl {
+      color: var(--copper);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
       .hero-inner {
         grid-template-columns: 1fr;
-        padding: 2.25rem 1.25rem 2rem;
+        padding: 2.5rem 1.25rem 2.25rem;
       }
 
       .chapters-grid {
@@ -587,453 +993,478 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 720px) {
       .nav-links {
         display: none;
       }
 
-      .topbar-inner {
-        padding: 0.75rem 1rem;
+      .telemetry-cards {
+        grid-template-columns: 1fr;
       }
 
-      .container {
-        padding: 1.75rem 1rem 3rem;
-      }
-
-      .chapter-card {
-        padding: 1.2rem;
-      }
-
-      .search-box {
+      .console-search {
         max-width: 100%;
       }
-    }
-  
-    /* Academic LaTeX / KaTeX Publishing Style */
-    .formula-box {
-      background: #f8fafc !important;
-      color: #0f172a !important;
-      border: 1.5px solid #cbd5e1 !important;
-      border-left: 4px solid var(--primary, #2563eb) !important;
-      border-radius: 12px !important;
-      padding: 0.95rem 1.25rem !important;
-      display: block !important;
-      text-align: center !important;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-    .formula-box .formula-title {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #475569;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.45rem;
-    }
-    .formula-box .formula-chip {
-      font-family: "Be Vietnam Pro", system-ui, serif !important;
-      color: #0f172a !important;
-      font-weight: 500 !important;
-      font-size: 1.04rem !important;
-      display: block;
-    }
-    .katex { font-size: 1.08em; }
-    .katex-display { margin: 0.55em 0 !important; overflow-x: auto; overflow-y: hidden; }
-    .katex a[href*="goc_"] {
-      color: #92400e !important;
-      border-bottom: 1.5px dotted #d97706;
-      border-radius: 2px;
-      padding: 0 1px;
-      text-decoration: none;
-    }
-    .katex a[href*="goc_"]:hover { background: rgba(251, 191, 36, 0.22); }
-    .katex a[href*="bo_tro"] {
-      color: #1d4ed8 !important;
-      border-bottom: 1.5px dashed #7c3aed;
-      text-decoration: none;
-    }
-    .katex a[href*="chuong"] {
-      color: #0f766e !important;
-      border-bottom: 1.5px solid #14b8a6;
-      text-decoration: none;
+
+      .topbar-inner, .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#" class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 12h4l2.5-6 4 12 2.5-6h7" />
-          </svg>
-        </div>
-        <div>
-          Mạch điện 1
-          <span class="brand-sub">Học liệu Tương tác &amp; Mô phỏng</span>
-        </div>
-      </a>
+  <div class="pcb-backdrop" aria-hidden="true"></div>
+  <!-- Subtle PCB Traces Pattern (Opacity 0.06) -->
+  <svg class="pcb-traces-svg" aria-hidden="true">
+    <defs>
+      <pattern id="pcbTracePattern" width="240" height="240" patternUnits="userSpaceOnUse">
+        <path d="M0 40 H70 L95 65 H175 M40 0 V55 L65 80 V180 L90 205 H240" fill="none" stroke="#38BDF8" stroke-width="1.2" />
+        <path d="M130 0 V45 L155 70 H240 M0 165 H55 L80 140 H195 L220 165 V240" fill="none" stroke="#F59E0B" stroke-width="1.1" />
+        <circle cx="70" cy="40" r="3" fill="none" stroke="#38BDF8" stroke-width="1.2" />
+        <circle cx="175" cy="65" r="3.5" fill="none" stroke="#F59E0B" stroke-width="1.2" />
+        <circle cx="80" cy="140" r="3" fill="none" stroke="#38BDF8" stroke-width="1.2" />
+        <circle cx="155" cy="70" r="3" fill="none" stroke="#F59E0B" stroke-width="1.2" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#pcbTracePattern)" />
+  </svg>
 
-      <nav class="nav-links" aria-label="Điều hướng chương">
-        <a href="#chuong-1">Chương 1</a>
-        <a href="#chuong-2">Chương 2</a>
-        <a href="#chuong-3">Chương 3</a>
-        <a href="#chuong-4">Chương 4</a>
-        <a href="#bo-tro" style="background:var(--violet-soft);color:var(--violet);font-weight:700;">Bổ trợ Toán–Lý</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <div>
-        <div class="badge">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-          </svg>
-          Học liệu Tương tác &amp; Trực quan
-        </div>
-        <h1>Cổng học tập môn <span>Mạch điện 1</span></h1>
-        <p>
-          Hệ thống hóa kiến thức trọng tâm, công thức và các bài giảng mô phỏng trực quan,
-          dễ hiểu. Chọn chương học bên dưới để bắt đầu.
-        </p>
-        <div class="hero-actions">
-          <a href="#muc-luc" class="btn btn-primary">
-            Xem mục lục các chương
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M5 12h14M12 5l7 7-7 7" />
+  <div class="page-shell">
+    <!-- NAVBAR -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand" id="top">
+          <div class="brand-logo" aria-hidden="true">
+            <!-- Bespoke Vector Logo: Inductor Coil + Precision Sine Wave -->
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <defs>
+                <linearGradient id="logoGrad" x1="2" y1="6" x2="30" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FCD34D" />
+                  <stop offset="50%" stop-color="#F59E0B" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <!-- Inductor loops -->
+              <path d="M4 13 H7 C7 8.5, 11.5 8.5, 11.5 13 C11.5 8.5, 16 8.5, 16 13 C16 8.5, 20.5 8.5, 20.5 13 C20.5 8.5, 25 8.5, 25 13 H28" stroke="url(#logoGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Integrated Sine Signal below -->
+              <path d="M4 22 C7.5 16.5, 10.5 16.5, 14 22 C17.5 27.5, 20.5 27.5, 24 22 L28 19" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+              <circle cx="4" cy="13" r="1.6" fill="#FBBF24" />
+              <circle cx="28" cy="13" r="1.6" fill="#38BDF8" />
             </svg>
-          </a>
-          <a href="#chuong-1" class="btn btn-outline">Bắt đầu từ Chương 1</a>
-        </div>
+          </div>
+          <div class="brand-copy">
+            <div class="brand-title-row">
+              <span class="brand-title">MẠCH ĐIỆN 1</span>
+              <span class="brand-divider">|</span>
+            </div>
+            <span class="brand-sub">Hệ thống Học liệu Mô phỏng &amp; Chuẩn hóa Kỹ thuật</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Điều hướng chương">
+          <a href="#chuong-1" class="nav-link">Chương 1</a>
+          <a href="#chuong-2" class="nav-link">Chương 2</a>
+          <a href="#chuong-3" class="nav-link">Chương 3</a>
+          <a href="#chuong-4" class="nav-link">Chương 4</a>
+          <a href="#bo-tro" class="nav-link knowledge-cta">Cây Tri Thức Gốc (Toán – Lý)</a>
+        </nav>
       </div>
+    </header>
 
-      <aside class="hero-card" aria-label="Tổng quan học phần">
-        <div class="hero-card-title">Tổng quan lộ trình</div>
-        <div class="stat-grid">
-          <div class="stat-item">
-            <div class="stat-value">04</div>
-            <div class="stat-label">Chương trọng tâm</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value">12+</div>
-            <div class="stat-label">Chuyên đề bài giảng</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value">HTML5</div>
-            <div class="stat-label">Mô phỏng trực tiếp</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value">Mobile</div>
-            <div class="stat-label">Học tốt trên mọi thiết bị</div>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <main class="container" id="muc-luc">
-    <div class="section-head">
-      <div>
-        <h2>Mục lục các chương</h2>
-        <p>Nhấn vào từng chuyên đề để mở bài giảng tương tác (đang tiếp tục cập nhật link).</p>
-      </div>
-      <div class="search-box">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
-        <input type="search" id="searchInput" placeholder="Tìm nhanh chương hoặc chủ đề..." aria-label="Tìm nhanh chương hoặc chủ đề" />
-      </div>
-    </div>
-
-    <div class="chapters-grid" id="chaptersGrid">
-      <!-- CHƯƠNG 1 -->
-      <article class="chapter-card theme-blue" id="chuong-1" data-keywords="khai niem co ban dinh luat mach kirchhoff dien tro nguon mat luoi dien the nut">
-        <div class="chapter-header">
-          <div class="chapter-icon">C1</div>
-          <div>
-            <span class="chapter-tag">Chương 1</span>
-            <h3 class="chapter-title">Khái niệm cơ bản &amp; Định luật mạch</h3>
-          </div>
-        </div>
-        <p class="chapter-desc">
-          Các đại lượng đặc trưng (dòng điện, điện áp, công suất), phần tử R–L–C, nguồn tác động,
-          định luật Kirchhoff và các phương pháp phân tích mạch tổng quát.
-        </p>
-        <ul class="lesson-list">
-          <!-- Gắn link bài giảng thực tế vào thuộc tính href bên dưới -->
-          <li>
-            <a href="chuong1_bai1.html" class="lesson-link" title="Mở bài giảng 1.1">
-              <span class="lesson-name"><span class="dot"></span>1.1 Khái niệm cơ bản &amp; Quy ước dấu</span>
-              <span class="status-pill">Mở bài</span>
-            </a>
-          </li>
-          <li>
-            <a href="chuong1_bai2.html" class="lesson-link" title="Mở bài giảng 1.2">
-              <span class="lesson-name"><span class="dot"></span>1.2 Các phần tử mạch hai cực &amp; bốn cực</span>
-              <span class="status-pill">Mở bài</span>
-            </a>
-          </li>
-          <li>
-            <a href="chuong1_bai3.html" class="lesson-link" title="Mở bài giảng 1.3">
-              <span class="lesson-name"><span class="dot"></span>1.3 Công suất &amp; Năng lượng trong mạch điện</span>
-              <span class="status-pill">Mở bài</span>
-            </a>
-          </li>
-          <li>
-            <a href="chuong1_bai4.html" class="lesson-link" title="Mở bài giảng 1.4">
-              <span class="lesson-name"><span class="dot"></span>1.4 Phân loại mạch điện (Tập trung/Rải, Tuyến tính, Dừng)</span>
-              <span class="status-pill">Mở bài</span>
-            </a>
-          </li>
-          <li>
-            <a href="chuong1_bai5.html" class="lesson-link" title="Mở bài giảng 1.5">
-              <span class="lesson-name"><span class="dot"></span>1.5 Các định luật cơ bản của mạch điện (KCL &amp; KVL)</span>
-              <span class="status-pill">Mở bài</span>
-            </a>
-          </li>
-          <li>
-            <a href="#chuong-1" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>1.6 Phương pháp Dòng mắt lưới &amp; Điện thế nút</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-        </ul>
-      </article>
-
-      <!-- CHƯƠNG 2 -->
-      <article class="chapter-card theme-teal" id="chuong-2" data-keywords="xoay chieu hinh sin xac lap so phuc phasor tong tro cong suat cong huong ho cam">
-        <div class="chapter-header">
-          <div class="chapter-icon">C2</div>
-          <div>
-            <span class="chapter-tag">Chương 2</span>
-            <h3 class="chapter-title">Mạch điện xoay chiều hình sin xác lập</h3>
-          </div>
-        </div>
-        <p class="chapter-desc">
-          Biểu diễn tín hiệu điều hòa bằng vectơ quay và số phức, tổng trở phức, công suất P–Q–S,
-          hiện tượng cộng hưởng và mạch có hỗ cảm.
-        </p>
-        <ul class="lesson-list">
-          <li>
-            <a href="#chuong-2" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>2.1 Liên hệ RLC, lượng giác &amp; số phức</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-          <li>
-            <a href="#chuong-2" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>2.2 Công suất P, Q, S &amp; Bù hệ số công suất</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-          <li>
-            <a href="#chuong-2" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>2.3 Cộng hưởng nối tiếp, song song &amp; Hỗ cảm</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-        </ul>
-      </article>
-
-      <!-- CHƯƠNG 3 -->
-      <article class="chapter-card theme-amber" id="chuong-3" data-keywords="mach ba pha doi xung khong doi xung dau sao tam giac cong suat wattmet">
-        <div class="chapter-header">
-          <div class="chapter-icon">C3</div>
-          <div>
-            <span class="chapter-tag">Chương 3</span>
-            <h3 class="chapter-title">Mạch ba pha</h3>
-          </div>
-        </div>
-        <p class="chapter-desc">
-          Hệ thống nguồn và tải ba pha đấu sao (Y) – tam giác (Δ), giải mạch ba pha đối xứng,
-          không đối xứng và phương pháp đo công suất ba pha.
-        </p>
-        <ul class="lesson-list">
-          <li>
-            <a href="#chuong-3" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>3.1 Nguồn ba pha &amp; Liên hệ áp dây – áp pha</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-          <li>
-            <a href="#chuong-3" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>3.2 Giải mạch ba pha đối xứng &amp; lệch pha</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-          <li>
-            <a href="#chuong-3" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>3.3 Công suất ba pha &amp; Phương pháp 2 Wattmet</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-        </ul>
-      </article>
-
-      <!-- CHƯƠNG 4 -->
-      <article class="chapter-card theme-violet" id="chuong-4" data-keywords="qua trinh qua do dong ngat dieu kien dau laplace rc rl rlc cap 1 cap 2">
-        <div class="chapter-header">
-          <div class="chapter-icon">C4</div>
-          <div>
-            <span class="chapter-tag">Chương 4</span>
-            <h3 class="chapter-title">Quá trình quá độ</h3>
-          </div>
-        </div>
-        <p class="chapter-desc">
-          Luật đóng ngắt, xác định điều kiện đầu, giải mạch quá độ cấp 1 &amp; cấp 2 bằng
-          phương pháp kinh điển và phương pháp toán tử Laplace.
-        </p>
-        <ul class="lesson-list">
-          <li>
-            <a href="#chuong-4" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>4.1 Luật đóng ngắt &amp; Sơ đồ điều kiện đầu</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-          <li>
-            <a href="#chuong-4" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>4.2 Phương pháp kinh điển (Mạch RL, RC, RLC)</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-          <li>
-            <a href="#chuong-4" class="lesson-link" title="Chờ gắn link bài giảng">
-              <span class="lesson-name"><span class="dot"></span>4.3 Phương pháp toán tử Laplace trong mạch điện</span>
-              <span class="status-pill">Sắp ra mắt</span>
-            </a>
-          </li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="empty-state" id="emptyState">
-      Không tìm thấy chương hoặc chuyên đề phù hợp với từ khóa bạn nhập.
-    </div>
-
-    <!-- KHO BÀI GIẢNG BỔ TRỢ TOÁN - LÝ & GỐC RỄ NHÂN LOẠI -->
-    <section class="bo-tro-section" id="bo-tro" aria-labelledby="bo-tro-heading">
-      <div class="section-head" style="margin-bottom:0.25rem;">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-inner">
         <div>
-          <h2 id="bo-tro-heading">Kho Gốc rễ Nhân loại (First Principles) &amp; Bổ trợ Toán &ndash; Lý</h2>
-          <p>Truy nguyên mọi công thức mạch điện về tận định luật vũ trụ và vật lý sơ khai, kết hợp mô phỏng chuyển động Canvas 60 FPS.</p>
+          <div class="std-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            CHUẨN HÓA THEO IEC 60050 &bull; IEEE &bull; TCVN
+          </div>
+          <h1>
+            Phòng thí nghiệm Số &amp; Hệ thống Tri thức
+            <span class="copper-accent">Mạch điện 1</span>
+          </h1>
+          <p class="hero-desc">
+            Kiến trúc học liệu chuẩn hàn lâm kết hợp công thức LaTeX sắc nét,
+            mạng liên kết truy nguyên Gốc rễ Nhân loại (First Principles) và hệ thống mô phỏng thời gian thực 60 FPS.
+          </p>
+          <div class="hero-actions">
+            <a href="#muc-luc" class="btn btn-copper">
+              Khám phá Hệ thống Module
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="chuong1_bai1.html" class="btn btn-glass">
+              Mở Bài 1.1: Khái niệm cơ bản
+            </a>
+          </div>
         </div>
-      </div>
 
-      <h3 style="margin-top:1.15rem;font-size:1.05rem;font-weight:800;color:#92400e;">Tầng 1 &bull; Gốc rễ Tri thức Nhân loại (First Principles &amp; Phả hệ Công thức)</h3>
-      <div class="bo-tro-grid">
-        <a href="bo_tro/goc_dien_ap_dong_dien.html" class="bo-tro-card" style="border-color:#99f6e4;">
-          <span class="bo-tro-pill teal">Gốc rễ #1 &bull; Coulomb &ndash; Volta &ndash; Amp&egrave;re</span>
-          <h3>Điện tích q, Công A, Điện áp U &amp; Dòng I</h3>
-          <p>Từ lực Coulomb F và công cơ học A = F&middot;s suy ra U = A/q và lưu lượng I = dq/dt kèm phả hệ công thức.</p>
-          <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
-        </a>
+        <!-- LIVE DIGITAL OSCILLOSCOPE + ACTUAL STATS -->
+        <div class="scope-stack">
+          <div class="scope-instrument" aria-label="Máy hiện sóng Kỹ thuật số mô phỏng sóng 3 pha và vector quay">
+            <div class="scope-topbar">
+              <div class="scope-id">
+                <span class="scope-led" id="scopeLed"></span>
+                <span>OSC-MD1 // DIGITAL LAB SCOPE</span>
+              </div>
+              <div class="scope-controls">
+                <button type="button" class="scope-btn active" id="mode3PhaseBtn">3-Phase AC</button>
+                <button type="button" class="scope-btn" id="modePhasorBtn">Phasor Vector</button>
+                <button type="button" class="scope-btn" id="scopeRunBtn">RUN</button>
+              </div>
+            </div>
 
-        <a href="bo_tro/goc_cong_suat_nang_luong.html" class="bo-tro-card" style="border-color:#fecaca;">
-          <span class="bo-tro-pill amber">Gốc rễ #2 &bull; Watt &ndash; Joule</span>
-          <h3>Công suất P = A/t, p = u&middot;i &amp; UI&middot;cos&varphi;</h3>
-          <p>Chuỗi chứng minh từ công suất cơ học của James Watt đến công thức công suất tức thời p(t) và xoay chiều P = UI&middot;cos&varphi;.</p>
-          <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
-        </a>
+            <div class="scope-screen-wrap">
+              <canvas id="heroScopeCanvas" width="560" height="230"></canvas>
+            </div>
 
-        <a href="bo_tro/goc_dinh_luat_ohm.html" class="bo-tro-card" style="border-color:#fde68a;">
-          <span class="bo-tro-pill amber">Gốc rễ #3 &bull; Ohm &ndash; Drude</span>
-          <h3>Định luật Ohm nguyên thủy &amp; R = &rho;l/S</h3>
-          <p>Hoạt hình electron va chạm mạng tinh thể kim loại giải thích nguồn gốc R = &rho;&middot;l/S và u = R&middot;i, U&#775; = Z&middot;I&#775;.</p>
-          <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
-        </a>
+            <div class="scope-telemetry">
+              <div class="ch-badges">
+                <span class="ch-tag"><span class="ch-swatch" style="background:#F59E0B;"></span>L1 (0&deg;)</span>
+                <span class="ch-tag"><span class="ch-swatch" style="background:#38BDF8;"></span>L2 (&minus;120&deg;)</span>
+                <span class="ch-tag"><span class="ch-swatch" style="background:#34D399;"></span>L3 (+120&deg;)</span>
+              </div>
+              <span id="scopeReadout">f = 50.00 Hz &bull; &omega; = 314.16 rad/s &bull; TRIG: AUTO</span>
+            </div>
+          </div>
 
-        <a href="bo_tro/goc_bao_toan_nang_luong.html" class="bo-tro-card" style="border-color:#ddd6fe;">
-          <span class="bo-tro-pill violet">Gốc rễ #4 &bull; Bảo toàn Vũ trụ &ndash; Kirchhoff</span>
-          <h3>Bảo toàn Điện tích &amp; Năng lượng &rarr; KCL, KVL</h3>
-          <p>Vì sao KCL là Bảo toàn điện tích và KVL là tính chất trường thế bảo toàn năng lượng trên vòng kín.</p>
-          <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
-        </a>
-
-        <a href="bo_tro/goc_tu_truong_faraday.html" class="bo-tro-card" style="border-color:#bfdbfe;">
-          <span class="bo-tro-pill blue">Gốc rễ #5 &bull; Faraday &ndash; Lenz &ndash; Maxwell</span>
-          <h3>Cảm ứng Từ thông e = &minus;d&Phi;/dt &rarr; L, M &amp; Sóng</h3>
-          <p>Hoạt hình nam châm dao động sinh dòng cảm ứng, từ đó sinh ra u<sub>L</sub> = L&middot;di/dt, hỗ cảm M và đường dây dài.</p>
-          <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
-        </a>
-      </div>
-
-      <h3 style="margin-top:1.75rem;font-size:1.05rem;font-weight:800;color:#1e3a8a;">Tầng 2 &bull; Cầu nối Toán &ndash; Lý, Bách khoa Phần tử &amp; Quy chuẩn Quốc tế</h3>
-      <div class="bo-tro-grid">
-        <a href="bo_tro/bo_tro_luong_giac.html" class="bo-tro-card">
-          <span class="bo-tro-pill teal">Nền tảng #1 &bull; Canvas 60FPS</span>
-          <h3>Lượng giác &amp; Sóng hình sin</h3>
-          <p>Hoạt hình quay điểm trên vòng tròn lượng giác chiếu trực tiếp thành sóng sin, trực quan hóa &omega;, chu kỳ T và sớm/trễ pha.</p>
-          <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
-        </a>
-
-        <a href="bo_tro/bo_tro_so_phuc.html" class="bo-tro-card">
-          <span class="bo-tro-pill violet">Nền tảng #2 &bull; Canvas 60FPS</span>
-          <h3>Số phức, Số ảo j &amp; Phasor</h3>
-          <p>Hoạt hình phép nhân &times;j xoay vector +90&deg; trên mặt phẳng phức, công thức Euler e<sup>j&varphi;</sup> và cộng vector quay RL/RC.</p>
-          <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
-        </a>
-
-        <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html" class="bo-tro-card">
-          <span class="bo-tro-pill blue">Nền tảng #3 &bull; Canvas 60FPS</span>
-          <h3>Đại số tuyến tính &amp; Ma trận</h3>
-          <p>Mô phỏng dòng hạt mạch 2 mắt lưới đồng bộ với ma trận [Z]&middot;[I] = [E], định thức Cramer và tính chất tỷ lệ – xếp chồng.</p>
-          <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
-        </a>
-
-        <a href="bo_tro/bo_tro_vi_tich_phan.html" class="bo-tro-card">
-          <span class="bo-tro-pill amber">Nền tảng #4 &bull; Canvas 60FPS</span>
-          <h3>Đạo hàm, Tích phân &amp; Vi phân</h3>
-          <p>Hoạt hình quét tiếp tuyến (đạo hàm i<sub>C</sub> = C&middot;du/dt, từ thông d&Phi;/dt) và tô diện tích tích lũy (tích phân tụ C, năng lượng W).</p>
-          <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
-        </a>
-
-        <a href="bo_tro/quy_chuan_quoc_te.html" class="bo-tro-card">
-          <span class="bo-tro-pill teal">Quy chuẩn #5 &bull; IEC / IEEE / GOST</span>
-          <h3>Quy chuẩn Quốc tế &amp; TCVN</h3>
-          <p>Đối chiếu trực quan ký hiệu &amp; quy ước giữa IEC, EN, DIN (Châu Âu), IEEE, ANSI, NEMA (Mỹ), GOST (Nga) và TCVN (Việt Nam).</p>
-          <span class="bo-tro-cta">Mở bảng đối chiếu &rarr;</span>
-        </a>
-
-        <a href="bo_tro/bo_tro_linh_kien_rlc.html" class="bo-tro-card">
-          <span class="bo-tro-pill teal">Bách khoa #6 &bull; Canvas 60FPS</span>
-          <h3>Điện trở, Cuộn cảm, Tụ điện &amp; Z</h3>
-          <p>Hoạt hình cơ chế vi mô bên trong R (va chạm nhiệt), L (đường sức từ) và C (điện trường bản cực) cùng tổng trở phức Z.</p>
-          <span class="bo-tro-cta">Mở mô phỏng R-L-C &rarr;</span>
-        </a>
-
-        <a href="bo_tro/bo_tro_nguon_mach.html" class="bo-tro-card">
-          <span class="bo-tro-pill amber">Bách khoa #7 &bull; Canvas 60FPS</span>
-          <h3>Nguồn áp, Nguồn dòng &amp; Phụ thuộc</h3>
-          <p>Đặc tuyến U&ndash;I của nguồn lý tưởng vs thực tế và 4 loại nguồn phụ thuộc (VCVS, VCCS, CCVS, CCCS) trong điện tử.</p>
-          <span class="bo-tro-cta">Mở mô phỏng Nguồn &rarr;</span>
-        </a>
-
-        <a href="bo_tro/bo_tro_dinh_luat_mach.html" class="bo-tro-card">
-          <span class="bo-tro-pill blue">Bách khoa #8 &bull; Canvas 60FPS</span>
-          <h3>Ohm, KCL, KVL &amp; Mắt lưới / Nút</h3>
-          <p>Kiểm chứng đồng thời 3 định luật cơ bản và so sánh trực tiếp phương pháp Dòng mắt lưới với Điện thế nút.</p>
-          <span class="bo-tro-cta">Mở mô phỏng Định luật &rarr;</span>
-        </a>
-
-        <a href="bo_tro/bo_tro_nang_luong_vat_ly.html" class="bo-tro-card">
-          <span class="bo-tro-pill violet">Bách khoa #9 &bull; Canvas 60FPS</span>
-          <h3>Công suất, Bảo toàn &amp; Cộng hưởng</h3>
-          <p>Hoạt hình trao đổi năng lượng điện&ndash;từ trường W<sub>C</sub> &harr; W<sub>L</sub>, dao động quá độ và tương tự lò xo &ndash; thủy lực.</p>
-          <span class="bo-tro-cta">Mở mô phỏng Vật lý &rarr;</span>
-        </a>
+          <div class="telemetry-cards" aria-label="Thông số thực tế của hệ thống học liệu">
+            <div class="tele-card">
+              <div class="tele-val copper">05 / 15</div>
+              <div class="tele-lbl">Chuyên đề đã xuất bản</div>
+            </div>
+            <div class="tele-card">
+              <div class="tele-val cyan">37 / 387</div>
+              <div class="tele-lbl">Trang đã phủ (9.56%)</div>
+            </div>
+            <div class="tele-card">
+              <div class="tele-val emerald">14 + HTML5</div>
+              <div class="tele-lbl">Kho Toán–Lý &amp; Mô phỏng</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
 
-  <footer>
-    Mạch điện 1 &bull; Dự án học liệu tương tác cá nhân
-  </footer>
+    <!-- MAIN CONTENT: MODULES & KNOWLEDGE BASE -->
+    <main class="container" id="muc-luc">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">// CURRICULUM ARCHITECTURE</div>
+          <h2>Hệ thống Module &amp; Chuyên đề Học phần</h2>
+          <p>Nhấn vào từng chuyên đề có chấm xanh để mở bài giảng tương tác và mô phỏng trực tiếp.</p>
+        </div>
+        <div class="console-search">
+          <span class="search-prefix">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            FIND:
+          </span>
+          <input type="search" id="searchInput" placeholder="Lọc theo tên bài, công thức, KCL, RLC..." aria-label="Tìm nhanh module hoặc chuyên đề" />
+        </div>
+      </div>
+
+      <div class="chapters-grid" id="chaptersGrid">
+        <!-- MODULE 01 / CHƯƠNG 1 -->
+        <article class="chapter-card" id="chuong-1" data-keywords="module 01 chuong 1 khai niem co ban dinh luat mach kirchhoff kcl kvl dien tro nguon mat luoi dien the nut u i p w">
+          <div class="chapter-header">
+            <div class="chapter-head-left">
+              <div class="chapter-icon">01</div>
+              <div>
+                <h3 class="chapter-title">Khái niệm cơ bản &amp; Định luật mạch</h3>
+              </div>
+            </div>
+            <span class="module-badge">MODULE 01</span>
+          </div>
+          <p class="chapter-desc">
+            Các đại lượng đặc trưng ($u, i, p, W$), phần tử $R\text{–}L\text{–}C$, nguồn độc lập &amp; phụ thuộc, định luật Kirchhoff (KCL, KVL) và phân tích mạch tổng quát.
+          </p>
+          <ul class="lesson-list">
+            <li>
+              <a href="chuong1_bai1.html" class="lesson-link ready" title="Mở bài giảng 1.1">
+                <span class="lesson-name"><span class="dot"></span>1.1 Khái niệm cơ bản &amp; Quy ước dấu</span>
+                <span class="status-pill">Mở bài</span>
+              </a>
+            </li>
+            <li>
+              <a href="chuong1_bai2.html" class="lesson-link ready" title="Mở bài giảng 1.2">
+                <span class="lesson-name"><span class="dot"></span>1.2 Các phần tử mạch hai cực &amp; bốn cực</span>
+                <span class="status-pill">Mở bài</span>
+              </a>
+            </li>
+            <li>
+              <a href="chuong1_bai3.html" class="lesson-link ready" title="Mở bài giảng 1.3">
+                <span class="lesson-name"><span class="dot"></span>1.3 Công suất &amp; Năng lượng trong mạch điện</span>
+                <span class="status-pill">Mở bài</span>
+              </a>
+            </li>
+            <li>
+              <a href="chuong1_bai4.html" class="lesson-link ready" title="Mở bài giảng 1.4">
+                <span class="lesson-name"><span class="dot"></span>1.4 Phân loại mạch điện (Tập trung/Rải, Tuyến tính, Dừng)</span>
+                <span class="status-pill">Mở bài</span>
+              </a>
+            </li>
+            <li>
+              <a href="chuong1_bai5.html" class="lesson-link ready" title="Mở bài giảng 1.5">
+                <span class="lesson-name"><span class="dot"></span>1.5 Các định luật cơ bản của mạch điện (KCL &amp; KVL)</span>
+                <span class="status-pill">Mở bài</span>
+              </a>
+            </li>
+            <li>
+              <a href="#chuong-1" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>1.6 Phương pháp Dòng mắt lưới &amp; Điện thế nút</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <!-- MODULE 02 / CHƯƠNG 2 -->
+        <article class="chapter-card theme-cyan" id="chuong-2" data-keywords="module 02 chuong 2 xoay chieu hinh sin xac lap so phuc phasor tong tro z cong suat cong huong ho cam">
+          <div class="chapter-header">
+            <div class="chapter-head-left">
+              <div class="chapter-icon">02</div>
+              <div>
+                <h3 class="chapter-title">Mạch điện xoay chiều hình sin xác lập</h3>
+              </div>
+            </div>
+            <span class="module-badge">MODULE 02</span>
+          </div>
+          <p class="chapter-desc">
+            Biểu diễn tín hiệu điều hòa bằng vectơ quay (Phasor) và số phức, tổng trở phức $\underline{Z}$, công suất $P\text{–}Q\text{–}S$, cộng hưởng và ghép hỗ cảm.
+          </p>
+          <ul class="lesson-list">
+            <li>
+              <a href="#chuong-2" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>2.1 Liên hệ $R\text{–}L\text{–}C$, lượng giác &amp; số phức</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+            <li>
+              <a href="#chuong-2" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>2.2 Công suất $P, Q, S$ &amp; Bù hệ số công suất $\cos\varphi$</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+            <li>
+              <a href="#chuong-2" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>2.3 Cộng hưởng nối tiếp, song song &amp; Hỗ cảm</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <!-- MODULE 03 / CHƯƠNG 3 -->
+        <article class="chapter-card theme-emerald" id="chuong-3" data-keywords="module 03 chuong 3 mach ba pha doi xung khong doi xung dau sao y tam giac delta cong suat wattmet">
+          <div class="chapter-header">
+            <div class="chapter-head-left">
+              <div class="chapter-icon">03</div>
+              <div>
+                <h3 class="chapter-title">Mạch điện ba pha</h3>
+              </div>
+            </div>
+            <span class="module-badge">MODULE 03</span>
+          </div>
+          <p class="chapter-desc">
+            Hệ thống nguồn và tải ba pha đấu sao ($Y$) – tam giác ($\Delta$), giải mạch ba pha đối xứng, không đối xứng và phương pháp 2 Wattmet.
+          </p>
+          <ul class="lesson-list">
+            <li>
+              <a href="#chuong-3" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>3.1 Nguồn ba pha &amp; Liên hệ áp dây – áp pha</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+            <li>
+              <a href="#chuong-3" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>3.2 Giải mạch ba pha đối xứng &amp; lệch pha</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+            <li>
+              <a href="#chuong-3" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>3.3 Công suất ba pha &amp; Phương pháp 2 Wattmet</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <!-- MODULE 04 / CHƯƠNG 4 -->
+        <article class="chapter-card theme-violet" id="chuong-4" data-keywords="module 04 chuong 4 qua trinh qua do dong ngat dieu kien dau laplace rc rl rlc cap 1 cap 2">
+          <div class="chapter-header">
+            <div class="chapter-head-left">
+              <div class="chapter-icon">04</div>
+              <div>
+                <h3 class="chapter-title">Quá trình quá độ trong mạch điện</h3>
+              </div>
+            </div>
+            <span class="module-badge">MODULE 04</span>
+          </div>
+          <p class="chapter-desc">
+            Luật đóng ngắt, xác định điều kiện đầu $u_C(0^+), i_L(0^+)$, giải mạch quá độ cấp 1 &amp; cấp 2 bằng phương pháp kinh điển và toán tử Laplace.
+          </p>
+          <ul class="lesson-list">
+            <li>
+              <a href="#chuong-4" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>4.1 Luật đóng ngắt &amp; Sơ đồ điều kiện đầu</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+            <li>
+              <a href="#chuong-4" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>4.2 Phương pháp kinh điển (Mạch $RL, RC, RLC$)</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+            <li>
+              <a href="#chuong-4" class="lesson-link" title="Chờ gắn link bài giảng">
+                <span class="lesson-name"><span class="dot"></span>4.3 Phương pháp toán tử Laplace trong mạch điện</span>
+                <span class="status-pill">Sắp ra mắt</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        [NO MATCH] Không tìm thấy module hoặc chuyên đề phù hợp với từ khóa vừa nhập.
+      </div>
+
+      <!-- KHO BÀI GIẢNG GỐC RỄ & BỔ TRỢ TOÁN - LÝ -->
+      <section class="bo-tro-section" id="bo-tro" aria-labelledby="bo-tro-heading">
+        <div class="section-head" style="margin-bottom:0.5rem;">
+          <div>
+            <div class="section-kicker">// FIRST PRINCIPLES KNOWLEDGE GRAPH</div>
+            <h2 id="bo-tro-heading">Cây Tri Thức Gốc (Toán – Lý) &amp; Bách khoa Bổ trợ</h2>
+            <p>Truy nguyên mọi công thức mạch điện về tận định luật vật lý sơ khai, kết hợp mô phỏng chuyển động HTML5 Canvas 60 FPS.</p>
+          </div>
+        </div>
+
+        <h3 class="tier-heading">
+          <span class="tier-code">TIER 01</span>
+          Gốc rễ Tri thức Nhân loại (First Principles &amp; Phả hệ Công thức)
+        </h3>
+        <div class="bo-tro-grid">
+          <a href="bo_tro/goc_dien_ap_dong_dien.html" class="bo-tro-card fp-card">
+            <span class="bo-tro-pill copper">Gốc rễ #1 &bull; Coulomb &ndash; Volta &ndash; Amp&egrave;re</span>
+            <h3>Điện tích $q$, Công $A$, Điện áp $U$ &amp; Dòng $I$</h3>
+            <p>Từ lực Coulomb $F$ và công cơ học $A = F\cdot s$ suy ra $U = \frac{A}{q}$ và lưu lượng $I = \frac{dq}{dt}$ kèm phả hệ công thức.</p>
+            <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
+          </a>
+
+          <a href="bo_tro/goc_cong_suat_nang_luong.html" class="bo-tro-card fp-card">
+            <span class="bo-tro-pill copper">Gốc rễ #2 &bull; Watt &ndash; Joule</span>
+            <h3>Công suất $P = \frac{A}{t}$, $p = u\cdot i$ &amp; $UI\cos\varphi$</h3>
+            <p>Chuỗi chứng minh từ công suất cơ học của James Watt đến công thức tức thời $p(t)$ và xoay chiều $P = UI\cos\varphi$.</p>
+            <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
+          </a>
+
+          <a href="bo_tro/goc_dinh_luat_ohm.html" class="bo-tro-card fp-card">
+            <span class="bo-tro-pill copper">Gốc rễ #3 &bull; Ohm &ndash; Drude</span>
+            <h3>Định luật Ohm nguyên thủy &amp; $R = \rho\frac{\ell}{S}$</h3>
+            <p>Hoạt hình electron va chạm mạng tinh thể kim loại giải thích nguồn gốc $R = \rho\frac{\ell}{S}$, $u = R\cdot i$ và $\dot{U} = Z\cdot\dot{I}$.</p>
+            <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
+          </a>
+
+          <a href="bo_tro/goc_bao_toan_nang_luong.html" class="bo-tro-card fp-card">
+            <span class="bo-tro-pill copper">Gốc rễ #4 &bull; Bảo toàn &ndash; Kirchhoff</span>
+            <h3>Bảo toàn Điện tích &amp; Năng lượng &rarr; KCL, KVL</h3>
+            <p>Vì sao KCL là Bảo toàn điện tích và KVL là tính chất trường thế bảo toàn năng lượng trên vòng kín ($\sum u_k i_k = 0$).</p>
+            <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
+          </a>
+
+          <a href="bo_tro/goc_tu_truong_faraday.html" class="bo-tro-card fp-card">
+            <span class="bo-tro-pill copper">Gốc rễ #5 &bull; Faraday &ndash; Lenz &ndash; Maxwell</span>
+            <h3>Từ thông $e = -\frac{d\Phi}{dt}$ &rarr; $L, M$, Sóng $\lambda$</h3>
+            <p>Hoạt hình nam châm dao động sinh $u_L = L\frac{di}{dt}$, hỗ cảm $M$, đường dây dài và bước sóng điện từ $\lambda = \frac{c}{f}$.</p>
+            <span class="bo-tro-cta">Mở trang Gốc rễ &rarr;</span>
+          </a>
+        </div>
+
+        <h3 class="tier-heading tier-2">
+          <span class="tier-code">TIER 02</span>
+          Cầu nối Toán – Lý, Bách khoa Phần tử &amp; Quy chuẩn Quốc tế
+        </h3>
+        <div class="bo-tro-grid">
+          <a href="bo_tro/bo_tro_luong_giac.html" class="bo-tro-card">
+            <span class="bo-tro-pill emerald">Nền tảng #1 &bull; Canvas 60FPS</span>
+            <h3>Lượng giác &amp; Sóng hình sin</h3>
+            <p>Hoạt hình quay điểm trên vòng tròn lượng giác chiếu trực tiếp thành sóng sin, trực quan hóa $\omega$, chu kỳ $T$ và lệch pha $\varphi$.</p>
+            <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
+          </a>
+
+          <a href="bo_tro/bo_tro_so_phuc.html" class="bo-tro-card">
+            <span class="bo-tro-pill violet">Nền tảng #2 &bull; Canvas 60FPS</span>
+            <h3>Số phức, Số ảo $j$ &amp; Phasor</h3>
+            <p>Hoạt hình phép nhân $\times j$ xoay vectơ $+90^\circ$ trên mặt phẳng phức, công thức Euler $e^{j\varphi}$ và cộng vectơ quay $RL/RC$.</p>
+            <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
+          </a>
+
+          <a href="bo_tro/bo_tro_dai_so_tuyen_tinh.html" class="bo-tro-card">
+            <span class="bo-tro-pill cyan">Nền tảng #3 &bull; Canvas 60FPS</span>
+            <h3>Đại số tuyến tính &amp; Ma trận</h3>
+            <p>Mô phỏng dòng hạt mạch 2 mắt lưới đồng bộ với ma trận $[Z]\cdot[I] = [E]$, định thức Cramer và tính chất xếp chồng.</p>
+            <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
+          </a>
+
+          <a href="bo_tro/bo_tro_vi_tich_phan.html" class="bo-tro-card">
+            <span class="bo-tro-pill copper">Nền tảng #4 &bull; Canvas 60FPS</span>
+            <h3>Đạo hàm, Tích phân &amp; Vi phân</h3>
+            <p>Hoạt hình quét tiếp tuyến ($i_C = C\frac{du}{dt}$, $d\Phi/dt$) và tô diện tích tích lũy tích phân tụ $C$, năng lượng $W$.</p>
+            <span class="bo-tro-cta">Mở mô phỏng động &rarr;</span>
+          </a>
+
+          <a href="bo_tro/quy_chuan_quoc_te.html" class="bo-tro-card">
+            <span class="bo-tro-pill emerald">Quy chuẩn #5 &bull; IEC / IEEE / GOST</span>
+            <h3>Quy chuẩn Quốc tế &amp; TCVN</h3>
+            <p>Đối chiếu trực quan ký hiệu &amp; quy ước giữa IEC, EN, DIN (Châu Âu), IEEE, ANSI, NEMA (Mỹ), GOST (Nga) và TCVN.</p>
+            <span class="bo-tro-cta">Mở bảng đối chiếu &rarr;</span>
+          </a>
+
+          <a href="bo_tro/bo_tro_linh_kien_rlc.html" class="bo-tro-card">
+            <span class="bo-tro-pill cyan">Bách khoa #6 &bull; Canvas 60FPS</span>
+            <h3>Điện trở, Cuộn cảm, Tụ điện &amp; $Z$</h3>
+            <p>Hoạt hình cơ chế vi mô bên trong $R$ (va chạm nhiệt), $L$ (đường sức từ) và $C$ (điện trường bản cực) cùng tổng trở $Z$.</p>
+            <span class="bo-tro-cta">Mở mô phỏng R-L-C &rarr;</span>
+          </a>
+
+          <a href="bo_tro/bo_tro_nguon_mach.html" class="bo-tro-card">
+            <span class="bo-tro-pill copper">Bách khoa #7 &bull; Canvas 60FPS</span>
+            <h3>Nguồn áp, Nguồn dòng &amp; Phụ thuộc</h3>
+            <p>Đặc tuyến $U\text{–}I$ của nguồn lý tưởng vs thực tế và 4 loại nguồn phụ thuộc (VCVS, VCCS, CCVS, CCCS) trong điện tử.</p>
+            <span class="bo-tro-cta">Mở mô phỏng Nguồn &rarr;</span>
+          </a>
+
+          <a href="bo_tro/bo_tro_dinh_luat_mach.html" class="bo-tro-card">
+            <span class="bo-tro-pill cyan">Bách khoa #8 &bull; Canvas 60FPS</span>
+            <h3>Ohm, KCL, KVL &amp; Mắt lưới / Nút</h3>
+            <p>Kiểm chứng đồng thời 3 định luật cơ bản và so sánh trực tiếp phương pháp Dòng mắt lưới với Điện thế nút.</p>
+            <span class="bo-tro-cta">Mở mô phỏng Định luật &rarr;</span>
+          </a>
+
+          <a href="bo_tro/bo_tro_nang_luong_vat_ly.html" class="bo-tro-card">
+            <span class="bo-tro-pill violet">Bách khoa #9 &bull; Canvas 60FPS</span>
+            <h3>Công suất, Bảo toàn &amp; Cộng hưởng</h3>
+            <p>Hoạt hình trao đổi năng lượng điện–từ trường $W_C \leftrightarrow W_L$, dao động quá độ và tương tự lò xo – thủy lực.</p>
+            <span class="bo-tro-cta">Mở mô phỏng Vật lý &rarr;</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="hl">MẠCH ĐIỆN 1</span> &bull; Luxury Engineering Lab &bull; Chuẩn hóa IEC 60050 / IEEE / TCVN
+    </footer>
+  </div>
 
   <script>
+    // ================= 1. INSTANT MODULE & LESSON SEARCH =================
     const searchInput = document.getElementById("searchInput");
     const cards = Array.from(document.querySelectorAll(".chapter-card"));
     const emptyState = document.getElementById("emptyState");
@@ -1058,6 +1489,188 @@
 
       emptyState.style.display = visibleCount === 0 ? "block" : "none";
     });
+
+    // ================= 2. LIVE DIGITAL OSCILLOSCOPE (3-PHASE & PHASOR) =================
+    const scopeCanvas = document.getElementById("heroScopeCanvas");
+    const sctx = scopeCanvas.getContext("2d");
+    const mode3PhaseBtn = document.getElementById("mode3PhaseBtn");
+    const modePhasorBtn = document.getElementById("modePhasorBtn");
+    const scopeRunBtn = document.getElementById("scopeRunBtn");
+    const scopeLed = document.getElementById("scopeLed");
+    const scopeReadout = document.getElementById("scopeReadout");
+
+    const scopeState = {
+      mode: "3phase", // "3phase" | "phasor"
+      running: true,
+      phase: 0
+    };
+
+    mode3PhaseBtn.addEventListener("click", () => {
+      scopeState.mode = "3phase";
+      mode3PhaseBtn.classList.add("active");
+      modePhasorBtn.classList.remove("active");
+      scopeReadout.textContent = "f = 50.00 Hz • ω = 314.16 rad/s • TRIG: AUTO";
+    });
+
+    modePhasorBtn.addEventListener("click", () => {
+      scopeState.mode = "phasor";
+      modePhasorBtn.classList.add("active");
+      mode3PhaseBtn.classList.remove("active");
+      scopeReadout.textContent = "PHASOR VIEW • U1 = 220∠0° • U2 = 220∠−120° • U3 = 220∠+120°";
+    });
+
+    scopeRunBtn.addEventListener("click", () => {
+      scopeState.running = !scopeState.running;
+      scopeRunBtn.textContent = scopeState.running ? "RUN" : "HOLD";
+      scopeLed.style.background = scopeState.running ? "#10B981" : "#F59E0B";
+      scopeLed.style.boxShadow = scopeState.running ? "0 0 8px #10B981" : "0 0 8px #F59E0B";
+    });
+
+    function drawGraticule(w, h) {
+      sctx.fillStyle = "#050811";
+      sctx.fillRect(0, 0, w, h);
+
+      // Subtle CRT grid (10 cols x 8 rows)
+      const cols = 10, rows = 8;
+      sctx.strokeStyle = "rgba(56, 189, 248, 0.10)";
+      sctx.lineWidth = 1;
+      for (let i = 1; i < cols; i++) {
+        const x = (w / cols) * i;
+        sctx.beginPath(); sctx.moveTo(x, 0); sctx.lineTo(x, h); sctx.stroke();
+      }
+      for (let j = 1; j < rows; j++) {
+        const y = (h / rows) * j;
+        sctx.beginPath(); sctx.moveTo(0, y); sctx.lineTo(w, y); sctx.stroke();
+      }
+
+      // Center zero-axis crosshair
+      sctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      sctx.beginPath();
+      sctx.moveTo(0, h / 2); sctx.lineTo(w, h / 2);
+      sctx.stroke();
+    }
+
+    function drawWave(xStart, xEnd, cy, amp, phaseShift, cycles, color) {
+      sctx.save();
+      sctx.strokeStyle = color;
+      sctx.lineWidth = 2.2;
+      sctx.shadowColor = color;
+      sctx.shadowBlur = 10;
+      sctx.beginPath();
+      const span = xEnd - xStart;
+      for (let px = 0; px <= span; px += 2) {
+        const t = (px / span) * Math.PI * 2 * cycles;
+        const y = cy - amp * Math.sin(t + phaseShift);
+        if (px === 0) sctx.moveTo(xStart + px, y);
+        else sctx.lineTo(xStart + px, y);
+      }
+      sctx.stroke();
+      sctx.restore();
+    }
+
+    function drawPhasorArrow(cx, cy, r, angleRad, color, label) {
+      const ex = cx + r * Math.cos(angleRad);
+      const ey = cy - r * Math.sin(angleRad);
+      sctx.save();
+      sctx.strokeStyle = color;
+      sctx.fillStyle = color;
+      sctx.lineWidth = 2.3;
+      sctx.shadowColor = color;
+      sctx.shadowBlur = 9;
+      sctx.beginPath();
+      sctx.moveTo(cx, cy);
+      sctx.lineTo(ex, ey);
+      sctx.stroke();
+
+      const head = 8;
+      const a = Math.atan2(-(ey - cy), ex - cx);
+      sctx.beginPath();
+      sctx.moveTo(ex, ey);
+      sctx.lineTo(ex - head * Math.cos(a - 0.42), ey + head * Math.sin(a - 0.42));
+      sctx.lineTo(ex - head * Math.cos(a + 0.42), ey + head * Math.sin(a + 0.42));
+      sctx.closePath();
+      sctx.fill();
+
+      sctx.shadowBlur = 0;
+      sctx.font = "600 10px 'JetBrains Mono', monospace";
+      sctx.fillText(label, ex + 7 * Math.cos(a), ey - 7 * Math.sin(a));
+      sctx.restore();
+      return { ex, ey };
+    }
+
+    let lastTs = performance.now();
+    function renderScope(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (scopeState.running) scopeState.phase += dt * 2.1;
+
+      const w = scopeCanvas.width;
+      const h = scopeCanvas.height;
+      const cy = h / 2;
+      drawGraticule(w, h);
+
+      const amp = h * 0.34;
+      const p1 = scopeState.phase;
+      const p2 = scopeState.phase - (2 * Math.PI) / 3;
+      const p3 = scopeState.phase + (2 * Math.PI) / 3;
+
+      if (scopeState.mode === "3phase") {
+        drawWave(0, w, cy, amp, p1, 2.2, "#F59E0B");
+        drawWave(0, w, cy, amp, p2, 2.2, "#38BDF8");
+        drawWave(0, w, cy, amp, p3, 2.2, "#34D399");
+
+        // Cursor vertical measurement marker
+        const mx = w * 0.68;
+        sctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+        sctx.setLineDash([4, 4]);
+        sctx.beginPath(); sctx.moveTo(mx, 8); sctx.lineTo(mx, h - 8); sctx.stroke();
+        sctx.setLineDash([]);
+      } else {
+        // Left: Rotating 3-Phase Phasors | Right: Live projected waves
+        const pcx = 112;
+        const radius = amp;
+
+        sctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+        sctx.lineWidth = 1;
+        sctx.beginPath();
+        sctx.arc(pcx, cy, radius, 0, Math.PI * 2);
+        sctx.stroke();
+
+        // Divider line
+        sctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+        sctx.beginPath();
+        sctx.moveTo(228, 10); sctx.lineTo(228, h - 10);
+        sctx.stroke();
+
+        const a1 = drawPhasorArrow(pcx, cy, radius, p1, "#F59E0B", "U1");
+        const a2 = drawPhasorArrow(pcx, cy, radius, p2, "#38BDF8", "U2");
+        const a3 = drawPhasorArrow(pcx, cy, radius, p3, "#34D399", "U3");
+
+        // Projection guide dashed lines to wave start x=238
+        const wx0 = 238;
+        [[a1, "#F59E0B"], [a2, "#38BDF8"], [a3, "#34D399"]].forEach(([pt, col]) => {
+          sctx.strokeStyle = col;
+          sctx.globalAlpha = 0.38;
+          sctx.setLineDash([3, 3]);
+          sctx.beginPath(); sctx.moveTo(pt.ex, pt.ey); sctx.lineTo(wx0, pt.ey); sctx.stroke();
+          sctx.setLineDash([]);
+          sctx.globalAlpha = 1;
+        });
+
+        drawWave(wx0, w, cy, amp, p1, 1.5, "#F59E0B");
+        drawWave(wx0, w, cy, amp, p2, 1.5, "#38BDF8");
+        drawWave(wx0, w, cy, amp, p3, 1.5, "#34D399");
+      }
+
+      // Live Scope Watermark Top-Left inside screen
+      sctx.fillStyle = "rgba(148, 163, 184, 0.72)";
+      sctx.font = "600 10px 'JetBrains Mono', monospace";
+      sctx.fillText(scopeState.mode === "3phase" ? "CH1-3: 100V/div   TB: 5.0ms/div" : "PHASOR: 3-PHASE BALANCED   50Hz", 12, 18);
+
+      requestAnimationFrame(renderScope);
+    }
+
+    requestAnimationFrame(renderScope);
   </script>
 </body>
 </html>
