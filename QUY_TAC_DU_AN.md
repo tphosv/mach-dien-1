@@ -186,5 +186,13 @@ Mọi lần cập nhật tự động cho trang chủ `D:\Mach_Dien_1\index.html
    - Thanh lọc kiểu bảng điều khiển `.console-search` (`FIND:`) lọc tức thì theo tên bài, công thức hoặc mã module.
    - Lưới thẻ `.chapters-grid` đánh mã `MODULE 01`, `MODULE 02`... bảo toàn 100% đường dẫn tới bài giảng và 14 trang `bo_tro/*.html`.
 
+---
+
+## 12. Quy tắc Kiến trúc Đa môn học &amp; Dùng chung Tri thức Gốc
+1. **Định vị hệ thống:** Dự án không chỉ giới hạn ở môn Mạch điện 1 mà là **Cổng Học liệu Tương tác Đa ngành** (Kỹ thuật Điện, Vật lý Lượng tử, Toán học, Hóa học...). Giao diện giữ vững phong cách **Luxury Engineering** (Dark Navy `#090D16`, Vàng đồng kỹ thuật `#F59E0B`, Xanh tín hiệu `#38BDF8`) làm chuẩn nhận diện chung cho mọi bộ môn.
+2. **Cấu trúc mở rộng:** Mỗi bộ môn / học phần mới trong tương lai hoạt động như một **Phân hệ độc lập** (ví dụ: `mach_dien_1/`, `vat_ly_luong_tu/`, `toan_ky_thuat/`, `hoa_hoc_dai_cuong/`...) nhưng đều đăng ký trạng thái trên khu vực **Hệ sinh thái các Bộ môn** và kết nối trực tiếp về trang cổng chính `index.html`.
+3. **Dùng chung Cây Tri Thức Gốc (`bo_tro/*.html` &amp; `cay_tri_thuc_goc.json`):** Tất cả các phân hệ môn học đều trỏ liên kết giải thích ký hiệu, định lý và hiện tượng nền tảng về cùng một kho tri thức gốc rễ chung (Toán học sơ cấp, Giải tích, Số phức, Đại số tuyến tính, Vật lý nguyên tử &amp; trường điện từ, Quy chuẩn quốc tế `IEC / IEEE / IUPAC / TCVN`), tạo thành mạng lưới tri thức liên thông giữa các ngành khoa học &amp; kỹ thuật.
+
+
 
 

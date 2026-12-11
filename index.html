@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MẠCH ĐIỆN 1 — Hệ thống Học liệu Mô phỏng &amp; Chuẩn hóa Kỹ thuật</title>
-  <meta name="description" content="Cổng học tập và mô phỏng tương tác môn Mạch điện 1 theo chuẩn quốc tế IEC 60050, IEEE và TCVN." />
+  <title>KHOA HỌC &amp; KỸ THUẬT SỐ — Hệ thống Học liệu Mô phỏng &amp; Tri thức Gốc</title>
+  <meta name="description" content="Cổng Học liệu Tương tác Đa ngành chuẩn hóa theo IEC, IEEE, IUPAC và TCVN: Kỹ thuật Điện, Vật lý Lượng tử, Toán Kỹ thuật và Hóa học." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -622,6 +622,172 @@
       color: var(--text-muted);
     }
 
+    /* ================= HERO ACTIVE SUBSYSTEM STRIP & ECOSYSTEM ================= */
+    .hero-sub-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.95rem;
+      margin-bottom: 1.55rem;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #FCD34D;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.08);
+    }
+
+    .status-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .nav-link.active-sub {
+      color: #38BDF8;
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      font-weight: 600;
+    }
+
+    .eco-section {
+      margin-bottom: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-metal);
+    }
+
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .eco-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-metal);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .eco-card.eco-active {
+      border-color: rgba(245, 158, 11, 0.58);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.10), rgba(15, 23, 42, 0.82));
+      box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.75), 0 0 24px rgba(245, 158, 11, 0.14);
+    }
+
+    .eco-card.eco-active:hover {
+      transform: translateY(-4px);
+      border-color: var(--copper);
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.8), 0 0 28px rgba(245, 158, 11, 0.22);
+    }
+
+    .eco-card.eco-planned {
+      opacity: 0.78;
+    }
+
+    .eco-card.eco-planned:hover {
+      opacity: 0.96;
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .eco-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .eco-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid var(--border-metal-bright);
+    }
+
+    .eco-active .eco-icon {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .eco-status {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.56rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-metal);
+      color: var(--text-muted);
+      background: rgba(30, 41, 59, 0.65);
+    }
+
+    .eco-active .eco-status {
+      color: #FCD34D;
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .eco-card h3 {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .eco-card p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex-grow: 1;
+    }
+
+    .eco-foot {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.35rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.10);
+    }
+
+    .eco-active .eco-foot {
+      color: #34D399;
+      border-top-color: rgba(245, 158, 11, 0.22);
+    }
+
+    @media (max-width: 1024px) {
+      .eco-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .eco-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ================= MODULE CARDS GRID ================= */
     .chapters-grid {
       display: grid;
@@ -1055,19 +1221,18 @@
           </div>
           <div class="brand-copy">
             <div class="brand-title-row">
-              <span class="brand-title">MẠCH ĐIỆN 1</span>
+              <span class="brand-title">KHOA HỌC &amp; KỸ THUẬT SỐ</span>
               <span class="brand-divider">|</span>
             </div>
-            <span class="brand-sub">Hệ thống Học liệu Mô phỏng &amp; Chuẩn hóa Kỹ thuật</span>
+            <span class="brand-sub">Hệ thống Học liệu Mô phỏng &amp; Tri thức Gốc</span>
           </div>
         </a>
 
-        <nav class="nav-links" aria-label="Điều hướng chương">
-          <a href="#chuong-1" class="nav-link">Chương 1</a>
-          <a href="#chuong-2" class="nav-link">Chương 2</a>
-          <a href="#chuong-3" class="nav-link">Chương 3</a>
-          <a href="#chuong-4" class="nav-link">Chương 4</a>
-          <a href="#bo-tro" class="nav-link knowledge-cta">Cây Tri Thức Gốc (Toán – Lý)</a>
+        <nav class="nav-links" aria-label="Điều hướng phân hệ và tri thức">
+          <a href="#muc-luc" class="nav-link active-sub">Mạch điện 1 (Active)</a>
+          <a href="#he-sinh-thai" class="nav-link">Khoa học Tự nhiên (Sắp mở)</a>
+          <a href="#he-sinh-thai" class="nav-link">Lộ trình Đa ngành</a>
+          <a href="#bo-tro" class="nav-link knowledge-cta">Cây Tri Thức Gốc (Toán – Lý – Hóa)</a>
         </nav>
       </div>
     </header>
@@ -1078,25 +1243,29 @@
         <div>
           <div class="std-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
-            CHUẨN HÓA THEO IEC 60050 &bull; IEEE &bull; TCVN
+            HỆ SINH THÁI HỌC THUẬT CHUẨN HÓA &bull; IEC &bull; IEEE &bull; IUPAC &bull; TCVN
           </div>
           <h1>
-            Phòng thí nghiệm Số &amp; Hệ thống Tri thức
-            <span class="copper-accent">Mạch điện 1</span>
+            Phòng thí nghiệm Số &amp;
+            <span class="copper-accent">Bách khoa Tri thức Kỹ thuật</span>
           </h1>
           <p class="hero-desc">
-            Kiến trúc học liệu chuẩn hàn lâm kết hợp công thức LaTeX sắc nét,
-            mạng liên kết truy nguyên Gốc rễ Nhân loại (First Principles) và hệ thống mô phỏng thời gian thực 60 FPS.
+            Kiến trúc học liệu đa ngành chuẩn hàn lâm kết hợp công thức LaTeX sắc nét,
+            mạng liên kết truy nguyên Gốc rễ Nhân loại (First Principles) dùng chung xuyên suốt giữa Kỹ thuật Điện, Vật lý, Toán học và Hóa học.
           </p>
+          <div class="hero-sub-status">
+            <span class="status-live-dot" aria-hidden="true"></span>
+            <span>Phân hệ đang triển khai: Mạch điện 1 &mdash; 387 trang (37/387 đã phủ)</span>
+          </div>
           <div class="hero-actions">
             <a href="#muc-luc" class="btn btn-copper">
-              Khám phá Hệ thống Module
+              Vào Phân hệ Mạch điện 1
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </a>
-            <a href="chuong1_bai1.html" class="btn btn-glass">
-              Mở Bài 1.1: Khái niệm cơ bản
+            <a href="#he-sinh-thai" class="btn btn-glass">
+              Xem Hệ sinh thái Đa ngành
             </a>
           </div>
         </div>
@@ -1148,12 +1317,105 @@
       </div>
     </section>
 
-    <!-- MAIN CONTENT: MODULES & KNOWLEDGE BASE -->
-    <main class="container" id="muc-luc">
-      <div class="section-head">
+    <!-- MAIN CONTENT: ECOSYSTEM, MODULES & KNOWLEDGE BASE -->
+    <main class="container">
+      <!-- HỆ SINH THÁI CÁC BỘ MÔN -->
+      <section class="eco-section" id="he-sinh-thai" aria-labelledby="eco-heading">
+        <div class="section-head" style="margin-bottom:1.35rem;">
+          <div>
+            <div class="section-kicker">// MULTI-DISCIPLINE SCIENTIFIC ECOSYSTEM</div>
+            <h2 id="eco-heading">Hệ sinh thái các Bộ môn &amp; Phân hệ Học thuật</h2>
+            <p>Các phân hệ mở rộng độc lập nhưng liên thông trực tiếp về cùng một Cây Tri Thức Gốc dùng chung.</p>
+          </div>
+        </div>
+
+        <div class="eco-grid">
+          <!-- 1. Mạch điện 1 (Active) -->
+          <a href="#muc-luc" class="eco-card eco-active">
+            <div class="eco-top">
+              <div class="eco-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round">
+                  <path d="M2 12h4c0-3 3-3 3 0s3-3 3 0 3-3 3 0 3-3 3 0h4" />
+                  <circle cx="4" cy="12" r="1.5" fill="#F59E0B" />
+                  <circle cx="20" cy="12" r="1.5" fill="#38BDF8" />
+                </svg>
+              </div>
+              <span class="eco-status">Đang biên soạn &bull; 37/387 trang</span>
+            </div>
+            <h3>Mạch điện 1</h3>
+            <p>Phân tích mạch tuyến tính, KCL/KVL, xoay chiều hình sin, số phức Phasor, ba pha và quá trình quá độ.</p>
+            <div class="eco-foot">
+              <span>Phân hệ Active (05/15 bài)</span>
+              <span>Mở danh mục &darr;</span>
+            </div>
+          </a>
+
+          <!-- 2. Vật lý & Cơ học Lượng tử -->
+          <a href="#bo-tro" class="eco-card eco-planned" title="Xem phần tri thức gốc vật lý dùng chung">
+            <div class="eco-top">
+              <div class="eco-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.8">
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)" />
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)" />
+                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(90 12 12)" />
+                  <circle cx="12" cy="12" r="2" fill="#38BDF8" />
+                </svg>
+              </div>
+              <span class="eco-status">Kế hoạch mở rộng</span>
+            </div>
+            <h3>Vật lý &amp; Cơ học Lượng tử</h3>
+            <p>Điện từ trường Maxwell, hàm sóng Schr&ouml;dinger, lưỡng tính sóng–hạt, chất bán dẫn và vật lý trạng thái rắn.</p>
+            <div class="eco-foot">
+              <span>vat_ly_luong_tu/</span>
+              <span>Tri thức gốc &rarr;</span>
+            </div>
+          </a>
+
+          <!-- 3. Toán học Kỹ thuật & Giải tích -->
+          <a href="bo_tro/bo_tro_vi_tich_phan.html" class="eco-card eco-planned" title="Mở kho Toán bổ trợ hiện có">
+            <div class="eco-top">
+              <div class="eco-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round">
+                  <path d="M16 4c-2 0-3 1.5-3.5 5l-1 6c-.5 3.5-1.5 5-3.5 5" />
+                  <path d="M4 6v12M4 6h2M4 18h2M20 6v12M20 6h-2M20 18h-2" />
+                </svg>
+              </div>
+              <span class="eco-status">Kế hoạch mở rộng</span>
+            </div>
+            <h3>Toán học Kỹ thuật &amp; Giải tích</h3>
+            <p>Giải tích véc-tơ, phương trình vi phân, đại số tuyến tính ma trận, biến đổi Laplace và chuỗi Fourier.</p>
+            <div class="eco-foot">
+              <span>toan_ky_thuat/</span>
+              <span>Xem nền tảng &rarr;</span>
+            </div>
+          </a>
+
+          <!-- 4. Hóa học Đại cương & Vật liệu -->
+          <a href="bo_tro/quy_chuan_quoc_te.html" class="eco-card eco-planned" title="Xem hệ thống quy chuẩn quốc tế IEC/IEEE/TCVN">
+            <div class="eco-top">
+              <div class="eco-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linejoin="round">
+                  <polygon points="12,3 19.5,7.5 19.5,16.5 12,21 4.5,16.5 4.5,7.5" />
+                  <circle cx="12" cy="12" r="3.6" stroke-dasharray="2.5 2" />
+                </svg>
+              </div>
+              <span class="eco-status">Kế hoạch mở rộng</span>
+            </div>
+            <h3>Hóa học Đại cương &amp; Vật liệu</h3>
+            <p>Cấu trúc tinh thể dẫn điện, điện hóa pin–ắc quy, vật liệu điện môi và bán dẫn Si/GaN theo chuẩn IUPAC.</p>
+            <div class="eco-foot">
+              <span>hoa_hoc_dai_cuong/</span>
+              <span>Quy chuẩn &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- MỤC LỤC MẠCH ĐIỆN 1 -->
+      <div class="section-head" id="muc-luc">
         <div>
-          <div class="section-kicker">// CURRICULUM ARCHITECTURE</div>
-          <h2>Hệ thống Module &amp; Chuyên đề Học phần</h2>
+          <div class="section-kicker">// ACTIVE SUBSYSTEM &bull; MẠCH ĐIỆN 1</div>
+          <h2>Chi tiết Các Chương &amp; Chuyên đề Mạch điện 1</h2>
           <p>Nhấn vào từng chuyên đề có chấm xanh để mở bài giảng tương tác và mô phỏng trực tiếp.</p>
         </div>
         <div class="console-search">
@@ -1459,7 +1721,7 @@
     </main>
 
     <footer>
-      <span class="hl">MẠCH ĐIỆN 1</span> &bull; Luxury Engineering Lab &bull; Chuẩn hóa IEC 60050 / IEEE / TCVN
+      <span class="hl">KHOA HỌC &amp; KỸ THUẬT SỐ</span> &bull; Hệ sinh thái Học liệu Đa ngành &bull; Chuẩn hóa IEC / IEEE / IUPAC / TCVN
     </footer>
   </div>
 
